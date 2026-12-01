@@ -267,6 +267,14 @@ body {
 	.rhc-logo {
 		margin-block-end: var(--rhc-space-xl);
 	}
+	/* RHC lets the link span all columns, so the full header width is clickable. */
+	.utrecht-page-header .rhc-logo {
+		inline-size: fit-content;
+		margin-inline: auto;
+	}
+	.utrecht-page-header .rhc-logo__link {
+		grid-column: image-start / -1;
+	}
 	.rhc-nav-bar__container {
 		border-block-end-color: var(--rhc-mox-border-color-default);
 		border-block-end-width: var(--rhc-border-width-lg);
@@ -424,6 +432,10 @@ body {
 	@media (width >= 980px) {
 		.utrecht-page-header .rhc-logo__caption {
 			display: none;
+		}
+
+		.utrecht-page-header .rhc-logo__link {
+			grid-column: image;
 		}
 	}
 }

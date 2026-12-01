@@ -60,7 +60,12 @@ const Header = ({
       >
         {metMenu && <MenuKnop />}
         <div className="utrecht-page-header__content">
-          <Logo organisation="MijnOverheid Zakelijk" subtitle="">
+          <Logo
+            organisation="MijnOverheid Zakelijk"
+            subtitle=""
+            href="/"
+            hrefProps={{ "aria-label": "MijnOverheid Zakelijk, naar Home" }}
+          >
             <Image
               src="/beeldmerk-rijksoverheid.svg"
               alt=""
