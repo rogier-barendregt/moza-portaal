@@ -289,28 +289,32 @@ const Navigation = ({
         )}
         {/* Alleen op een smal scherm; op breed staan deze in de header. */}
         <div className="rhc-mox-menu-account">
+          <LanguageSelect
+            selectedLanguage="Nederlands"
+            languages={LANGUAGES}
+            withIcon
+          />
           <Separator />
-          <SideNavList>
-            <SideNavItem>
-              <SideNavLink href="/" icon="user">
-                <span className="mox-menu-identity">
-                  <span>{naam}</span>
-                  {actieveOrganisatieNaam && (
-                    <span className="rhc-mox-header-organization">
-                      {actieveOrganisatieNaam}
-                    </span>
-                  )}
-                </span>
-              </SideNavLink>
-            </SideNavItem>
-          </SideNavList>
+          {organisaties.length <= 1 && (
+            <SideNavList>
+              <SideNavItem>
+                <SideNavLink href="/" icon="user">
+                  <span className="mox-menu-identity">
+                    <span>{naam}</span>
+                    {actieveOrganisatieNaam && (
+                      <span className="rhc-mox-header-organization">
+                        {actieveOrganisatieNaam}
+                      </span>
+                    )}
+                  </span>
+                </SideNavLink>
+              </SideNavItem>
+            </SideNavList>
+          )}
           {/* De contextwisselaar uit de header: kies de organisatie. */}
           {organisaties.length > 1 && (
             <div className="rhc-mox-menu-organizations">
-              <p id="menu-organisaties" className="rhc-mox-menu-heading">
-                Organisatie kiezen
-              </p>
-              <SideNavList aria-labelledby="menu-organisaties">
+              <SideNavList aria-label="Organisatie kiezen">
                 {organisaties.map((organisatie) => {
                   const actief = organisatie.id === actieveOrganisatieId;
                   return (
@@ -321,9 +325,14 @@ const Navigation = ({
                         aria-current={actief ? "true" : undefined}
                         onClick={() => kiesOrganisatie(organisatie)}
                       >
-                        <Icon icon="briefcase" />
-                        {organisatie.handelsnaam}
-                        {organisatie.ingelogd === false && " (inloggen)"}
+                        <Icon icon="user" />
+                        <span className="mox-menu-identity">
+                          <span>{naam}</span>
+                          <span className="rhc-mox-header-organization">
+                            {organisatie.handelsnaam}
+                            {organisatie.ingelogd === false && " (inloggen)"}
+                          </span>
+                        </span>
                       </button>
                     </SideNavItem>
                   );
@@ -339,11 +348,6 @@ const Navigation = ({
               </LogoutButton>
             </SideNavItem>
           </SideNavList>
-          <LanguageSelect
-            selectedLanguage="Nederlands"
-            languages={LANGUAGES}
-            withIcon
-          />
         </div>
       </div>
     </SideNav>

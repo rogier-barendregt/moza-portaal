@@ -719,20 +719,16 @@ button {
 		}
 	}
 
-	.rhc-mox-menu-heading {
-		font-size: var(--rhc-text-font-size-md);
-		font-weight: var(--rhc-text-font-weight-semi-bold);
-		padding-inline: var(--rhc-sidenav-link-padding-inline-start, 0);
-	}
-
 	.rhc-mox-menu-organizations {
 		display: grid;
 		gap: var(--rhc-space-sm);
-		padding-block: var(--rhc-space-md) var(--rhc-space-2xl);
+		padding-block-start: var(--rhc-space-lg);
+		button {
+			color: var(--rhc-color-lintblauw-500);
+		}
 	}
 
 	.rhc-mox-menu-account .rhc-side-nav__link[aria-current="true"] {
-		color: var(--rhc-sidenav-link-current-color);
 		font-weight: var(--rhc-sidenav-link-current-font-weight);
 	}
 
@@ -2918,6 +2914,9 @@ small,
 		}
 
 		tbody td {
+			/* Utrecht gives a cell a fixed height of one line; as a block a
+			  cell must grow with text that wraps. */
+			block-size: auto;
 			border: 0;
 			display: block;
 			padding: 0;
@@ -2978,6 +2977,9 @@ small,
 		}
 
 		tbody td {
+			/* Utrecht gives a cell a fixed height of one line; as a block a
+			  cell must grow with text that wraps. */
+			block-size: auto;
 			border: 0;
 			display: block;
 			padding: 0;
