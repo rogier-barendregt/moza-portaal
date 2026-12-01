@@ -434,6 +434,11 @@ kbd {
 	code {
 		font-weight: var(--rhc-text-font-weight-semi-bold);
 	}
+
+	/* More room between the cards of the components, as rhc-mox-stack--3xl. */
+	.rhc-mox-main-container {
+		gap: var(--rhc-space-3xl);
+	}
 }
 /* Demo page (/demo): makes the cells of the grid visible. The row gap is
   only for the demo: rhc-grid has none, so wrapped cells would touch. */

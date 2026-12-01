@@ -134,22 +134,24 @@ export const TaskDetails = ({
         </Link>
       </ActionGroup>
       {task.options && (
-        <Paragraph>
-          Ook mogelijk:{" "}
-          {task.options.map((option, index) => (
-            <Fragment key={option.href}>
-              {index > 0 && " of "}
-              <Link
-                href={option.href}
-                className="utrecht-link utrecht-link--html-a"
-              >
-                {option.label.toLowerCase()}
-                <VisuallyHidden> bij {task.title}</VisuallyHidden>
-              </Link>
-            </Fragment>
-          ))}
-          .
-        </Paragraph>
+        <div className="rhc-task-options">
+          <Paragraph>
+            Ook mogelijk:{" "}
+            {task.options.map((option, index) => (
+              <Fragment key={option.href}>
+                {index > 0 && " of "}
+                <Link
+                  href={option.href}
+                  className="utrecht-link utrecht-link--html-a"
+                >
+                  {option.label.toLowerCase()}
+                  <VisuallyHidden> bij {task.title}</VisuallyHidden>
+                </Link>
+              </Fragment>
+            ))}
+            .
+          </Paragraph>
+        </div>
       )}
       <Paragraph className="rhc-mox-small-text">
         {task.legalBasis ? "Klopt deze taak niet?" : "Klopt dit niet?"}{" "}

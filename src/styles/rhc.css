@@ -2882,6 +2882,11 @@ small,
 	--utrecht-table-cell-padding-block-start: var(--rhc-space-sm);
 }
 
+/* --- Task options --- */
+.rhc-task-options {
+	margin-block-start: var(--rhc-space-xl);
+}
+
 /* --- Message table --- */
 /* On a small screen each message becomes a block: mark on the left, then
   sender, subject, date and attachment under each other, actions on the

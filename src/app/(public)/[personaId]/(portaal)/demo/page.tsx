@@ -559,7 +559,7 @@ const card = ({ name, file, description, options, example }: Entry) => (
   <section
     key={name}
     id={demoId(name)}
-    className="rhc-mox-card"
+    className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl"
     aria-labelledby={`${demoId(name)}-kop`}
   >
     <Heading level={2} id={`${demoId(name)}-kop`}>
@@ -1589,10 +1589,10 @@ const ComponentsDemoPage = () => {
               key={autoHideRound}
               type="ok"
               closable
-              autoHide={10000}
+              autoHide={3000}
               onClose={() => setAutoHideShown(false)}
             >
-              <Paragraph>Deze melding verdwijnt na 10 seconden.</Paragraph>
+              <Paragraph>Deze melding verdwijnt na 3 seconden.</Paragraph>
             </Alert>
           ) : (
             <ActionGroup>
@@ -3905,7 +3905,7 @@ const ComponentsDemoPage = () => {
           .map(card)}
         <section
           id={DEMO_LISTS[0].id}
-          className="rhc-mox-card"
+          className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl"
           aria-labelledby={`${DEMO_LISTS[0].id}-kop`}
         >
           <Heading level={2} id={`${DEMO_LISTS[0].id}-kop`}>
@@ -3918,7 +3918,7 @@ const ComponentsDemoPage = () => {
         </section>
         <section
           id={DEMO_LISTS[1].id}
-          className="rhc-mox-card"
+          className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl"
           aria-labelledby={`${DEMO_LISTS[1].id}-kop`}
         >
           <Heading level={2} id={`${DEMO_LISTS[1].id}-kop`}>
@@ -3931,7 +3931,7 @@ const ComponentsDemoPage = () => {
         </section>
         <section
           id={DEMO_LISTS[2].id}
-          className="rhc-mox-card"
+          className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl"
           aria-labelledby={`${DEMO_LISTS[2].id}-kop`}
         >
           <Heading level={2} id={`${DEMO_LISTS[2].id}-kop`}>
