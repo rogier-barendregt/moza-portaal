@@ -110,9 +110,9 @@ body {
 	font-weight: var(--rhc-text-font-weight-default);
 	line-height: var(--rhc-text-line-height-md);
 	min-block-size: 100dvh;
-	@media (width >=980px) {
+	/* @media (width >=980px) {
 		row-gap: var(--rhc-space-lg);
-	}
+	} */
 
 	> .utrecht-page-body {
 		flex: 1 0 auto;
@@ -226,7 +226,7 @@ main {
 	}
 	.rhc-mox-site-name {
 		.rhc-nav-bar__label {
-			font-size: var(--rhc-text-font-size-xl);
+			font-size: var(--rhc-text-font-size-lg);
 			font-weight: var(--rhc-text-font-weight-semi-bold);
 		}
 		.rhc-nav-bar__link:hover {
@@ -361,7 +361,7 @@ main {
 	}
 
 	@media (width < 980px) {
-		.utrecht-page-header .rhc-nav-bar__heading {
+		.utrecht-page-header :is(.rhc-nav-bar__heading, .rhc-mox-site-name) {
 			display: none;
 		}
 
@@ -986,6 +986,14 @@ small,
 			max-inline-size: 100%;
 		}
 	}
+	/* Also in a narrow card, such as three next to each other. */
+	@container rhc-mox-card (width < 20rem) {
+		a,
+		button {
+			inline-size: 100%;
+			max-inline-size: 100%;
+		}
+	}
 }
 
 /* Verder is first in the HTML: at the block start when wrapped, at the inline end in a row. */
@@ -1258,6 +1266,8 @@ small,
 /* --- Cards --- */
 .rhc-theme.mox-theme {
 	.rhc-mox-card {
+		/* Content can respond to the width of the card. */
+		container: rhc-mox-card / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--rhc-space-lg);
