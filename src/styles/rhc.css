@@ -224,6 +224,15 @@ main {
 
 		padding-inline: var(--rhc-space-md);
 	}
+	.rhc-mox-site-name {
+		.rhc-nav-bar__label {
+			font-size: var(--rhc-text-font-size-xl);
+			font-weight: var(--rhc-text-font-weight-semi-bold);
+		}
+		.rhc-nav-bar__link:hover {
+			background-color: transparent;
+		}
+	}
 	.rhc-mox-header-organizations__trigger {
 		background: transparent;
 		border: 0;
@@ -691,6 +700,7 @@ button {
 
 /* --- Footer --- */
 .rhc-page-footer {
+	--rhc-page-footer-background-color: var(--rhc-color-lintblauw-500);
 	:is(h2, h3, h4, h5, h6) {
 		color: inherit !important;
 		font-size: var(--rhc-text-font-size-lg);
@@ -967,7 +977,6 @@ small,
 }
 
 /* --- Action group --- */
-/* Centred instead of baseline: an icon at the start would move the baseline. */
 .rhc-theme.mox-theme .utrecht-action-group {
 	align-items: center;
 	@media (width <=768px) {

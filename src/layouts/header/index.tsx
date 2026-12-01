@@ -73,6 +73,7 @@ const Header = ({
               href: "/",
               id: "heading",
               label: "MijnOverheid Zakelijk",
+              className: "rhc-mox-site-name",
             }}
             items={[]} // Pagina rendert niet zonder lege items
           >

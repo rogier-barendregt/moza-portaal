@@ -84,28 +84,7 @@ const HomePage = async ({
       <Heading level={1}>Welkom {naam}</Heading>
       <PageSearch />
 
-      <section className="rhc-mox-card" aria-labelledby="recente-berichten">
-        <Heading level={2} id="recente-berichten">
-          Recente berichten
-        </Heading>
-        {keten.soort === "demo" || keten.soort === "keten" ? (
-          <RecenteBerichten
-            berichten={keten.soort === "demo" ? berichten : []}
-            ontvanger={keten.soort === "keten" ? keten.ontvanger : null}
-          >
-            {naarBerichtenbox}
-          </RecenteBerichten>
-        ) : (
-          <>
-            <Alert type="error">
-              <Paragraph>{stelselTekst[keten.soort]}</Paragraph>
-            </Alert>
-            {naarBerichtenbox}
-          </>
-        )}
-      </section>
-
-      {!flags.mox_onderwerpenMenu ? (
+      {!flags.mox_onderwerpenMenu && (
         <div className="rhc-grid rhc-grid__margin-xl">
           <section
             className="rhc-mox-card rhc-grid__cell rhc-grid__cell-t-4"
@@ -172,7 +151,30 @@ const HomePage = async ({
             </ActionGroup>
           </section>
         </div>
-      ) : (
+      )}
+
+      <section className="rhc-mox-card" aria-labelledby="recente-berichten">
+        <Heading level={2} id="recente-berichten">
+          Recente berichten
+        </Heading>
+        {keten.soort === "demo" || keten.soort === "keten" ? (
+          <RecenteBerichten
+            berichten={keten.soort === "demo" ? berichten : []}
+            ontvanger={keten.soort === "keten" ? keten.ontvanger : null}
+          >
+            {naarBerichtenbox}
+          </RecenteBerichten>
+        ) : (
+          <>
+            <Alert type="error">
+              <Paragraph>{stelselTekst[keten.soort]}</Paragraph>
+            </Alert>
+            {naarBerichtenbox}
+          </>
+        )}
+      </section>
+
+      {flags.mox_onderwerpenMenu && (
         <div className="rhc-grid">
           <section
             className="rhc-mox-card rhc-grid__cell rhc-grid__cell-t-6"
