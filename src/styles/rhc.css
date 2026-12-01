@@ -2063,6 +2063,13 @@ small,
 	}
 	.utrecht-link-button {
 		border-radius: var(--rhc-border-radius-sm);
+		&:hover,
+		&:focus-visible {
+			background-color: var(--rhc-mox-interactive-hover-background);
+		}
+		&:active {
+			background-color: var(--rhc-mox-interactive-active-background);
+		}
 	}
 	.rhc-mox-link-button--danger {
 		--utrecht-link-button-color: var(--rhc-color-rood-500);
@@ -2071,8 +2078,13 @@ small,
 
 		color: var(--rhc-color-rood-500);
 
-		&:hover {
+		&:hover,
+		&:focus-visible {
+			background-color: var(--rhc-color-rood-50);
 			color: var(--rhc-color-rood-600);
+		}
+		&:active {
+			background-color: var(--rhc-color-rood-100);
 		}
 	}
 }
