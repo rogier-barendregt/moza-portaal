@@ -8,13 +8,10 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import {
-  ActionGroup,
-  Button,
-  Paragraph,
-  VisuallyHidden,
-} from "@/components/rhc";
+import { ActionGroup, Button, Paragraph } from "@/components/rhc";
+import Link from "next/link";
 import { Icon } from "@rijkshuisstijl-community/icon-react";
+import FieldLabel from "@/components/FieldLabel";
 import {
   ASSISTENT_DEMO_EVENT,
   leesAssistentInstellingen,
@@ -77,9 +74,9 @@ const WACHT_PAGINALAAD = 1600;
 const WALLET_WET = "omgevingswet/energiebesparing/informatieplicht";
 
 const ONBOARDING = [
-  "Hallo, ik ben de digitale assistent van MijnOverheid Zakelijk. Ik help u met vragen en taken. Daarvoor gebruik ik betrouwbare bronnen van de overheid.",
-  "Ik kan bijvoorbeeld:\n- uw bedrijfsgegevens opzoeken\n- uitzoeken welke regels voor u gelden\n- uw belastingaangifte voorbereiden",
-  "Ik gebruik uw gegevens pas **als u daar toestemming voor geeft**. Bij elk antwoord ziet u welke bron ik heb geraadpleegd.",
+  "Dit is de digitale assistent van MijnOverheid Zakelijk: een hulpmiddel dat werkt met AI. U kunt er vragen stellen en taken laten voorbereiden. De assistent gebruikt betrouwbare bronnen van de overheid.",
+  "De assistent kan bijvoorbeeld:\n- uw bedrijfsgegevens opzoeken\n- uitzoeken welke regels voor u gelden\n- uw belastingaangifte voorbereiden",
+  "De assistent gebruikt uw gegevens pas **als u daar toestemming voor geeft**. Bij elk antwoord ziet u welke bron is geraadpleegd. U beslist zelf wat u verstuurt.",
 ];
 
 const TEST_VRAAG =
@@ -828,6 +825,22 @@ const Chat = ({
 
   return (
     <section className="rhc-mox-card rhc-mox-chat" aria-label="Gesprek">
+      {/* Before the conversation: a tool, not a person, with a way to one. */}
+      <Paragraph className="rhc-mox-chat-disclaimer">
+        <Icon icon="info-circle" />
+        <span>
+          Deze assistent is een hulpmiddel met AI. De antwoorden kunnen fouten
+          bevatten. U beslist zelf. De assistent gebruikt onder meer het KVK
+          Handelsregister, de KOOP Regelingenbank, RegelRecht en de RVO.
+          Controleer belangrijke informatie bij die bron. Liever een medewerker
+          spreken?{" "}
+          <Link href="/contact" className="utrecht-link utrecht-link--html-a">
+            Neem contact op met MijnOverheid Zakelijk
+          </Link>
+          . Voor juridisch advies gaat u naar een adviseur of naar de
+          organisatie die erover gaat.
+        </span>
+      </Paragraph>
       {toonBronstatus && status !== undefined && (
         <BronStatus status={status} transport={instellingen.transport} />
       )}
@@ -891,16 +904,13 @@ const Chat = ({
       </div>
 
       <form ref={formRef} className="rhc-mox-chat-input" onSubmit={verzend}>
-        <label htmlFor="chat-invoer">
-          <VisuallyHidden>Uw vraag</VisuallyHidden>
-        </label>
+        <FieldLabel htmlFor="chat-invoer">Uw vraag</FieldLabel>
         {/* RHC Textarea geeft geen ref door; dezelfde classes op een textarea. */}
         <textarea
           ref={invoerRef}
           className="utrecht-textarea utrecht-textarea--html-textarea rhc-textarea"
           id="chat-invoer"
           autoComplete="off"
-          placeholder="Waarmee kan ik u helpen?"
           value={invoer}
           onChange={(event) => setInvoer(event.target.value)}
           onKeyDown={(event) => {
@@ -943,15 +953,6 @@ const Chat = ({
               : ""}
         </p>
       </form>
-
-      <Paragraph className="rhc-mox-chat-disclaimer">
-        <Icon icon="info-circle" />
-        De antwoorden van deze assistent worden door AI gemaakt en kunnen fouten
-        bevatten. De assistent gebruikt onder meer het KVK Handelsregister, de
-        KOOP Regelingenbank, RegelRecht en de RVO. Controleer belangrijke
-        informatie altijd bij de oorspronkelijke bron. Heeft u juridisch advies
-        nodig? Vraag het dan aan een adviseur of de organisatie die erover gaat.
-      </Paragraph>
     </section>
   );
 };

@@ -7,7 +7,7 @@ import {
   getBerichtenboxVariant,
   getFlagsFromServerCookie,
 } from "@/app/actions";
-import { getDemoOrganisatieId, getDemoPersonas } from "@/demo";
+import { getDemoOrganisatieId, getDemoPersonas, getDemoZaken } from "@/demo";
 import {
   DEMO_COMPONENT_NAMES,
   DEMO_LISTS,
@@ -37,12 +37,14 @@ export default async function PublicLayout({
   /** Show the Keycloak login among the prototype options (landing page). */
   keycloakLogin?: boolean;
 }) {
-  const [flags, persona, personas, berichtenboxVariant] = await Promise.all([
-    getFlagsFromServerCookie(),
-    getActievePersona(),
-    getDemoPersonas(),
-    getBerichtenboxVariant(),
-  ]);
+  const [flags, persona, personas, berichtenboxVariant, zaken] =
+    await Promise.all([
+      getFlagsFromServerCookie(),
+      getActievePersona(),
+      getDemoPersonas(),
+      getBerichtenboxVariant(),
+      getDemoZaken("lopend"),
+    ]);
   const [organisatie, naam, ingelogd] = await Promise.all([
     getActieveOrganisatie(persona),
     getIngelogdeNaam(persona),
@@ -78,7 +80,13 @@ export default async function PublicLayout({
               <div className="main-navigation rhc-grid__cell rhc-grid__cell-t-3">
                 <Navigation
                   berichtenboxBadge={<OngelezenBadge />}
-                  lopendeZakenBadge={<ZakenBadge />}
+                  lopendeZakenBadge={
+                    <ZakenBadge
+                      actieNodig={
+                        zaken.filter((zaak) => zaak.actieNodig).length
+                      }
+                    />
+                  }
                   naam={naam}
                   actieveOrganisatieId={
                     organisatie ? getDemoOrganisatieId(organisatie) : undefined
@@ -103,7 +111,7 @@ export default async function PublicLayout({
               className={
                 withNavigation
                   ? "rhc-grid__cell rhc-grid__cell-t-9 rhc-mox-main-container"
-                  : "rhc-grid__cell rhc-mox-row-gap"
+                  : "rhc-grid__cell rhc-mox-stack"
               }
             >
               <Breadcrumb />

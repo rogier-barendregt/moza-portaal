@@ -36,21 +36,22 @@ const voorvoegsel: Record<StatusStep["soort"], string> = {
 
 /** Voortgang van een zaak als genummerde stappen, zoals in moza-poc. */
 const StatusTrack = ({ stappen }: { stappen: StatusStep[] }) => (
-  <ol className="rhc-mox-status-track">
+  <ol className="rhc-mox-marker-list rhc-mox-status-track">
     {stappen.map((stap, index) => (
       <li
         key={stap.titel}
+        className="rhc-mox-marker-list__item"
         aria-current={stap.soort === "huidig" ? "step" : undefined}
       >
         {/* Alleen beeld: de soort stap staat al in de verborgen tekst. */}
-        <span className="rhc-mox-status-marker" aria-hidden="true">
+        <span className="rhc-mox-marker-list__marker" aria-hidden="true">
           {stap.soort === "voltooid" || stap.soort === "afgerond" ? (
             <CheckIcon />
           ) : (
             index + 1
           )}
         </span>
-        <details open={stap.open}>
+        <details open={stap.open || stap.soort === "huidig"}>
           <summary>
             <VisuallyHidden>{voorvoegsel[stap.soort]}</VisuallyHidden>
             {stap.titel}

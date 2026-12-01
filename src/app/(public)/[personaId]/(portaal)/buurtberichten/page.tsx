@@ -11,7 +11,6 @@ import {
   NietRelevantKnop,
   RelevantItem,
 } from "@/components/save/saveActions";
-import PageNumberNavigation from "@/components/pageNumberNavigation";
 import ShareButton from "@/components/ShareButton";
 import { getDemoBuurtberichten } from "@/demo";
 import PageSearch from "@/layouts/search";
@@ -29,6 +28,13 @@ const OmgevingsberichtenPage = async () => {
         Berichten over de omgeving van uw bedrijfsadres. Denk aan werkzaamheden,
         vergunningen en verkeersmaatregelen.
       </Paragraph>
+
+      {berichten.length === 0 && (
+        <Paragraph>
+          Er zijn nu geen berichten over de buurt van uw bedrijfsadres. Een
+          nieuw bericht verschijnt hier vanzelf.
+        </Paragraph>
+      )}
 
       {berichten.map((bericht) => {
         const item = {
@@ -71,8 +77,6 @@ const OmgevingsberichtenPage = async () => {
           </RelevantItem>
         );
       })}
-
-      <PageNumberNavigation maxVisiblePages={5} page={1} totalPages={5} />
     </>
   );
 };

@@ -156,11 +156,11 @@ const PersonaPaneel = ({
                   style={
                     persona.profiel
                       ? ({
-                          "--prototype-persona-kleur": `var(--rhc-color-${persona.profiel.kleur}-100)`,
-                          "--prototype-persona-label-kleur": `var(--rhc-color-${persona.profiel.labelKleur ?? persona.profiel.kleur}-100)`,
+                          "--prototype-persona-color": `var(--rhc-color-${persona.profiel.kleur}-100)`,
+                          "--prototype-persona-label-color": `var(--rhc-color-${persona.profiel.labelKleur ?? persona.profiel.kleur}-100)`,
                         } as CSSProperties)
                       : ({
-                          "--prototype-persona-label-kleur": `var(--rhc-color-${soortVan(persona).kleur}-100)`,
+                          "--prototype-persona-label-color": `var(--rhc-color-${soortVan(persona).kleur}-100)`,
                         } as CSSProperties)
                   }
                 >

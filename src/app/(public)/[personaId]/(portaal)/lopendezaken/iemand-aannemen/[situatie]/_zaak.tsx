@@ -280,10 +280,10 @@ const Zaak = ({
 
   return (
     <>
-      <div className="rhc-mox-card rhc-mox-row-gap">
+      <PageSearch />
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <ZakenTabs actief="lopend" />
         <Heading level={1}>{onderwerp}</Heading>
-        <PageSearch />
 
         <section className="rhc-mox-stack" aria-labelledby="zaak-gegevens">
           <Heading level={2} id="zaak-gegevens">
@@ -385,7 +385,7 @@ const Zaak = ({
                 vervangt niets; de oude regel blijft staan met de nieuwe
                 erboven.
               </Paragraph>
-              <ol className="rhc-mox-timeline">
+              <ol className="rhc-mox-marker-list rhc-mox-timeline">
                 {[...zichtbaar].reverse().map((g, index) => (
                   <TimelineItem
                     key={g.id}

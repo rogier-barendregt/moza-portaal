@@ -43,7 +43,7 @@ const NewSubsidieForm = ({ kvk }: { kvk: string }) => {
     <>
       <Heading level={1}>Nieuwe subsidie aanvragen</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <form
           className="rhc-mox-stack rhc-mox-stack--2xl"
           onSubmit={(e) => {

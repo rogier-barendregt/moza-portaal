@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Dossier ingediend - Personeel en rollen",
 };
 
-/** Bevestiging na Dossier indienen, met of zonder iets te versturen. */
+/** Bevestiging na Versturen of Afronden, met of zonder iets te versturen. */
 const VerstuurdPage = async () => {
   const situaties = await getDemoIemandAannemenSituaties();
   return (

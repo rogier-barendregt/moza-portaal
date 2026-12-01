@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
-import {
-  Heading,
-  Paragraph,
-  Table,
-  TableBody,
-  TableCell,
-  TableHeader,
-  TableHeaderCell,
-  TableRow,
-} from "@/components/rhc";
+import { Heading, Paragraph } from "@/components/rhc";
 import { getDemoDoneTasks, getDemoMustTasks, type DemoDoneTask } from "@/demo";
 import {
   getActieveOrganisatie,
   getActievePersona,
 } from "@/app/(public)/_persona";
-import { formatDatum } from "../berichtenbox/_formatDatum";
 import TaskSection from "../_tasks/taskSection";
+import DoneTable from "./_doneTable";
 import TopicFilter, { isTaskTopic } from "../_tasks/topicFilter";
 import PageSearch from "@/layouts/search";
 import { taskQuestions } from "@/layouts/search/pageSuggestions";
@@ -29,30 +20,7 @@ const DoneSection = ({ tasks }: { tasks: DemoDoneTask[] }) =>
       <Heading level={2} id="al-gedaan">
         Al gedaan
       </Heading>
-      <div className="rhc-mox-table-container">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHeaderCell scope="col">Taak</TableHeaderCell>
-              <TableHeaderCell scope="col">Gedaan op</TableHeaderCell>
-              <TableHeaderCell scope="col">Door</TableHeaderCell>
-              <TableHeaderCell scope="col">Organisatie</TableHeaderCell>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {tasks.map((task) => (
-              <TableRow key={task.id}>
-                <TableCell>{task.title}</TableCell>
-                <TableCell className="rhc-mox-table-cell-date">
-                  {formatDatum(task.date)}
-                </TableCell>
-                <TableCell>{task.handledBy}</TableCell>
-                <TableCell>{task.organisation}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <DoneTable tasks={tasks} />
     </section>
   );
 
@@ -77,12 +45,12 @@ const MustPage = async ({
     <>
       <Heading level={1}>Wat u moet doen</Heading>
       <PageSearch pageSuggestions={taskQuestions(shown, "/wat-u-moet-doen")} />
-      <Paragraph>
+      {/* <Paragraph>
         Dit moet uw bedrijf volgens de wet regelen. Wat het eerst moet, staat
         bovenaan.
-      </Paragraph>
+      </Paragraph> */}
 
-      <div className="rhc-mox-card rhc-grid__gap-2xl">
+      <div className="rhc-mox-card rhc-mox-grid--gap-2xl">
         <TopicFilter
           basePath="/wat-u-moet-doen"
           tasks={tasks}
@@ -92,8 +60,9 @@ const MustPage = async ({
 
         {shown.length === 0 && (
           <Paragraph>
-            Bij dit onderwerp hoeft u nu niets te doen. Kies een ander onderwerp
-            of bekijk alles.
+            {topic
+              ? "Bij dit onderwerp hoeft u nu niets te doen. Kies een ander onderwerp of bekijk alles."
+              : "U hoeft nu niets te doen. Wij laten het u weten als er iets verandert."}
           </Paragraph>
         )}
         <TaskSection

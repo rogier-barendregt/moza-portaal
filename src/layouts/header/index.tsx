@@ -39,7 +39,9 @@ const Header = ({
   const accountLabel = actieveOrganisatieNaam ? (
     <>
       <span>{naam}</span>{" "}
-      <span className="mox-header-organization">{actieveOrganisatieNaam}</span>
+      <span className="rhc-mox-header-organization">
+        {actieveOrganisatieNaam}
+      </span>
     </>
   ) : (
     naam
@@ -53,7 +55,7 @@ const Header = ({
         className={
           signedIn
             ? "utrecht-page-header"
-            : "utrecht-page-header header-landing"
+            : "utrecht-page-header rhc-mox-header--landing"
         }
       >
         {metMenu && <MenuKnop />}

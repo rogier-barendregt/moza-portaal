@@ -1,7 +1,7 @@
-import { AccordionProvider, Heading } from "@/components/rhc";
+import { AccordionProvider, Heading, VisuallyHidden } from "@/components/rhc";
 import type { DemoTask } from "@/demo";
 import { formatDatum } from "../berichtenbox/_formatDatum";
-import { TaskBadges, TaskDetails } from "./taskItem";
+import { hasBadges, TaskBadges, TaskDetails } from "./taskItem";
 
 /**
  * A group of tasks with a heading, each task as an accordion section. The id
@@ -36,7 +36,13 @@ const TaskSection = ({
                   ? `${task.title}, uiterlijk ${formatDatum(task.deadline)}`
                   : task.title}
               </span>
-              <TaskBadges task={task} />
+              {hasBadges(task) && (
+                <span className="rhc-mox-cluster">
+                  {/* A pause between title and status for screen readers. */}
+                  <VisuallyHidden>, </VisuallyHidden>
+                  <TaskBadges task={task} />
+                </span>
+              )}
             </>
           ),
           body: <TaskDetails task={task} badges={false} />,

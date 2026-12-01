@@ -35,9 +35,9 @@ const ContactmomentenPage = ({ kvk }: { kvk: string }) => {
     <>
       <Heading level={1}>Contactmomenten</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <CountdownBar onComplete={handleCountdownEnd} ref={countdownRef} />
-        <ol className="rhc-mox-timeline">
+        <ol className="rhc-mox-marker-list rhc-mox-timeline">
           {data?.Notificaties?.map((notificatie, index) => {
             return (
               <ContactMoment

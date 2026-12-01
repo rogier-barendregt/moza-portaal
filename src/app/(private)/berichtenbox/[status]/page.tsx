@@ -87,8 +87,8 @@ const BerichtenboxPage = async ({
       <Heading level={1}>Mijn Berichtenbox</Heading>
       <PageSearch />
       <div className="rhc-grid">
-        <div className="rhc-grid__cell rhc-grid__cell-d-8 rhc-mox-row-gap">
-          <div className="rhc-mox-card">
+        <div className="rhc-grid__cell rhc-grid__cell-d-8 rhc-mox-stack">
+          <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
             <nav aria-label="Berichtenbox">
               <ul className="rhc-mox-tabs">
                 {tabs.map((tab) => (

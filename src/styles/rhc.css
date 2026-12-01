@@ -23,6 +23,16 @@
 .rhc-theme.mox-theme {
 	--rhc-text-font-weight-medium: 500;
 	--rhc-mox-transition-duration: 150ms;
+	/* Larger changes, such as opening a panel or a dialog. */
+	--rhc-mox-transition-duration-slow: 250ms;
+	/* Something that fades out on its own, such as a short message. */
+	--rhc-mox-transition-duration-slower: 500ms;
+	/* Animations; the same steps as the transitions. */
+	--rhc-mox-animation-duration: 150ms;
+	--rhc-mox-animation-duration-slow: 250ms;
+	--rhc-mox-animation-duration-slower: 500ms;
+	/* Something that keeps moving, such as a skeleton. */
+	--rhc-mox-animation-duration-slowest: 1s;
 	--rhc-mox-transition-easing: ease-out;
 	--rhc-mox-target-size-min: 1.5rem;
 
@@ -30,12 +40,14 @@
 	--rhc-mox-step-gap: var(--rhc-space-lg);
 
 	--rhc-mox-page-margin: var(--rhc-space-max-xl);
+	/* Room between the header and the content, inside the page body. */
+	--utrecht-page-body-padding-block-start: var(--rhc-space-xl);
 
-	@media (width >=768px) {
+	@media (width >= 768px) {
 		--rhc-mox-page-margin: var(--rhc-space-max-2xl);
 	}
 
-	@media (width >=1024px) {
+	@media (width >= 1024px) {
 		--rhc-mox-page-margin: var(--rhc-space-max-5xl);
 	}
 
@@ -48,7 +60,7 @@
 	--nl-heading-level-3-font-size: 1.5rem;
 	--nl-paragraph-font-size: 1.125rem;
 	--nl-number-badge-font-size: var(--rhc-text-font-size-xs);
-	--nl-number-badge-font-weight: var(--rhc-text-font-weight-medium);
+	--nl-number-badge-font-weight: var(--rhc-text-font-weight-semi-bold);
 	--nl-data-badge-font-size: var(--rhc-text-font-size-xs);
 	--rhc-data-summary-item-key-font-weight: var(
 		--rhc-text-font-weight-semi-bold
@@ -61,12 +73,52 @@
 	--utrecht-table-header-cell-font-weight: var(--rhc-text-font-weight-medium);
 
 	--rhc-color-foreground-link: var(--rhc-color-lintblauw-600);
-	--rhc-nav-bar-border-color: var(--rhc-color-cool-grey-200);
-	--nl-heading-level-1-color: var(--rhc-color-core-500);
+	--rhc-nav-bar-border-color: var(--rhc-mox-border-color-subtle);
+	--rhc-mox-heading-color: var(--rhc-color-cool-grey-700);
+	--nl-heading-level-1-color: var(--rhc-mox-heading-color);
+	--nl-heading-level-2-color: var(--rhc-mox-heading-color);
+	--nl-heading-level-3-color: var(--rhc-mox-heading-color);
+	--nl-heading-level-4-color: var(--rhc-mox-heading-color);
+	--nl-heading-level-5-color: var(--rhc-mox-heading-color);
+	--nl-heading-level-6-color: var(--rhc-mox-heading-color);
 	--rhc-sidenav-link-color: var(--rhc-color-foreground-default);
+	--utrecht-link-color: var(--rhc-color-lintblauw-500);
+	--utrecht-link-hover-color: var(--rhc-color-lintblauw-600);
 	--utrecht-separator-color: var(--rhc-color-transparent);
 	--rhc-focus-outline-color: var(--rhc-color-core-500);
-	--utrecht-accordion-section-border-color: var(--rhc-color-cool-grey-300);
+	--utrecht-button-primary-action-disabled-background-color: var(
+		--rhc-color-cool-grey-100
+	);
+	--utrecht-button-primary-action-disabled-border-color: var(
+		--rhc-color-cool-grey-300
+	);
+	--utrecht-button-primary-action-disabled-color: var(
+		--rhc-color-cool-grey-400
+	);
+	/* Shared states of interactive elements: current, hover/focus, active. */
+	--rhc-mox-interactive-current-background: var(--rhc-color-cool-grey-100);
+	--rhc-mox-interactive-hover-background: var(--rhc-color-cool-grey-200);
+	--rhc-mox-interactive-active-background: var(--rhc-color-cool-grey-300);
+	/* Borders of boxes and dividers. */
+	--rhc-mox-border-color-subtle: var(--rhc-color-cool-grey-200);
+	--rhc-mox-border-color-default: var(--rhc-color-cool-grey-300);
+	/* Raised: a card on the page. Overlay: a popover, dropdown or dialog. */
+	--rhc-mox-shadow-raised: 0 0 6px 0 var(--rhc-color-light-cool-grey-200);
+	--rhc-mox-shadow-overlay: 0 0 6px 0 var(--rhc-color-light-cool-grey-300);
+	/* Stacking: above its siblings, such as a button over a link that covers
+	  a row; and attached to an element over the content, such as a list
+	  that unfolds or a toggletip. */
+	/* Behind a modal dialog or drawer. */
+	--rhc-mox-backdrop: color-mix(
+		in srgb,
+		var(--rhc-color-zwart) 50%,
+		transparent
+	);
+	--rhc-mox-z-raised: 1;
+	--rhc-mox-z-popup: 10;
+	/* A focus ring drawn inside the element, such as in a list or tab. */
+	--rhc-mox-focus-offset-inset: calc(-1 * var(--rhc-focus-outline-width));
+	--utrecht-accordion-section-border-color: var(--rhc-mox-border-color-default);
 	--utrecht-accordion-section-hover-border-color: var(
 		--rhc-color-cool-grey-400
 	);
@@ -110,9 +162,6 @@ body {
 	font-weight: var(--rhc-text-font-weight-default);
 	line-height: var(--rhc-text-line-height-md);
 	min-block-size: 100dvh;
-	/* @media (width >=980px) {
-		row-gap: var(--rhc-space-lg);
-	} */
 
 	> .utrecht-page-body {
 		flex: 1 0 auto;
@@ -123,12 +172,8 @@ body {
 	margin-block-start: var(--rhc-space-md);
 	margin-inline-start: var(--rhc-space-md);
 	&:focus-visible {
-		background-color: var(--rhc-color-cool-grey-200);
+		background-color: var(--rhc-mox-interactive-hover-background);
 	}
-}
-
-main {
-	margin-block-start: var(--rhc-space-xl);
 }
 
 .rhc-mox-main-container {
@@ -139,8 +184,7 @@ main {
 }
 
 /* --- Stacks --- */
-.rhc-mox-stack,
-.rhc-mox-row-gap {
+.rhc-mox-stack {
 	align-content: start;
 	display: grid;
 	gap: var(--rhc-space-xl);
@@ -151,9 +195,13 @@ main {
 	}
 }
 
-:is(.rhc-mox-stack, .rhc-mox-row-gap, .rhc-mox-card)
+:is(.rhc-mox-stack, .rhc-mox-card)
 	> :is(div, p, span):empty:not(.rhc-mox-skeleton) {
 	position: absolute;
+}
+
+.rhc-mox-stack--none {
+	gap: 0;
 }
 
 .rhc-mox-stack--sm {
@@ -189,6 +237,7 @@ main {
 	--utrecht-alert-margin-block-start: 0;
 	--utrecht-form-field-margin-block-end: 0;
 	--utrecht-form-field-margin-block-start: 0;
+	--utrecht-alert-border-radius: var(--rhc-border-radius-sm);
 
 	.utrecht-page-header__content,
 	.utrecht-page-body__content {
@@ -219,12 +268,14 @@ main {
 		margin-block-end: var(--rhc-space-xl);
 	}
 	.rhc-nav-bar__container {
-		border-block-end-color: var(--rhc-color-cool-grey-300);
+		border-block-end-color: var(--rhc-mox-border-color-default);
 		border-block-end-width: var(--rhc-border-width-lg);
 
 		padding-inline: var(--rhc-space-md);
 	}
 	.rhc-mox-site-name {
+		margin-inline-end: var(--rhc-space-2xl);
+
 		.rhc-nav-bar__label {
 			font-size: var(--rhc-text-font-size-lg);
 			font-weight: var(--rhc-text-font-weight-semi-bold);
@@ -242,7 +293,7 @@ main {
 		gap: var(--rhc-space-sm);
 	}
 
-	.mox-header-organization {
+	.rhc-mox-header-organization {
 		font-weight: var(--rhc-text-font-weight-semi-bold);
 		margin-inline-start: var(--rhc-space-md);
 	}
@@ -253,10 +304,6 @@ main {
 
 	.rhc-mox-header-organizations__identity > * + * {
 		margin-inline-start: var(--rhc-space-sm);
-	}
-
-	#heading {
-		margin-inline-end: var(--rhc-space-2xl);
 	}
 
 	.utrecht-page-header {
@@ -279,10 +326,10 @@ main {
 		text-decoration: none;
 		&:hover,
 		&:focus-visible {
-			background-color: var(--rhc-color-cool-grey-200);
+			background-color: var(--rhc-mox-interactive-hover-background);
 		}
 		&:active {
-			background-color: var(--rhc-color-cool-grey-300);
+			background-color: var(--rhc-mox-interactive-active-background);
 		}
 	}
 
@@ -290,7 +337,6 @@ main {
 		margin-inline-start: auto;
 	}
 
-	/* As high as the links in the header. */
 	.utrecht-page-header .rhc-language-navigation__trigger {
 		padding-block: var(--rhc-nav-bar-link-padding-block-start)
 			var(--rhc-nav-bar-link-padding-block-end);
@@ -302,10 +348,10 @@ main {
 		text-decoration: none;
 		&:hover,
 		&:focus-visible {
-			background-color: var(--rhc-color-cool-grey-200);
+			background-color: var(--rhc-mox-interactive-hover-background);
 		}
 		&:active {
-			background-color: var(--rhc-color-cool-grey-300);
+			background-color: var(--rhc-mox-interactive-active-background);
 		}
 	}
 
@@ -322,33 +368,33 @@ main {
 	/* In the header it unfolds below the button. */
 	.utrecht-page-header .rhc-language-navigation__list {
 		border-radius: var(--rhc-border-radius-sm);
-		box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-300);
+		box-shadow: var(--rhc-mox-shadow-overlay);
 		inset-block-start: 100%;
 		inset-inline-end: 0;
 		max-inline-size: none;
 		min-inline-size: max-content;
 		position: absolute;
-		z-index: 1;
+		z-index: var(--rhc-mox-z-popup);
 	}
 
 	/* Every language choice: in the header and in the menu. */
 	.rhc-language-navigation__list {
 		/* RHC puts the hover background of the other languages on the li. */
 		li:active {
-			background-color: var(--rhc-color-cool-grey-300);
+			background-color: var(--rhc-mox-interactive-active-background);
 		}
 		a {
 			text-decoration: none;
 			&[aria-current] {
-				background: var(--rhc-color-cool-grey-100);
+				background: var(--rhc-mox-interactive-current-background);
 				font-weight: var(--rhc-text-font-weight-semi-bold);
 
 				&:hover,
 				&:focus-visible {
-					background: var(--rhc-color-cool-grey-200);
+					background: var(--rhc-mox-interactive-hover-background);
 				}
 				&:active {
-					background: var(--rhc-color-cool-grey-300);
+					background: var(--rhc-mox-interactive-active-background);
 				}
 			}
 		}
@@ -375,7 +421,7 @@ main {
 		}
 	}
 
-	@media (width >=980px) {
+	@media (width >= 980px) {
 		.utrecht-page-header .rhc-logo__caption {
 			display: none;
 		}
@@ -425,12 +471,9 @@ span {
 	max-inline-size: 75ch;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5 {
-	color: var(--rhc-color-cool-grey-600) !important;
+/* Headings without an RHC class; :where() keeps components in charge. */
+:where(.rhc-theme) :where(h1, h2, h3, h4, h5, h6) {
+	color: var(--rhc-mox-heading-color);
 }
 
 /* ==== Forms ============================================================== */
@@ -441,8 +484,16 @@ button {
 	max-inline-size: 20ch;
 }
 
-.utrecht-textbox {
+.utrecht-textbox,
+.rhc-textarea,
+.rhc-form-field-select {
+	border-color: var(--rhc-color-lintblauw-500);
+	border-width: var(--rhc-border-width-md);
 	max-inline-size: 100%;
+	&:hover,
+	&:focus-visible {
+		border-color: var(--rhc-color-lintblauw-600);
+	}
 }
 
 /* Width that fits the expected answer. On the text input itself, or on the
@@ -612,15 +663,15 @@ button {
 			}
 		}
 		&[aria-current] {
-			background-color: var(--rhc-color-cool-grey-100);
+			background-color: var(--rhc-mox-interactive-current-background);
 			font-weight: var(--rhc-text-font-weight-semi-bold);
 		}
 		&:hover,
 		&:focus-visible {
-			background-color: var(--rhc-color-cool-grey-200);
+			background-color: var(--rhc-mox-interactive-hover-background);
 		}
 		&:active {
-			background-color: var(--rhc-color-cool-grey-300);
+			background-color: var(--rhc-mox-interactive-active-background);
 		}
 	}
 
@@ -643,7 +694,7 @@ button {
 			inset-block-start: 0;
 			inset-inline-start: var(--rhc-mox-page-margin, 0);
 			position: absolute;
-			z-index: 1;
+			z-index: var(--rhc-mox-z-raised);
 		}
 
 		.rhc-mox-menu-lists:not(.rhc-mox-menu-lists--open) {
@@ -662,7 +713,7 @@ button {
 		}
 	}
 
-	@media (width >=980px) {
+	@media (width >= 980px) {
 		.rhc-mox-menu-account {
 			display: none;
 		}
@@ -671,11 +722,12 @@ button {
 	.rhc-mox-menu-heading {
 		font-size: var(--rhc-text-font-size-md);
 		font-weight: var(--rhc-text-font-weight-semi-bold);
-		margin-block-end: var(--rhc-space-sm);
 		padding-inline: var(--rhc-sidenav-link-padding-inline-start, 0);
 	}
 
 	.rhc-mox-menu-organizations {
+		display: grid;
+		gap: var(--rhc-space-sm);
 		padding-block: var(--rhc-space-md) var(--rhc-space-2xl);
 	}
 
@@ -702,7 +754,7 @@ button {
 .rhc-page-footer {
 	--rhc-page-footer-background-color: var(--rhc-color-lintblauw-500);
 	:is(h2, h3, h4, h5, h6) {
-		color: inherit !important;
+		color: inherit;
 		font-size: var(--rhc-text-font-size-lg);
 	}
 
@@ -722,8 +774,54 @@ button {
 /* --- Text --- */
 small,
 .rhc-theme .rhc-mox-small-text {
-	color: var(--rhc-color-foreground-subtle);
+	color: var(--rhc-color-cool-grey-600);
 	font-size: var(--rhc-text-font-size-sm);
+}
+
+/* At most two lines, then an ellipsis, such as a summary in a list. */
+.rhc-mox-line-clamp {
+	-webkit-box-orient: vertical;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+/* HTML from an API, such as the text of an article. Its markup is not ours,
+  so spacing uses the flow pattern instead of gap. */
+.rhc-mox-rich-text {
+	> * + * {
+		margin-block-start: var(--rhc-space-lg);
+	}
+
+	:is(h2, h3, h4) {
+		font-weight: var(--rhc-text-font-weight-bold);
+		margin-block-start: var(--rhc-space-2xl);
+	}
+
+	h2 {
+		font-size: var(--nl-heading-level-2-font-size);
+	}
+
+	h3 {
+		font-size: var(--nl-heading-level-3-font-size);
+	}
+
+	:is(ul, ol) {
+		padding-inline-start: var(--rhc-space-2xl);
+	}
+
+	ul {
+		list-style: disc;
+	}
+
+	ol {
+		list-style: decimal;
+	}
+
+	a {
+		color: var(--nl-link-color, var(--utrecht-link-color));
+		text-decoration: underline;
+	}
 }
 
 .rhc-mox-semi-bold {
@@ -752,7 +850,7 @@ small,
 }
 
 .rhc-theme.mox-theme {
-	@media (width >=768px) {
+	@media (width >= 768px) {
 		.rhc-data-summary--columns {
 			column-gap: var(--rhc-space-lg);
 			display: grid;
@@ -767,7 +865,8 @@ small,
 
 /* --- Spinner --- */
 .rhc-mox-spinner {
-	animation: rhc-mox-spin 1s linear infinite;
+	animation: rhc-mox-spin var(--rhc-mox-animation-duration-slowest) linear
+		infinite;
 	block-size: 1em;
 	border: 0.15em solid var(--rhc-color-cool-grey-500);
 	border-block-start-color: transparent;
@@ -777,7 +876,8 @@ small,
 	vertical-align: -0.15em;
 
 	@media (prefers-reduced-motion: reduce) {
-		animation-duration: 3s;
+		/* Slower than normal, also with these steps. */
+		animation-duration: calc(3 * var(--rhc-mox-animation-duration-slowest));
 	}
 }
 
@@ -817,7 +917,8 @@ small,
 	max-inline-size: unset;
 
 	@media (prefers-reduced-motion: no-preference) {
-		animation: rhc-mox-skeleton-shimmer 2s ease-in-out infinite;
+		animation: rhc-mox-skeleton-shimmer
+			var(--rhc-mox-animation-duration-slowest) ease-in-out infinite;
 	}
 }
 
@@ -854,8 +955,10 @@ small,
 @media (prefers-reduced-motion: no-preference) {
 	.rhc-mox-changed-value {
 		animation:
-			rhc-mox-changed-value-weight 600ms 150ms,
-			rhc-mox-changed-value-size 400ms var(--rhc-mox-transition-easing) 150ms;
+			rhc-mox-changed-value-weight var(--rhc-mox-animation-duration-slower)
+				var(--rhc-mox-animation-duration),
+			rhc-mox-changed-value-size var(--rhc-mox-animation-duration-slower)
+				var(--rhc-mox-transition-easing) var(--rhc-mox-animation-duration);
 		display: inline-block;
 	}
 }
@@ -908,11 +1011,8 @@ small,
 }
 
 .utrecht-accordion__panel {
-	margin-block-start: var(--rhc-space-lg);
+	padding-block-start: var(--rhc-space-lg);
 	padding-inline: var(--rhc-space-4xl);
-	.utrecht-action-group {
-		margin-block-end: var(--rhc-space-xl);
-	}
 	&:not([hidden]) {
 		display: grid;
 		gap: var(--rhc-space-lg);
@@ -923,23 +1023,39 @@ small,
 	align-items: baseline;
 	gap: var(--rhc-space-lg);
 	scroll-margin-block-start: var(--rhc-space-xl);
+	/* Title at the start, a group of badges at the end; the badges go to
+	  their own line when there is no room. */
 	.utrecht-accordion__button-label {
 		align-items: center;
 		display: flex;
-	}
-	.rhc-mox-text-badge {
-		margin-inline-start: var(--rhc-space-md);
+		flex-wrap: wrap;
+		gap: var(--rhc-space-md) var(--rhc-space-xl);
+		inline-size: 100%;
+		justify-content: space-between;
+		min-inline-size: 100%;
+		padding-inline-end: var(--rhc-space-2xl);
 	}
 	&[aria-expanded="true"] {
-		background-color: var(--rhc-color-cool-grey-100) !important;
+		background-color: var(--rhc-mox-interactive-current-background) !important;
 	}
 	&:hover,
 	&:focus-visible {
-		background-color: var(--rhc-color-cool-grey-200) !important;
+		background-color: var(--rhc-mox-interactive-hover-background) !important;
 	}
 	&:active {
-		background-color: var(--rhc-color-cool-grey-300) !important;
+		background-color: var(--rhc-mox-interactive-active-background) !important;
 	}
+}
+
+/* In a selected card the card already has a background: an open section only
+  shows its own background on hover, focus and while pressed. */
+.rhc-mox-card--selected
+	.utrecht-accordion__button[aria-expanded="true"]:not(
+		:hover,
+		:focus-visible,
+		:active
+	) {
+	background-color: transparent !important;
 }
 
 /* Only after the first paint (AccordionProvider): a section that starts open
@@ -949,17 +1065,17 @@ small,
 		interpolate-size: allow-keywords;
 
 		.utrecht-accordion__button-icon {
-			transition: transform 250ms ease;
+			transition: transform var(--rhc-mox-transition-duration-slow) ease;
 		}
 
 		.utrecht-accordion__panel {
 			block-size: auto;
 			overflow: clip;
 			transition:
-				block-size 250ms ease,
-				opacity 250ms ease,
-				padding-block 250ms ease,
-				display 250ms allow-discrete;
+				block-size var(--rhc-mox-transition-duration-slow) ease,
+				opacity var(--rhc-mox-transition-duration-slow) ease,
+				padding-block var(--rhc-mox-transition-duration-slow) ease,
+				display var(--rhc-mox-transition-duration-slow) allow-discrete;
 
 			@starting-style {
 				block-size: 0;
@@ -979,7 +1095,8 @@ small,
 /* --- Action group --- */
 .rhc-theme.mox-theme .utrecht-action-group {
 	align-items: center;
-	@media (width <=768px) {
+	padding-block-start: var(--rhc-space-xl);
+	@media (width < 768px) {
 		a,
 		button {
 			inline-size: 100%;
@@ -987,13 +1104,20 @@ small,
 		}
 	}
 	/* Also in a narrow card, such as three next to each other. */
-	@container rhc-mox-card (width < 20rem) {
+	@container rhc-mox-card (width < 22rem) {
 		a,
-		button {
+		button,
+		.utrecht-button-link {
 			inline-size: 100%;
 			max-inline-size: 100%;
 		}
 	}
+}
+
+/* At the block end, also when the cards in a row differ in length. */
+.rhc-mox-card > .utrecht-action-group:last-child,
+.rhc-mox-card__action {
+	margin-block-start: auto;
 }
 
 /* Verder is first in the HTML: at the block start when wrapped, at the inline end in a row. */
@@ -1008,6 +1132,10 @@ small,
 		padding-inline: var(--rhc-space-md);
 		text-align: start;
 		text-decoration: none;
+	}
+	/* A deleting action apart from the others, at the end of its line. */
+	.rhc-mox-link-button--danger {
+		margin-inline-start: auto;
 	}
 }
 
@@ -1070,13 +1198,25 @@ small,
 .rhc-theme.mox-theme {
 	.rhc-mox-fade-out {
 		@media (prefers-reduced-motion: no-preference) {
-			transition: opacity 500ms ease-out;
+			transition: opacity var(--rhc-mox-transition-duration-slower) ease-out;
 		}
 	}
 
 	.rhc-mox-fade-out--hidden {
 		opacity: 0;
 	}
+}
+
+.utrecht-alert {
+	--utrecht-alert-border-width: var(--rhc-border-width-sm);
+	--utrecht-alert-info-background-color: var(--rhc-color-hemelblauw-50);
+	--utrecht-alert-info-border-color: var(--rhc-color-hemelblauw-100);
+	--utrecht-alert-ok-background-color: var(--rhc-color-groen-50);
+	--utrecht-alert-ok-border-color: var(--rhc-color-groen-100);
+	--utrecht-alert-warning-background-color: var(--rhc-color-oranje-50);
+	--utrecht-alert-warning-border-color: var(--rhc-color-oranje-100);
+	--utrecht-alert-error-background-color: var(--rhc-color-rood-50);
+	--utrecht-alert-error-border-color: var(--rhc-color-rood-100);
 }
 
 .utrecht-alert__icon {
@@ -1115,9 +1255,9 @@ small,
 
 		.utrecht-icon {
 			border-radius: var(--rhc-border-radius-md);
-			outline: var(--utrecht-focus-outline-width)
-				var(--utrecht-focus-outline-style) var(--utrecht-focus-outline-color);
-			outline-offset: var(--utrecht-focus-outline-offset);
+			outline: var(--rhc-focus-outline-width) var(--rhc-focus-outline-style)
+				var(--rhc-focus-outline-color);
+			outline-offset: var(--rhc-focus-outline-offset);
 		}
 	}
 }
@@ -1148,11 +1288,37 @@ small,
 		}
 
 		&:focus-visible {
-			outline: var(--utrecht-focus-outline-width)
-				var(--utrecht-focus-outline-style) var(--utrecht-focus-outline-color);
-			outline-offset: var(--utrecht-focus-outline-offset);
+			outline: var(--rhc-focus-outline-width) var(--rhc-focus-outline-style)
+				var(--rhc-focus-outline-color);
+			outline-offset: var(--rhc-focus-outline-offset);
 		}
 	}
+}
+
+/* --- Track and fill --- */
+/* A lane with a filled part: the base of the progress bar and of the bars in
+  a bar graph. Set --rhc-mox-track-fill (0 to 1) on the fill. */
+.rhc-mox-track {
+	--rhc-mox-track-border-width: var(--rhc-border-width-sm);
+
+	background-color: var(--rhc-color-cool-grey-50);
+	block-size: var(--rhc-space-xl);
+	border: var(--rhc-mox-track-border-width) solid
+		var(--rhc-mox-border-color-subtle);
+	border-radius: var(--rhc-border-radius-round);
+	display: flex;
+	overflow: hidden;
+}
+
+.rhc-mox-track__fill {
+	background-color: var(
+		--rhc-mox-track-fill-color,
+		var(--rhc-color-lintblauw-500)
+	);
+	block-size: 100%;
+	border-radius: var(--rhc-border-radius-round);
+	flex-shrink: 0;
+	inline-size: calc(var(--rhc-mox-track-fill, 0) * 100%);
 }
 
 /* --- Bar graph --- */
@@ -1194,8 +1360,9 @@ small,
 	margin: 0;
 }
 
+/* A fill from the track primitive, with its own colour, pattern and border. */
 .rhc-mox-bar-graph__bar {
-	background-color: var(
+	--rhc-mox-track-fill-color: var(
 		--rhc-mox-bar-graph-color,
 		var(--rhc-color-lintblauw-400)
 	);
@@ -1203,37 +1370,28 @@ small,
 	block-size: var(--rhc-space-xl);
 	border: var(--rhc-border-width-sm) solid
 		var(--rhc-mox-bar-graph-border-color, var(--rhc-color-cool-grey-500));
-	border-radius: var(--rhc-border-radius-round);
+	box-sizing: border-box;
+	/* Without a track: next to the value, which keeps 5rem. */
 	inline-size: max(
 		var(--rhc-border-width-md),
-		calc(var(--rhc-mox-bar-graph-fill, 0) * (100% - 5rem))
+		calc(var(--rhc-mox-track-fill, 0) * (100% - 5rem))
 	);
 }
 
 .rhc-mox-bar-graph__track {
-	--rhc-mox-bar-graph-track-border-width: var(--rhc-border-width-sm);
-
-	background-color: var(--rhc-color-cool-grey-50);
-	block-size: var(--rhc-space-xl);
-	border: var(--rhc-mox-bar-graph-track-border-width) solid
-		var(--rhc-color-cool-grey-200);
-	border-radius: var(--rhc-border-radius-round);
-	display: flex;
 	inline-size: calc(100% - 5rem);
-	overflow: hidden;
 
+	/* The bar covers the border of the track, so their edges line up. */
 	> .rhc-mox-bar-graph__bar {
-		box-sizing: border-box;
-		flex-shrink: 0;
 		inline-size: max(
 			var(--rhc-border-width-md),
 			calc(
-				var(--rhc-mox-bar-graph-fill, 0) *
-					(100% + 2 * var(--rhc-mox-bar-graph-track-border-width))
+				var(--rhc-mox-track-fill, 0) *
+					(100% + 2 * var(--rhc-mox-track-border-width))
 			)
 		);
-		margin-block: calc(-1 * var(--rhc-mox-bar-graph-track-border-width));
-		margin-inline-start: calc(-1 * var(--rhc-mox-bar-graph-track-border-width));
+		margin-block: calc(-1 * var(--rhc-mox-track-border-width));
+		margin-inline-start: calc(-1 * var(--rhc-mox-track-border-width));
 	}
 }
 
@@ -1268,19 +1426,24 @@ small,
 	.rhc-mox-card {
 		/* Content can respond to the width of the card. */
 		container: rhc-mox-card / inline-size;
-		display: flex;
-		flex-direction: column;
-		gap: var(--rhc-space-lg);
-	}
+		padding: var(--rhc-space-lg);
 
-	/* At the block end, also when the cards in a row differ in length. */
-	.rhc-mox-card > .utrecht-action-group:last-child,
-	.rhc-mox-card__action {
-		margin-block-start: auto;
+		/* With rhc-mox-stack the stack sets the layout and its gap modifiers. */
+		&:not(.rhc-mox-stack) {
+			display: flex;
+			flex-direction: column;
+			/* gap: var(--rhc-space-lg); */
+		}
+		&.rhc-grid__cell {
+			border: var(--rhc-border-width-sm) solid
+				var(--rhc-mox-border-color-default);
+			border-radius: var(--rhc-border-radius-sm);
+		}
 	}
 
 	.rhc-mox-card.rhc-mox-card--selected {
-		border-color: var(--rhc-color-core-500);
+		background-color: var(--rhc-color-groen-50);
+		border-color: var(--rhc-color-groen-300);
 	}
 }
 
@@ -1298,7 +1461,7 @@ small,
 	grid-template-columns: minmax(0, 1fr);
 }
 
-.mox-card-topic-list {
+.rhc-mox-topic-list {
 	display: flex;
 	flex-direction: column;
 	gap: var(--rhc-space-3xl);
@@ -1378,14 +1541,14 @@ small,
 
 	background-color: var(--rhc-color-wit);
 	border-radius: var(--rhc-border-radius-md);
-	box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-400);
+	box-shadow: var(--rhc-mox-shadow-overlay);
 	gap: var(--rhc-space-md);
 	inline-size: 100%;
 	inset-block-start: calc(100% + var(--rhc-space-xs));
 	inset-inline-start: 0;
 	padding: var(--rhc-space-md) 0;
 	position: absolute;
-	z-index: 10;
+	z-index: var(--rhc-mox-z-popup);
 
 	&[hidden] {
 		display: none;
@@ -1410,17 +1573,17 @@ small,
 	}
 
 	&.utrecht-listbox__option--active {
-		background-color: var(--rhc-color-cool-grey-100);
+		background-color: var(--rhc-mox-interactive-current-background);
 		color: inherit;
 		font-weight: var(--rhc-text-font-weight-semi-bold);
 	}
 
 	&:hover {
-		background-color: var(--rhc-color-cool-grey-200);
+		background-color: var(--rhc-mox-interactive-hover-background);
 		color: inherit;
 	}
 	&:active {
-		background-color: var(--rhc-color-cool-grey-300);
+		background-color: var(--rhc-mox-interactive-active-background);
 		color: inherit;
 	}
 }
@@ -1430,7 +1593,7 @@ small,
 	background: var(--rhc-color-wit);
 	border: 0;
 	border-radius: var(--rhc-border-radius-md);
-	box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-400);
+	box-shadow: var(--rhc-mox-shadow-overlay);
 	color: inherit;
 	display: flex;
 	flex-direction: column;
@@ -1448,7 +1611,7 @@ small,
 	}
 
 	&::backdrop {
-		background: color-mix(in srgb, var(--rhc-color-zwart) 40%, transparent);
+		background: var(--rhc-mox-backdrop);
 	}
 
 	&[open] {
@@ -1467,12 +1630,15 @@ small,
 }
 
 .rhc-mox-chat-messages {
-	block-size: max(24rem, 50dvh);
-	border: var(--rhc-border-width-sm) solid var(--rhc-color-cool-grey-200);
+	border: var(--rhc-border-width-sm) solid var(--rhc-mox-border-color-subtle);
 	border-radius: var(--rhc-border-radius-md);
+	border-width: var(--rhc-border-width-md);
 	display: flex;
 	flex-direction: column;
 	gap: var(--rhc-space-3xl);
+	/* Grows with the conversation up to half the screen, then scrolls. */
+	max-block-size: max(24rem, 50dvh);
+	min-block-size: 12rem;
 	overflow-y: auto;
 	padding: var(--rhc-space-lg);
 	padding-block-end: calc(var(--rhc-space-lg) + var(--rhc-size-icon-md));
@@ -1493,53 +1659,80 @@ small,
 	padding: var(--rhc-space-md) var(--rhc-space-lg);
 }
 
+/* The tail in two layers: the border colour, and on top the background, one
+  border width smaller. It also covers the border where it meets the bubble. */
 .rhc-mox-chat-message,
 .rhc-mox-chat-suggestions {
+	--rhc-mox-chat-tail-size: var(--rhc-size-icon-md);
+	--rhc-mox-chat-tail-shape: shape(
+		from 0% 0%,
+		line to 100% 0%,
+		line to 20% 80%,
+		curve to 0% 80% with 0% 100%
+	);
 	position: relative;
 
-	&:before {
-		background-color: inherit;
-		block-size: var(--rhc-size-icon-md);
-		clip-path: shape(
-			from 0% 0%,
-			line to 100% 0%,
-			line to 20% 80%,
-			curve to 0% 80% with 0% 100%
-		);
+	&::before,
+	&::after {
+		clip-path: var(--rhc-mox-chat-tail-shape);
 		content: "";
-		inline-size: var(--rhc-size-icon-md);
-		inset-block-end: calc(-1 * var(--rhc-size-icon-md));
-		inset-inline-start: var(--rhc-size-icon-md);
+		inset-block-start: 100%;
 		position: absolute;
+	}
+
+	&::before {
+		background-color: var(--rhc-mox-chat-border-color);
+		block-size: var(--rhc-mox-chat-tail-size);
+		inline-size: var(--rhc-mox-chat-tail-size);
+		inset-inline-start: var(--rhc-mox-chat-tail-size);
+	}
+
+	&::after {
+		background-color: inherit;
+		block-size: calc(
+			var(--rhc-mox-chat-tail-size) - 2.5 * var(--rhc-mox-chat-border-width)
+		);
+		inline-size: calc(
+			var(--rhc-mox-chat-tail-size) - 2.5 * var(--rhc-mox-chat-border-width)
+		);
+		inset-inline-start: calc(
+			var(--rhc-mox-chat-tail-size) + var(--rhc-mox-chat-border-width)
+		);
 	}
 }
 
 .rhc-mox-chat-message--assistant,
 .rhc-mox-chat-card,
-.rhc-mox-chat-suggestions {
-	--rhc-mox-chat-border-color: var(--rhc-color-cool-grey-300);
+.rhc-mox-chat-suggestions,
+.rhc-mox-chat-message--user {
+	--rhc-mox-chat-border-color: var(--rhc-mox-border-color-default);
+	--rhc-mox-chat-border-width: var(--rhc-border-width-md);
 
 	align-self: flex-start;
 	background-color: var(--rhc-color-cool-grey-100);
-	filter: drop-shadow(1px 0 0 var(--rhc-mox-chat-border-color))
-		drop-shadow(-1px 0 0 var(--rhc-mox-chat-border-color))
-		drop-shadow(0 1px 0 var(--rhc-mox-chat-border-color))
-		drop-shadow(0 -1px 0 var(--rhc-mox-chat-border-color));
+	border: var(--rhc-mox-chat-border-width) solid
+		var(--rhc-mox-chat-border-color);
 }
 
 .rhc-mox-chat-message--user {
 	align-self: flex-end;
+	--rhc-mox-chat-border-color: var(--rhc-color-lintblauw-700);
+	--rhc-mox-chat-tail-shape: shape(
+		from 0% 0%,
+		line to 100% 0%,
+		line to 100% 80%,
+		curve to 80% 80% with 100% 100%
+	);
 	background-color: var(--rhc-color-lintblauw-700);
 	color: var(--rhc-color-wit);
 
-	&:before {
-		clip-path: shape(
-			from 0% 0%,
-			line to 100% 0%,
-			line to 100% 80%,
-			curve to 80% 80% with 100% 100%
-		);
-		inset-inline: auto var(--rhc-size-icon-md);
+	&::before {
+		inset-inline: auto var(--rhc-mox-chat-tail-size);
+	}
+
+	&::after {
+		inset-inline: auto
+			calc(var(--rhc-mox-chat-tail-size) + var(--rhc-mox-chat-border-width));
 	}
 
 	.nl-paragraph {
@@ -1572,7 +1765,7 @@ small,
 
 .rhc-mox-chat-sources {
 	border-block-start: var(--rhc-border-width-sm) solid
-		var(--rhc-color-cool-grey-300);
+		var(--rhc-mox-border-color-default);
 	display: grid;
 	gap: var(--rhc-space-sm);
 	padding-block-start: var(--rhc-space-md);
@@ -1591,27 +1784,12 @@ small,
 	}
 }
 
-.rhc-mox-chat-badge {
-	align-items: center;
-	background-color: var(--rhc-color-groen-100);
-	border-radius: var(--rhc-border-radius-md);
-	display: inline-flex;
-	font-size: var(--rhc-text-font-size-sm);
-	gap: var(--rhc-space-sm);
-	inline-size: fit-content;
-	padding: var(--rhc-space-2xs) var(--rhc-space-sm);
-
-	.utrecht-icon {
-		color: var(--rhc-color-groen-600);
-	}
-}
-
-.rhc-mox-chat-energy {
+.rhc-mox-chat-figures {
 	display: grid;
 	gap: var(--rhc-space-md);
 }
 
-.rhc-mox-energy-figures {
+.rhc-mox-figures {
 	display: grid;
 	gap: var(--rhc-space-lg);
 	grid-template-columns: repeat(2, 1fr);
@@ -1622,12 +1800,12 @@ small,
 	}
 }
 
-.rhc-mox-energy-value {
+.rhc-mox-figure-value {
 	display: block;
 	font-weight: var(--rhc-text-font-weight-bold);
 }
 
-.rhc-mox-energy-threshold {
+.rhc-mox-figure-threshold {
 	align-items: center;
 	display: flex;
 	font-size: var(--rhc-text-font-size-sm);
@@ -1642,11 +1820,11 @@ small,
 	}
 }
 
-.rhc-mox-energy-threshold--above::before {
+.rhc-mox-figure-threshold--above::before {
 	background-color: var(--rhc-color-oranje-500);
 }
 
-.rhc-mox-energy-threshold--below::before {
+.rhc-mox-figure-threshold--below::before {
 	background-color: var(--rhc-color-groen-600);
 }
 
@@ -1658,7 +1836,8 @@ small,
 }
 
 .rhc-mox-wait {
-	animation: rhc-mox-wait 1s steps(4) infinite;
+	animation: rhc-mox-wait var(--rhc-mox-animation-duration-slower) steps(4)
+		infinite;
 	aspect-ratio: 4;
 	background: radial-gradient(
 			circle closest-side,
@@ -1705,9 +1884,9 @@ small,
 
 .rhc-mox-dropdown__menu {
 	background-color: var(--rhc-mox-dropdown-background, var(--rhc-color-wit));
-	border: var(--rhc-border-width-sm) solid var(--rhc-color-cool-grey-400);
+	border: var(--rhc-border-width-sm) solid var(--rhc-mox-border-color-default);
 	border-radius: var(--rhc-border-radius-sm);
-	box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-300);
+	box-shadow: var(--rhc-mox-shadow-overlay);
 	list-style: none;
 	min-inline-size: max-content;
 
@@ -1756,9 +1935,9 @@ small,
 	white-space: nowrap;
 
 	&:focus-visible {
-		outline: var(--utrecht-focus-outline-width)
-			var(--utrecht-focus-outline-style) var(--utrecht-focus-outline-color);
-		outline-offset: calc(-1 * var(--utrecht-focus-outline-width));
+		outline: var(--rhc-focus-outline-width) var(--rhc-focus-outline-style)
+			var(--rhc-focus-outline-color);
+		outline-offset: var(--rhc-mox-focus-offset-inset);
 	}
 
 	.utrecht-icon svg {
@@ -1769,7 +1948,7 @@ small,
 	&[aria-current="true"] {
 		background-color: var(
 			--rhc-mox-dropdown-item-selected-background,
-			var(--rhc-color-cool-grey-100)
+			var(--rhc-mox-interactive-current-background)
 		);
 		font-weight: var(--rhc-text-font-weight-semi-bold);
 	}
@@ -1778,13 +1957,13 @@ small,
 	&:focus-visible {
 		background-color: var(
 			--rhc-mox-dropdown-item-hover-background,
-			var(--rhc-color-cool-grey-200)
+			var(--rhc-mox-interactive-hover-background)
 		);
 	}
 	&:active {
 		background-color: var(
 			--rhc-mox-dropdown-item-active-background,
-			var(--rhc-color-cool-grey-300)
+			var(--rhc-mox-interactive-active-background)
 		);
 	}
 }
@@ -1835,13 +2014,15 @@ small,
 			[role="option"],
 			[tabindex]:not([tabindex="-1"], dialog),
 			.rhc-language-navigation__list__item,
+			/* All cards, so selecting and deselecting both fade. */
+			.rhc-mox-card,
 			.rhc-mox-row-linked,
 			.rhc-nav-bar__link
 		) {
 		transition-duration: var(--rhc-mox-transition-duration);
+		/* Not outline and box-shadow: the focus ring appears at once. */
 		transition-property:
-			color, background-color, border-color, outline-color, outline-offset,
-			text-decoration-color, box-shadow;
+			color, background-color, border-color, text-decoration-color;
 		transition-timing-function: var(--rhc-mox-transition-easing);
 	}
 
@@ -1918,7 +2099,7 @@ small,
 		display: grid;
 		grid-template-columns: 1fr;
 
-		@media (width >=768px) {
+		@media (width >= 768px) {
 			grid-template-columns: repeat(2, 1fr);
 		}
 
@@ -1933,10 +2114,13 @@ small,
 					var(--rhc-border-width-default)
 				)
 				solid
-				var(--rhc-navigation-list-item-border-color, var(--rhc-color-grijs-300));
+				var(
+					--rhc-navigation-list-item-border-color,
+					var(--rhc-mox-border-color-default)
+				);
 		}
 
-		@media (width >=768px) {
+		@media (width >= 768px) {
 			> li:nth-child(2) .rhc-navigation-list__item {
 				border-block-start: var(
 						--rhc-navigation-list-item-border-width,
@@ -1988,6 +2172,38 @@ small,
 
 /* --- Pagination --- */
 .rhc-theme.mox-theme {
+	.ams-pagination {
+		margin-block-start: var(--rhc-space-2xl);
+	}
+	.ams-pagination__list {
+		gap: var(--rhc-space-lg);
+	}
+	.ams-pagination__link {
+		border-color: transparent;
+		border-radius: var(--rhc-border-radius-sm);
+		border-style: solid;
+		border-width: var(--rhc-border-width-sm);
+		font-size: var(--rhc-text-font-size-md);
+		justify-content: center;
+		min-block-size: var(--rhc-space-4xl);
+		min-inline-size: var(--rhc-space-4xl);
+		padding-block: var(--rhc-space-sm);
+		padding-inline: var(--rhc-space-md);
+		text-decoration: none;
+		span.ams-icon svg {
+			margin-block-end: var(--rhc-space-xs);
+			vertical-align: middle;
+		}
+		&[aria-current] {
+			background-color: var(--rhc-mox-interactive-current-background);
+			border-color: var(--rhc-color-lintblauw-500);
+			color: var(--rhc-color-lintblauw-500);
+		}
+		&:hover,
+		&:focus-visible {
+			background-color: var(--rhc-mox-interactive-hover-background);
+		}
+	}
 	.ams-icon {
 		align-self: center;
 	}
@@ -2001,34 +2217,21 @@ small,
 
 /* --- Progress bar --- */
 .rhc-mox-progressbar {
-	background-color: var(--rhc-color-cool-grey-50);
-	block-size: var(--rhc-space-xl);
-	border: var(--rhc-border-width-sm) solid var(--rhc-color-cool-grey-200);
-	border-radius: var(--rhc-border-radius-round);
-	border-width: var(--rhc-border-width-sm);
 	inline-size: 100%;
-	overflow: hidden;
 }
 
-.rhc-mox-progressbar-track {
-	background-color: var(--rhc-color-lintblauw-500);
-	block-size: 100%;
-	border-radius: var(--rhc-border-radius-round);
-}
-
+/* In an info alert the bar takes the colours of that alert. */
 .utrecht-alert--info .rhc-mox-progressbar {
+	--rhc-mox-track-fill-color: var(--utrecht-alert-icon-info-color);
 	border-color: var(--rhc-color-lintblauw-100);
 }
 
-.utrecht-alert--info .rhc-mox-progressbar-track {
-	background-color: var(--utrecht-alert-icon-info-color);
-}
-
-.rhc-mox-progressbar--indeterminate .rhc-mox-progressbar-track {
+.rhc-mox-progressbar--indeterminate .rhc-mox-track__fill {
 	inline-size: 40%;
 
 	@media (prefers-reduced-motion: no-preference) {
-		animation: rhc-mox-progressbar-indeterminate 1.4s ease-in-out infinite;
+		animation: rhc-mox-progressbar-indeterminate
+			var(--rhc-mox-animation-duration-slower) ease-in-out infinite;
 	}
 }
 
@@ -2072,7 +2275,8 @@ small,
 		white-space: nowrap;
 
 		@media (prefers-reduced-motion: no-preference) {
-			transition: transform 150ms var(--rhc-mox-transition-easing);
+			transition: transform var(--rhc-mox-transition-duration)
+				var(--rhc-mox-transition-easing);
 		}
 	}
 	.rhc-mox-range-slider__limits {
@@ -2200,9 +2404,9 @@ small,
 
 		&:focus-visible {
 			border-radius: var(--rhc-border-radius-round);
-			outline: var(--utrecht-focus-outline-width)
-				var(--utrecht-focus-outline-style) var(--utrecht-focus-outline-color);
-			outline-offset: calc(var(--utrecht-focus-outline-offset) * 3);
+			outline: var(--rhc-focus-outline-width) var(--rhc-focus-outline-style)
+				var(--rhc-focus-outline-color);
+			outline-offset: calc(var(--rhc-focus-outline-offset) * 3);
 		}
 	}
 
@@ -2239,79 +2443,99 @@ small,
 	}
 }
 
-/* --- Status track --- */
-.rhc-mox-status-track {
+/* --- Marker list --- */
+/* A list in which each item has a round marker and a line to the next item:
+  the base of the StatusTrack and the Timeline. The colours come from custom
+  properties, so a component only sets those. */
+.rhc-mox-marker-list {
+	/* A grey dashed line, for what has not happened yet. */
+	--rhc-mox-marker-line-dashed: repeating-linear-gradient(
+		var(--rhc-color-cool-grey-400) 0 4px,
+		transparent 4px 8px
+	);
+
 	display: grid;
 	gap: var(--rhc-mox-step-gap);
+}
 
-	> li {
-		display: flex;
-		gap: var(--rhc-space-md);
-		position: relative;
+.rhc-mox-marker-list__item {
+	--rhc-mox-marker-background: var(--rhc-color-info-500);
+	--rhc-mox-marker-border-color: var(--rhc-mox-marker-background);
+	--rhc-mox-marker-color: var(--rhc-color-wit);
+	/* The line to the next item: a colour or a gradient. */
+	--rhc-mox-marker-line: var(--rhc-mox-marker-background);
+	/* How long the line of the last item fades out. */
+	--rhc-mox-marker-line-fade: var(--rhc-space-5xl);
 
-		> .rhc-mox-status-marker {
-			background-color: var(--rhc-color-groen-600);
-			block-size: var(--rhc-mox-step-size);
-			border-radius: var(--rhc-border-radius-round);
-			color: var(--rhc-color-wit);
-			display: grid;
-			flex-shrink: 0;
-			font-weight: var(--rhc-text-font-weight-bold);
-			inline-size: var(--rhc-mox-step-size);
-			place-items: center;
+	display: flex;
+	gap: var(--rhc-space-md);
+	position: relative;
 
-			.utrecht-icon {
-				block-size: var(--utrecht-icon-size);
-				inline-size: var(--utrecht-icon-size);
-			}
-
-			svg {
-				block-size: 100%;
-				inline-size: 100%;
-			}
-		}
-
-		&::after {
-			background-color: var(--rhc-color-groen-600);
-			content: "";
-			inline-size: var(--rhc-border-width-md);
-			inset-block: var(--rhc-mox-step-size) calc(-1 * var(--rhc-mox-step-gap));
-			inset-inline-start: calc(
-				var(--rhc-mox-step-size) / 2 - var(--rhc-border-width-md) / 2
-			);
-			position: absolute;
-		}
-
-		&:last-child::after {
-			inset-block-end: 0;
-			mask-image: linear-gradient(
-				#000 calc(100% - var(--rhc-space-5xl)),
-				transparent
-			);
-		}
+	&::after {
+		background: var(--rhc-mox-marker-line);
+		content: "";
+		inline-size: var(--rhc-border-width-md);
+		inset-block: var(--rhc-mox-step-size) calc(-1 * var(--rhc-mox-step-gap));
+		inset-inline-start: calc(
+			var(--rhc-mox-step-size) / 2 - var(--rhc-border-width-md) / 2
+		);
+		position: absolute;
 	}
 
-	> [aria-current="step"] {
-		> .rhc-mox-status-marker {
-			background-color: var(--rhc-color-lintblauw-500);
-		}
-
-		~ li > .rhc-mox-status-marker {
-			background-color: var(--rhc-color-cool-grey-500);
-		}
-
-		&::after,
-		~ li::after {
-			background: repeating-linear-gradient(
-				var(--rhc-color-cool-grey-400) 0 4px,
-				transparent 4px 8px
-			);
-		}
+	&:last-child::after {
+		inset-block-end: 0;
+		mask-image: linear-gradient(
+			#000 calc(100% - var(--rhc-mox-marker-line-fade)),
+			transparent
+		);
 	}
 }
 
-/* Disclosure of a step or event: shared with the Timeline. */
-:is(.rhc-mox-status-track, .rhc-mox-timeline) {
+.rhc-mox-marker-list__marker {
+	background-color: var(--rhc-mox-marker-background);
+	block-size: var(--rhc-mox-step-size);
+	border: var(--rhc-border-width-md) solid var(--rhc-mox-marker-border-color);
+	border-radius: var(--rhc-border-radius-round);
+	box-sizing: border-box;
+	color: var(--rhc-mox-marker-color);
+	display: grid;
+	flex-shrink: 0;
+	font-weight: var(--rhc-text-font-weight-bold);
+	inline-size: var(--rhc-mox-step-size);
+	place-items: center;
+
+	.utrecht-icon {
+		block-size: var(--utrecht-icon-size);
+		inline-size: var(--utrecht-icon-size);
+	}
+
+	svg {
+		block-size: 100%;
+		inline-size: 100%;
+	}
+}
+
+/* --- Status track --- */
+/* Steps of a case: done in green, the current one in blue, later ones grey
+  with a dashed line. */
+.rhc-mox-status-track {
+	> li {
+		--rhc-mox-marker-background: var(--rhc-color-groen-600);
+	}
+
+	> [aria-current="step"] {
+		--rhc-mox-marker-background: var(--rhc-color-lintblauw-500);
+		--rhc-mox-marker-line: var(--rhc-mox-marker-line-dashed);
+	}
+
+	> [aria-current="step"] ~ li {
+		--rhc-mox-marker-background: var(--rhc-color-cool-grey-500);
+		--rhc-mox-marker-line: var(--rhc-mox-marker-line-dashed);
+	}
+}
+
+/* Disclosure of a step or event in a marker list. */
+.rhc-mox-marker-list {
 	details {
 		flex: 1;
 		min-inline-size: 0;
@@ -2331,7 +2555,7 @@ small,
 		}
 
 		.utrecht-icon {
-			transition: transform 150ms;
+			transition: transform var(--rhc-mox-transition-duration);
 		}
 	}
 
@@ -2346,8 +2570,9 @@ small,
 			block-size: 0;
 			overflow: clip;
 			transition:
-				block-size 250ms ease,
-				content-visibility 250ms allow-discrete;
+				block-size var(--rhc-mox-transition-duration-slow) ease,
+				content-visibility var(--rhc-mox-transition-duration-slow)
+					allow-discrete;
 		}
 
 		details[open]::details-content {
@@ -2378,74 +2603,6 @@ small,
 	padding: 0;
 }
 
-/* --- Icon list: rows with an icon, a title and one line of text --- */
-.rhc-mox-icon-list {
-	/* border: var(--rhc-border-width-sm) solid var(--rhc-color-cool-grey-200);
-	border-radius: var(--rhc-border-radius-md); */
-	display: grid;
-	list-style: none;
-	margin: 0;
-	padding: 0;
-
-	> li {
-		max-inline-size: none;
-	}
-
-	/* > li + li {
-		border-block-start: var(--rhc-border-width-sm) solid
-			var(--rhc-color-cool-grey-200);
-	} */
-}
-
-.rhc-mox-icon-list__item {
-	align-items: start;
-	column-gap: var(--rhc-space-md);
-	display: flex;
-	padding-block: var(--rhc-space-md);
-	padding-inline: var(--rhc-space-md);
-	.rhc-mox-icon-list__title {
-		color: var(--rhc-color-foreground-link);
-		font-size: var(--rhc-text-font-size-md);
-		margin-block-end: var(--rhc-space-sm);
-		text-decoration-line: underline;
-		text-decoration-skip-ink: all;
-		text-decoration-thickness: 1px;
-	}
-	&:hover,
-	&:focus-visible {
-		background-color: var(--rhc-color-cool-grey-200);
-	}
-	&:active {
-		background-color: var(--rhc-color-cool-grey-300);
-	}
-}
-
-.rhc-mox-icon-list a.rhc-mox-icon-list__item {
-	color: inherit;
-	text-decoration: none;
-
-	&:hover .rhc-mox-icon-list__title {
-		text-decoration: underline;
-	}
-
-	&:focus-visible {
-		outline: var(--utrecht-focus-outline-width)
-			var(--utrecht-focus-outline-style) var(--utrecht-focus-outline-color);
-		outline-offset: calc(-1 * var(--utrecht-focus-outline-width));
-	}
-}
-
-.rhc-mox-icon-list__text {
-	display: grid;
-	flex: 1;
-	row-gap: var(--rhc-space-2xs);
-}
-
-.rhc-mox-icon-list__title {
-	color: var(--rhc-color-foreground-default);
-	font-weight: var(--rhc-text-font-weight-semi-bold);
-}
-
 /* --- Sum: amounts under each other on the right, the outcome below a line --- */
 .rhc-mox-sum {
 	.rhc-data-summary__item {
@@ -2469,7 +2626,7 @@ small,
 
 .rhc-mox-sum__total {
 	border-block-start: var(--rhc-border-width-md) solid
-		var(--rhc-color-cool-grey-300);
+		var(--rhc-mox-border-color-default);
 	font-weight: var(--rhc-text-font-weight-semi-bold);
 
 	.rhc-data-summary__item-value {
@@ -2543,7 +2700,9 @@ small,
 /* --- Sticky info box --- */
 .rhc-mox-sticky-info-box {
 	align-self: start;
-	background-color: var(--rhc-color-lintblauw-50);
+	background-color: var(--rhc-color-cool-grey-100);
+	border: var(--rhc-border-width-sm) solid var(--rhc-mox-border-color-default);
+	border-radius: var(--rhc-border-radius-sm);
 	display: grid;
 	gap: var(--rhc-space-md);
 	inset-block-start: var(--rhc-space-xl);
@@ -2597,9 +2756,9 @@ small,
 
 	&:focus-visible {
 		border-radius: var(--rhc-border-radius-md);
-		outline: var(--utrecht-focus-outline-width)
-			var(--utrecht-focus-outline-style) var(--utrecht-focus-outline-color);
-		outline-offset: var(--utrecht-focus-outline-offset);
+		outline: var(--rhc-focus-outline-width) var(--rhc-focus-outline-style)
+			var(--rhc-focus-outline-color);
+		outline-offset: var(--rhc-focus-outline-offset);
 	}
 
 	&:disabled {
@@ -2684,6 +2843,7 @@ small,
 /* --- Table --- */
 .rhc-theme.mox-theme {
 	.utrecht-table__header-cell {
+		padding-block-start: var(--rhc-space-md);
 		vertical-align: bottom;
 	}
 
@@ -2722,11 +2882,126 @@ small,
 	--utrecht-table-cell-padding-block-start: var(--rhc-space-sm);
 }
 
+/* --- Message table --- */
+/* On a small screen each message becomes a block: mark on the left, then
+  sender, subject, date and attachment under each other, actions on the
+  right. The table and its parts have explicit roles in the markup, so screen
+  readers still read a table when the display changes. */
+@media (width < 768px) {
+	.rhc-mox-message-table {
+		thead {
+			block-size: 1px;
+			clip-path: inset(50%);
+			inline-size: 1px;
+			overflow: hidden;
+			position: absolute;
+			white-space: nowrap;
+		}
+
+		tbody tr {
+			border-block-end: var(--rhc-border-width-sm) solid
+				var(--rhc-mox-border-color-default);
+			column-gap: var(--rhc-space-md);
+			display: grid;
+			grid-template-areas:
+				"mark sender sender actions"
+				"mark subject subject actions"
+				"mark date attachment actions";
+			grid-template-columns: auto minmax(0, 1fr) auto auto;
+			padding-block: var(--rhc-space-md);
+			row-gap: var(--rhc-space-xs);
+		}
+
+		tbody td {
+			border: 0;
+			display: block;
+			padding: 0;
+		}
+
+		tbody td:nth-child(1) {
+			grid-area: mark;
+		}
+
+		tbody td:nth-child(2) {
+			grid-area: sender;
+		}
+
+		tbody td:nth-child(3) {
+			grid-area: subject;
+		}
+
+		tbody td:nth-child(4) {
+			grid-area: date;
+		}
+
+		tbody td:nth-child(5) {
+			grid-area: attachment;
+		}
+
+		tbody td:nth-child(6) {
+			grid-area: actions;
+		}
+	}
+}
+
+/* --- Case table --- */
+/* On a small screen each case becomes a block, in the order of a message:
+  organisation, subject, date and status. Explicit roles in the markup keep
+  it a table for screen readers. */
+@media (width < 768px) {
+	.rhc-mox-case-table {
+		thead {
+			block-size: 1px;
+			clip-path: inset(50%);
+			inline-size: 1px;
+			overflow: hidden;
+			position: absolute;
+			white-space: nowrap;
+		}
+
+		tbody tr {
+			border-block-end: var(--rhc-border-width-sm) solid
+				var(--rhc-mox-border-color-default);
+			display: grid;
+			grid-template-areas:
+				"organisation"
+				"subject"
+				"date"
+				"status";
+			padding-block: var(--rhc-space-md);
+			row-gap: var(--rhc-space-xs);
+		}
+
+		tbody td {
+			border: 0;
+			display: block;
+			padding: 0;
+		}
+
+		tbody td:nth-child(1) {
+			grid-area: organisation;
+		}
+
+		tbody td:nth-child(2) {
+			grid-area: subject;
+		}
+
+		tbody td:nth-child(3) {
+			grid-area: date;
+		}
+
+		tbody td:nth-child(4) {
+			grid-area: status;
+			justify-self: start;
+		}
+	}
+}
+
 /* --- Tabs --- */
 .rhc-mox-tabs {
 	--rhc-mox-tabs-fade: calc(2 * var(--rhc-space-max-5xl));
 	box-shadow: inset 0 calc(-1 * var(--rhc-border-width-lg)) 0
-		var(--rhc-color-cool-grey-300);
+		var(--rhc-mox-border-color-default);
 	display: flex;
 	gap: var(--rhc-space-sm);
 	overflow-x: auto;
@@ -2773,6 +3048,7 @@ small,
 	background-color: var(--rhc-color-wit);
 	/* Room for the line of the tabs; the background stops above it. */
 	border-block-end: var(--rhc-border-width-lg) solid transparent;
+	border-radius: 0;
 	border-start-end-radius: var(--rhc-border-radius-sm);
 	border-start-start-radius: var(--rhc-border-radius-sm);
 	display: flex;
@@ -2782,23 +3058,29 @@ small,
 	text-decoration: none !important;
 	white-space: nowrap;
 	&[aria-current] {
-		--utrecht-link-focus-background-color: var(--rhc-color-cool-grey-100);
-		background-color: var(--rhc-color-cool-grey-100);
+		--utrecht-link-focus-background-color: var(
+			--rhc-mox-interactive-current-background
+		);
+		background-color: var(--rhc-mox-interactive-current-background);
 		border-block-end-color: var(--rhc-color-lintblauw-500);
 		font-weight: var(--rhc-text-font-weight-semi-bold);
 	}
 	&:hover,
 	&:focus-visible {
 		/* Utrecht sets the background of a focused link with this property. */
-		--utrecht-link-focus-background-color: var(--rhc-color-cool-grey-200);
-		background-color: var(--rhc-color-cool-grey-200);
+		--utrecht-link-focus-background-color: var(
+			--rhc-mox-interactive-hover-background
+		);
+		background-color: var(--rhc-mox-interactive-hover-background);
 	}
 	&:active {
-		--utrecht-link-focus-background-color: var(--rhc-color-cool-grey-300);
-		background-color: var(--rhc-color-cool-grey-300);
+		--utrecht-link-focus-background-color: var(
+			--rhc-mox-interactive-active-background
+		);
+		background-color: var(--rhc-mox-interactive-active-background);
 	}
 	&:focus-visible {
-		outline-offset: calc(-1 * var(--utrecht-focus-outline-width, 2px));
+		outline-offset: var(--rhc-mox-focus-offset-inset);
 	}
 }
 
@@ -2853,7 +3135,7 @@ small,
 	color: var(--rhc-color-foreground-default);
 	display: inline-flex;
 	font-size: var(--rhc-text-font-size-xs);
-	font-weight: var(--rhc-text-font-weight-regular);
+	font-weight: var(--rhc-text-font-weight-semi-bold);
 	gap: var(--rhc-space-sm);
 	line-height: var(--rhc-text-line-height-sm);
 	min-inline-size: min-content;
@@ -2914,90 +3196,38 @@ small,
 	}
 
 	&:focus-visible {
-		outline: var(--utrecht-focus-outline-width)
-			var(--utrecht-focus-outline-style) var(--utrecht-focus-outline-color);
-		outline-offset: var(--utrecht-focus-outline-offset, 2px);
+		outline: var(--rhc-focus-outline-width) var(--rhc-focus-outline-style)
+			var(--rhc-focus-outline-color);
+		outline-offset: var(--rhc-focus-outline-offset);
 	}
 }
 
 /* --- Timeline --- */
-.rhc-mox-timeline {
-	display: grid;
-	gap: var(--rhc-mox-step-gap);
-}
-
+/* Events, each with a status colour and a dashed line in that colour. */
 .rhc-mox-timeline__item {
-	--rhc-mox-timeline-background-color: var(--rhc-color-info-500);
-	--rhc-mox-timeline-border-color: var(--rhc-mox-timeline-background-color);
-	--rhc-mox-timeline-icon-color: var(--rhc-color-wit);
-	--rhc-mox-timeline-line-color: var(--rhc-mox-timeline-background-color);
-
-	display: flex;
-	gap: var(--rhc-space-md);
-	position: relative;
-
-	&::after {
-		background: repeating-linear-gradient(
-			var(--rhc-mox-timeline-line-color) 0 4px,
-			transparent 4px 8px
-		);
-		content: "";
-		inline-size: var(--rhc-border-width-md);
-		inset-block: var(--rhc-mox-step-size) calc(-1 * var(--rhc-mox-step-gap));
-		inset-inline-start: calc(
-			var(--rhc-mox-step-size) / 2 - var(--rhc-border-width-md) / 2
-		);
-		position: absolute;
-	}
-
-	&:last-child::after {
-		inset-block-end: 0;
-		mask-image: linear-gradient(
-			#000 calc(100% - var(--rhc-space-2xl)),
-			transparent
-		);
-	}
-}
-
-.rhc-mox-timeline__marker {
-	background-color: var(--rhc-mox-timeline-background-color);
-	block-size: var(--rhc-mox-step-size);
-	border: var(--rhc-border-width-md) solid var(--rhc-mox-timeline-border-color);
-	border-radius: var(--rhc-border-radius-round);
-	box-sizing: border-box;
-	color: var(--rhc-mox-timeline-icon-color);
-	display: grid;
-	flex-shrink: 0;
-	inline-size: var(--rhc-mox-step-size);
-	place-items: center;
-
-	.utrecht-icon {
-		block-size: var(--utrecht-icon-size);
-		inline-size: var(--utrecht-icon-size);
-	}
-
-	svg {
-		block-size: 100%;
-		inline-size: 100%;
-	}
+	--rhc-mox-marker-line-fade: var(--rhc-space-2xl);
+	--rhc-mox-marker-line: repeating-linear-gradient(
+		var(--rhc-mox-marker-background) 0 4px,
+		transparent 4px 8px
+	);
 }
 
 .rhc-mox-timeline__item--ok {
-	--rhc-mox-timeline-background-color: var(--rhc-color-positive-500);
+	--rhc-mox-marker-background: var(--rhc-color-positive-500);
 }
 
 .rhc-mox-timeline__item--warning {
-	--rhc-mox-timeline-background-color: var(--rhc-color-warning-500);
-	--rhc-mox-timeline-icon-color: var(--rhc-color-zwart);
+	--rhc-mox-marker-background: var(--rhc-color-warning-500);
+	--rhc-mox-marker-color: var(--rhc-color-zwart);
 }
 
 .rhc-mox-timeline__item--error {
-	--rhc-mox-timeline-background-color: var(--rhc-color-negative-500);
+	--rhc-mox-marker-background: var(--rhc-color-negative-500);
 }
 
 .rhc-mox-timeline__item--neutral {
-	--rhc-mox-timeline-background-color: var(--rhc-color-cool-grey-500);
-	--rhc-mox-timeline-line-color: var(--rhc-color-cool-grey-400);
+	--rhc-mox-marker-background: var(--rhc-color-cool-grey-500);
+	--rhc-mox-marker-line: var(--rhc-mox-marker-line-dashed);
 }
 
 .rhc-mox-timeline__item--replaced summary {
@@ -3066,7 +3296,7 @@ small,
 	inset-inline-start: 0;
 	max-inline-size: min(24rem, calc(100vw - 2 * var(--rhc-space-lg)));
 	position: absolute;
-	z-index: 10;
+	z-index: var(--rhc-mox-z-popup);
 
 	@supports (position-anchor: --a) {
 		inset-block-start: calc(anchor(bottom) + var(--rhc-space-sm));
@@ -3083,7 +3313,7 @@ small,
 }
 
 .rhc-toggletip__alert {
-	box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-200);
+	box-shadow: var(--rhc-mox-shadow-raised);
 }
 
 .rhc-toggletip__content {
@@ -3101,9 +3331,9 @@ small,
 /* --- Message box --- */
 .rhc-theme.mox-theme {
 	/* Berichtenbox A/B/C-test, variant C: uitleg en directe acties. */
-	.rhc-mox-message-actions {
+	.rhc-mox-next-steps {
 		background-color: var(--rhc-color-cool-grey-50);
-		border: var(--rhc-border-width-sm) solid var(--rhc-color-cool-grey-200);
+		border: var(--rhc-border-width-sm) solid var(--rhc-mox-border-color-subtle);
 		border-radius: var(--rhc-border-radius-md);
 		display: flex;
 		flex-direction: column;
@@ -3121,7 +3351,7 @@ small,
 	.rhc-mox-pdf-preview__viewer {
 		block-size: 72rem;
 		border-block-end: var(--rhc-border-width-md) solid
-			var(--rhc-color-cool-grey-200);
+			var(--rhc-mox-border-color-subtle);
 		border-radius: var(--rhc-border-radius-md);
 		inline-size: 100%;
 		max-block-size: 80vh;
@@ -3132,15 +3362,15 @@ small,
 
 		&:hover,
 		&:has(:focus-visible) {
-			background-color: var(--rhc-color-cool-grey-200);
+			background-color: var(--rhc-mox-interactive-hover-background);
 		}
 		&:active {
-			background-color: var(--rhc-color-cool-grey-300);
+			background-color: var(--rhc-mox-interactive-active-background);
 		}
 
 		:is(button, .rhc-mox-dropdown__trigger) {
 			position: relative;
-			z-index: 1;
+			z-index: var(--rhc-mox-z-raised);
 		}
 	}
 
@@ -3157,7 +3387,8 @@ small,
 
 	@media (prefers-reduced-motion: no-preference) {
 		.rhc-mox-row-new {
-			animation: rhc-mox-row-new 2s ease-out;
+			animation: rhc-mox-row-new var(--rhc-mox-animation-duration-slower)
+				ease-out;
 		}
 	}
 }
@@ -3172,18 +3403,13 @@ small,
 	--utrecht-icon-size: var(--rhc-size-icon-md);
 }
 
-.rhc-mox-notice-amount-inbox {
-	color: var(--rhc-color-cool-grey-500);
-	font-size: var(--rhc-text-font-size-sm);
-}
-
 .rhc-mox-tabs-separator {
 	border-inline-start: var(--rhc-border-width-sm) solid
 		var(--rhc-color-cool-grey-400);
 	margin-block: var(--rhc-space-md);
 }
 
-.rhc-mox-inbox-filters {
+.rhc-mox-filters {
 	align-items: end;
 	display: flex;
 	flex-wrap: wrap;
@@ -3210,13 +3436,10 @@ small,
 	justify-content: center;
 	min-block-size: calc(var(--nl-button-min-block-size) / 2);
 	min-inline-size: calc(var(--nl-button-min-inline-size) / 2);
-
-	&[aria-pressed="true"] {
-		color: var(--rhc-color-oranje-500);
-	}
 }
 
-.rhc-mox-button-mark-true {
+/* The flag of a marked message, in the list and in the message itself. */
+.rhc-mox-flag--marked {
 	color: var(--rhc-color-oranje-500);
 }
 
@@ -3247,7 +3470,7 @@ small,
 
 /* --- Landing page --- */
 .rhc-theme.mox-theme {
-	.header-landing .rhc-nav-bar__container {
+	.rhc-mox-header--landing .rhc-nav-bar__container {
 		border-block-end: none;
 	}
 
@@ -3279,8 +3502,8 @@ small,
 	}
 }
 
-.mox-login-digid,
-.mox-login-eherkenning {
+.rhc-mox-login-digid,
+.rhc-mox-login-eherkenning {
 	align-items: center;
 	background: var(--rhc-color-oranje-500);
 	border-radius: var(--rhc-border-radius-md);
@@ -3292,16 +3515,15 @@ small,
 	padding-inline: var(--nl-button-padding-inline-start);
 }
 
-.mox-login-eherkenning {
+.rhc-mox-login-eherkenning {
 	background: var(--rhc-color-wit);
 	color: var(--rhc-color-zwart);
 }
 
-.mox-landing-hero-text {
+.rhc-mox-landing-hero-text {
 	align-content: flex-end;
 	background: var(--rhc-mox-landing-hero-background);
 	display: grid;
-	flex-direction: column;
 	gap: var(--rhc-card-column-gap);
 	padding-block: var(--rhc-hero-message-padding-block-start);
 	padding-inline: var(--rhc-hero-message-padding-inline-start);
@@ -3312,12 +3534,12 @@ small,
 	}
 }
 
-.mox-landing-quicklinks {
+.rhc-mox-landing-quicklinks {
 	padding-block-end: var(--rhc-hero-message-padding-block-end);
 	padding-inline: var(--rhc-hero-message-padding-inline-start);
 }
 
-.mox-landing-quicklinks-heading {
+.rhc-mox-landing-quicklinks-heading {
 	padding-block: var(--rhc-hero-message-padding-block-start);
 	padding-inline: var(--rhc-hero-message-padding-inline-start);
 }
@@ -3328,7 +3550,7 @@ small,
 }
 
 .rhc-mox-summary-rows {
-	@media not (max-width: 768px) {
+	@media (width >= 768px) {
 		.rhc-data-summary__item-key {
 			flex: 0 0 12rem;
 		}

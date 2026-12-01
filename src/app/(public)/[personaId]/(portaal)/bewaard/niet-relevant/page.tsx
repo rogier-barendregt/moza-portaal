@@ -11,7 +11,7 @@ const NotRelevantPage = async () => {
     <>
       <Heading level={1}>Bewaarde items</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <SavedTabs active="notRelevant" />
         <Alert type="info" closable>
           <Paragraph>

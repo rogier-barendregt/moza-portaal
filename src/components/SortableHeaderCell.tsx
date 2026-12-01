@@ -35,6 +35,8 @@ const SortableHeaderCell = <Key extends string>({
   return (
     <th
       scope="col"
+      // Explicit, for tables whose layout changes on a small screen.
+      role="columnheader"
       aria-sort={direction}
       className="utrecht-table__header-cell"
     >

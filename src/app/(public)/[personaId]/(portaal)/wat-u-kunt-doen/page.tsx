@@ -53,7 +53,7 @@ const CanPage = async ({
       <Heading level={1}>Wat u kunt doen</Heading>
       <PageSearch pageSuggestions={taskQuestions(shown, "/wat-u-kunt-doen")} />
 
-      <div className="rhc-mox-card rhc-grid__gap-2xl">
+      <div className="rhc-mox-card rhc-mox-grid--gap-2xl">
         <TopicFilter
           basePath="/wat-u-kunt-doen"
           tasks={tasks}

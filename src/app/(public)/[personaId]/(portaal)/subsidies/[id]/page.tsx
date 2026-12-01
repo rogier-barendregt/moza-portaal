@@ -38,17 +38,23 @@ const SubsidiePage = async ({
         pad={`/subsidies/${subsidie.id}`}
         label={subsidie.titel}
       />
-      <Heading level={1}>{subsidie.titel}</Heading>
+      {/* The way back belongs to the heading. */}
+      <div className="rhc-mox-stack rhc-mox-stack--md">
+        <Heading level={1}>{subsidie.titel}</Heading>
+        <Paragraph>
+          <Link href="/subsidies" className="utrecht-link utrecht-link--html-a">
+            <Icon icon="chevron-left" />
+            Terug naar Subsidies en financiering
+          </Link>
+        </Paragraph>
+      </div>
       <PageSearch />
-      <Paragraph>
-        <Link href="/subsidies" className="utrecht-link utrecht-link--html-a">
-          <Icon icon="chevron-left" />
-          Terug naar Subsidies en financiering
-        </Link>
-      </Paragraph>
 
       <RelevantItem item={bewaarItemVan(subsidie)}>
-        <section className="rhc-mox-card" aria-label={subsidie.titel}>
+        <section
+          className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl"
+          aria-label={subsidie.titel}
+        >
           <Paragraph purpose="lead">{subsidie.samenvatting}</Paragraph>
           <SubsidieGegevens subsidie={subsidie} />
 
@@ -62,7 +68,7 @@ const SubsidiePage = async ({
               href={assistentLink(subsidie)}
               className="utrecht-link utrecht-link--html-a"
             >
-              Vraag aan de digitale assistent
+              Vraag het de digitale assistent
             </Link>
             . Bijvoorbeeld: komt u in aanmerking voor deze subsidie, en wat moet
             u doen vóór de aanvraagperiode sluit?

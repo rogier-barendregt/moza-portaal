@@ -31,6 +31,25 @@ export const TASK_TOPICS: Record<DemoTaskTopic, string> = {
 
 export type DemoTaskOption = { label: string; href: string };
 
+/**
+ * The day the demo pretends it is, so the deadlines in the data stay
+ * meaningful: some are past, some are near.
+ */
+export const DEMO_TODAY = "2026-05-01";
+
+/** Past the deadline, or at most 30 days before it. Otherwise nothing. */
+export const deadlineStatus = (
+  deadline?: string,
+  today = DEMO_TODAY,
+): { late: true } | { late: false; days: number } | undefined => {
+  if (!deadline) return undefined;
+  const days = Math.round(
+    (Date.parse(deadline) - Date.parse(today)) / (24 * 60 * 60 * 1000),
+  );
+  if (days < 0) return { late: true };
+  return days <= 30 ? { late: false, days } : undefined;
+};
+
 export type DemoTask = {
   id: string;
   title: string;
@@ -44,8 +63,14 @@ export type DemoTask = {
   period?: string;
   /** Something is expected from the entrepreneur now. */
   actionNeeded?: string;
-  /** What the government already prepared, shown as "Staat klaar". */
+  /** What the government prepared, or can prepare, for this task. */
   prepared?: string;
+  /**
+   * Only prepared when the entrepreneur asks or consents, such as the
+   * assistant filling in a return. Shown as "Klaarzetten mogelijk"
+   * instead of "Staat klaar".
+   */
+  preparedOnRequest?: boolean;
   /** Other things the entrepreneur may do with this task. */
   options?: DemoTaskOption[];
   /** The law or rule this obligation comes from. */
@@ -110,6 +135,7 @@ const mustTasks: DemoTask[] = [
     deadline: "2026-04-30",
     prepared:
       "De digitale assistent kan de aangifte voor u voorbereiden. U controleert en verstuurt zelf.",
+    preparedOnRequest: true,
     options: [
       {
         label: "Uitstel aanvragen",
@@ -211,6 +237,7 @@ const mustTasks: DemoTask[] = [
     deadline: "2026-12-01",
     prepared:
       "Wij kunnen de rapportage invullen met uw verbruik uit uw Business Wallet en uw gegevens bij KVK. Alleen als u daar toestemming voor geeft.",
+    preparedOnRequest: true,
     legalBasis: "Besluit activiteiten leefomgeving (Bal)",
     href: assistant("Geldt de energiebesparingsinformatieplicht voor mij?"),
     linkText: "Rapportage laten invullen",

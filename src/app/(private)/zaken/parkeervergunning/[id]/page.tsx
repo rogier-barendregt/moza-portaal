@@ -35,7 +35,7 @@ const ParkeervergunningDetail = async ({
     <>
       <Heading level={1}>Parkeervergunning details</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <DataSummary appearance="column">
           {gegevens.map(({ label, waarde }) => (
             <DataSummaryItem

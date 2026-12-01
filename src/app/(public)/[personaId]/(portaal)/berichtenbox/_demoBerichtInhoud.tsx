@@ -1,6 +1,6 @@
+import Link from "next/link";
 import {
   ActionGroup,
-  Button,
   DataSummary,
   DataSummaryItem,
   Heading,
@@ -14,10 +14,15 @@ import type { DemoBericht } from "@/demo";
 import { formatDatum } from "./_formatDatum";
 import PdfVoorbeeld from "./_pdfVoorbeeld";
 import UitvalBlok from "./_uitvalBlok";
-import PageSearch from "@/layouts/search";
 
 const PDF = "/voorbeeld-bijlage.pdf";
 const TEKST = "/voorbeeld-bijlage.txt";
+
+/** The attachments of a demo message; the heading follows their number. */
+const BIJLAGEN = [
+  { href: PDF, tekst: "Bijlage bij dit bericht (pdf)" },
+  { href: TEKST, tekst: "Bijlage als tekstbestand (txt)" },
+];
 
 /**
  * Kop, gegevens, tekst en bijlagen van een demo-bericht. De variant van de
@@ -39,7 +44,6 @@ const DemoBerichtInhoud = ({
   return (
     <>
       <Heading level={1}>{bericht.onderwerp}</Heading>
-      <PageSearch />
 
       <DataSummary appearance="column">
         <DataSummaryItem itemKey="Afzender" itemValue={bericht.afzender} />
@@ -47,6 +51,20 @@ const DemoBerichtInhoud = ({
           itemKey="Ontvangen"
           itemValue={formatDatum(bericht.datum)}
         />
+        {bericht.zaak && (
+          // Own item: DataSummaryItem only takes text as its value.
+          <div className="rhc-data-summary__item">
+            <dt className="rhc-data-summary__item-key">Hoort bij zaak</dt>
+            <dd className="rhc-data-summary__item-value">
+              <Link
+                href={`/lopendezaken/${bericht.zaak.id}`}
+                className="utrecht-link utrecht-link--html-a"
+              >
+                {bericht.zaak.titel}
+              </Link>
+            </dd>
+          </div>
+        )}
       </DataSummary>
 
       <UitvalBlok afzenderId={bericht.afzenderId}>
@@ -57,7 +75,7 @@ const DemoBerichtInhoud = ({
         {variant === "c" && bericht.acties && (
           <section
             aria-labelledby="wat-kunt-u-doen"
-            className="rhc-mox-message-actions"
+            className="rhc-mox-next-steps"
           >
             <Heading level={2} id="wat-kunt-u-doen">
               Wat kunt u doen?
@@ -68,18 +86,20 @@ const DemoBerichtInhoud = ({
             {/* Vaste role: ActionGroup telt de knoppen anders op de server dan
                 in de browser, en dat geeft een hydration-fout. */}
             <ActionGroup role="group">
+              {/* Links: each action goes somewhere, such as the case, the
+                  website of the sender or the original message. */}
               {bericht.acties.map((actie) => (
-                <Button
+                <Link
                   key={actie.label}
-                  type="button"
-                  appearance={
+                  href={actie.href ?? PDF}
+                  className={`utrecht-button-link utrecht-button-link--html-a ${
                     actie.primair
-                      ? "primary-action-button"
-                      : "secondary-action-button"
-                  }
+                      ? "utrecht-button-link--primary-action"
+                      : "utrecht-button-link--secondary-action"
+                  }`}
                 >
                   {actie.label}
-                </Button>
+                </Link>
               ))}
             </ActionGroup>
           </section>
@@ -102,21 +122,18 @@ const DemoBerichtInhoud = ({
         )}
 
         {bericht.heeftBijlage && (
-          <section aria-labelledby="bijlagen">
+          <section className="rhc-mox-stack" aria-labelledby="bijlagen">
             <Heading level={2} id="bijlagen">
-              Bijlage
+              {BIJLAGEN.length === 1 ? "Bijlage" : "Bijlagen"}
             </Heading>
             <UnorderedList>
-              <UnorderedListItem>
-                <a href={PDF} className="utrecht-link utrecht-link--html-a">
-                  Bijlage bij dit bericht (pdf)
-                </a>
-              </UnorderedListItem>
-              <UnorderedListItem>
-                <a href={TEKST} className="utrecht-link utrecht-link--html-a">
-                  Bijlage als tekstbestand (txt)
-                </a>
-              </UnorderedListItem>
+              {BIJLAGEN.map(({ href, tekst }) => (
+                <UnorderedListItem key={href}>
+                  <a href={href} className="utrecht-link utrecht-link--html-a">
+                    {tekst}
+                  </a>
+                </UnorderedListItem>
+              ))}
             </UnorderedList>
           </section>
         )}

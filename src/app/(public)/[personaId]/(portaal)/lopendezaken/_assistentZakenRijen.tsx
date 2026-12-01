@@ -24,15 +24,19 @@ const AssistentZakenRijen = () => {
             "Zaak";
           const route = zaakRoute(zaak);
           return (
-            <TableRow key={zaak.id}>
-              <TableCell>
+            <TableRow
+              key={zaak.id}
+              role="row"
+              className={route ? "rhc-mox-row-linked" : undefined}
+            >
+              <TableCell role="cell">
                 {veld(zaak, ["organisatie", "organization", "org"])}
               </TableCell>
-              <TableCell>
+              <TableCell role="cell">
                 {route ? (
                   <Link
                     href={route}
-                    className="utrecht-link utrecht-link--html-a"
+                    className="utrecht-link utrecht-link--html-a rhc-mox-row-linked__link"
                   >
                     {onderwerp}
                   </Link>
@@ -40,10 +44,12 @@ const AssistentZakenRijen = () => {
                   onderwerp
                 )}
               </TableCell>
-              <TableCell className="rhc-mox-table-cell-date">
+              <TableCell role="cell" className="rhc-mox-table-cell-date">
                 {zaakDatum(zaak)}
               </TableCell>
-              <TableCell>{veld(zaak, ["status", "statusLabel"])}</TableCell>
+              <TableCell role="cell">
+                {veld(zaak, ["status", "statusLabel"])}
+              </TableCell>
             </TableRow>
           );
         })}

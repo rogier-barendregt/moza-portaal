@@ -11,7 +11,7 @@ const BewaardPage = async () => {
     <>
       <Heading level={1}>Bewaarde items</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <SavedTabs active="saved" />
         <BewaardeItems
           soort="bewaard"

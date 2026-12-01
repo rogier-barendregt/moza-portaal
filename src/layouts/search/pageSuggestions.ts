@@ -96,12 +96,6 @@ const PAGE_SUGGESTIONS: Record<string, string[]> = {
     "Welke subsidies zijn er voor personeel?",
     "Wat moet ik doen als een werknemer ziek wordt?",
   ],
-  "/personeel/iemand-aannemen": [
-    "Wat is loondispensatie?",
-    "Wat is het verschil tussen loondispensatie en loonkostensubsidie?",
-    "Wie betaalt het loon tijdens de proefplaatsing?",
-    "Hoe lang duurt de beoordeling door UWV?",
-  ],
 
   // Other portal pages
   "/subsidies": [

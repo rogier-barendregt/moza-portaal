@@ -41,7 +41,7 @@ const ArtikelDetailPage = async ({
           {error ? "Fout bij ophalen artikel" : "Artikel niet gevonden"}
         </Heading>
         <PageSearch />
-        <div className="rhc-mox-card">
+        <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
           <Paragraph>
             {error
               ? "Wij kunnen dit artikel nu niet ophalen. Probeer het later opnieuw."
@@ -93,7 +93,7 @@ const ArtikelDetailPage = async ({
       <Heading level={1}>{article.headLine ?? "Onbekend artikel"}</Heading>
       <PageSearch />
 
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <DataSummary appearance="column">
           {typeLabel && (
             <DataSummaryItem itemKey="Soort" itemValue={typeLabel} />
@@ -115,7 +115,7 @@ const ArtikelDetailPage = async ({
         {/* Artikeltekst is HTML uit de API */}
         {article.articleBody && (
           <div
-            className="mox-rich-text"
+            className="rhc-mox-rich-text"
             dangerouslySetInnerHTML={{ __html: article.articleBody }}
           />
         )}

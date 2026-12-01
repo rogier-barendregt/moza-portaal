@@ -26,7 +26,10 @@ const Personeel = async () => {
     <>
       <Heading level={1}>Personeel en rollen</Heading>
       <PageSearch />
-      <section className="rhc-mox-card" aria-labelledby="nieuwe-meldingen">
+      <section
+        className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl"
+        aria-labelledby="nieuwe-meldingen"
+      >
         <Heading level={2} id="nieuwe-meldingen">
           Nieuwe meldingen
         </Heading>

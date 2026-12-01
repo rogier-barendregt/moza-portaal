@@ -280,7 +280,7 @@ const Controleer = ({
     );
 
   return (
-    <section className="rhc-mox-row-gap" aria-labelledby="controleer">
+    <section className="rhc-mox-stack" aria-labelledby="controleer">
       <Separator></Separator>
       <Heading level={2} id="controleer">
         Controleer gegevens

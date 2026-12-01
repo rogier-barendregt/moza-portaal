@@ -19,7 +19,7 @@ const ICON: Record<TimelineStatus, ReactNode> = {
 };
 
 /**
- * One event on a timeline (`<ol className="rhc-mox-timeline">`), with the
+ * One event on a timeline (`<ol className="rhc-mox-marker-list rhc-mox-timeline">`), with the
  * same structure as a step of the StatusTrack: a marker and a disclosure.
  * The colour and the icon repeat what the text says; they are hidden from
  * screen readers.
@@ -43,9 +43,9 @@ const TimelineItem = ({
   children?: ReactNode;
 }) => (
   <li
-    className={`rhc-mox-timeline__item rhc-mox-timeline__item--${status}${replaced ? " rhc-mox-timeline__item--replaced" : ""}`}
+    className={`rhc-mox-marker-list__item rhc-mox-timeline__item rhc-mox-timeline__item--${status}${replaced ? " rhc-mox-timeline__item--replaced" : ""}`}
   >
-    <span className="rhc-mox-timeline__marker" aria-hidden="true">
+    <span className="rhc-mox-marker-list__marker" aria-hidden="true">
       {ICON[status]}
     </span>
     <details open={open}>

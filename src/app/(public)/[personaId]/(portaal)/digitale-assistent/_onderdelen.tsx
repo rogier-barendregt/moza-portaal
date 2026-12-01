@@ -16,6 +16,7 @@ import {
   VisuallyHidden,
   Alert,
 } from "@/components/rhc";
+import TextBadge from "@/components/TextBadge";
 import { Markdown } from "./_markdown";
 import {
   BRONNEN,
@@ -163,15 +164,15 @@ const Cijfer = ({
     <div>
       <dt>{label}</dt>
       <dd>
-        <span className="rhc-mox-energy-value">
+        <span className="rhc-mox-figure-value">
           {getal(waarde)} {eenheid}
         </span>
         {grens !== null && (
           <span
             className={
               boven
-                ? "rhc-mox-energy-threshold rhc-mox-energy-threshold--above"
-                : "rhc-mox-energy-threshold rhc-mox-energy-threshold--below"
+                ? "rhc-mox-figure-threshold rhc-mox-figure-threshold--above"
+                : "rhc-mox-figure-threshold rhc-mox-figure-threshold--below"
             }
           >
             {boven ? "boven" : "onder"} de grens van {getal(grens)} {eenheid}
@@ -197,7 +198,7 @@ export const EnergieKaart = ({
   const totaal = data.verbruik?.totaal ?? {};
   const peiljaar = data.credential?.peiljaar;
   return (
-    <div className="rhc-mox-chat-energy">
+    <div className="rhc-mox-chat-figures">
       <Heading level={3} id={`${id}-energie`} tabIndex={-1}>
         Energieverbruik (uit uw Business Wallet)
       </Heading>
@@ -206,12 +207,13 @@ export const EnergieKaart = ({
         {peiljaar ? `, peiljaar ${peiljaar}` : ""}
       </Paragraph>
       {data.toestemming?.met_toestemming_ondernemer && (
-        <Paragraph className="rhc-mox-chat-badge">
-          <Icon icon="circle-check" />
-          Gecontroleerd, met toestemming gedeeld
+        <Paragraph>
+          <TextBadge variant="ok">
+            Gecontroleerd, met toestemming gedeeld
+          </TextBadge>
         </Paragraph>
       )}
-      <dl className="rhc-mox-energy-figures">
+      <dl className="rhc-mox-figures">
         <Cijfer
           label="Elektriciteit"
           waarde={Number(totaal.jaarlijks_elektriciteitsverbruik_kwh ?? 0)}
@@ -501,9 +503,8 @@ export const VraagKaart = ({
           </FormFieldErrorMessage>
         )}
         {verstuurd ? (
-          <Paragraph className="rhc-mox-chat-badge">
-            <Icon icon="circle-check" />
-            Antwoord verstuurd
+          <Paragraph>
+            <TextBadge variant="ok">Antwoord verstuurd</TextBadge>
           </Paragraph>
         ) : (
           <ActionGroup>

@@ -20,9 +20,9 @@ export type BarGraphItem = {
  */
 const Bar = ({ fill }: { fill: number }) => (
   <span
-    className="rhc-mox-bar-graph__bar"
+    className="rhc-mox-track__fill rhc-mox-bar-graph__bar"
     aria-hidden="true"
-    style={{ "--rhc-mox-bar-graph-fill": fill } as CSSProperties}
+    style={{ "--rhc-mox-track-fill": fill } as CSSProperties}
   />
 );
 
@@ -61,7 +61,10 @@ const BarGraph = ({
             <dt className="rhc-mox-bar-graph__label">{label}</dt>
             <dd className="rhc-mox-bar-graph__value">
               {track ? (
-                <span className="rhc-mox-bar-graph__track" aria-hidden="true">
+                <span
+                  className="rhc-mox-track rhc-mox-bar-graph__track"
+                  aria-hidden="true"
+                >
                   <Bar fill={top > 0 ? value / top : 0} />
                 </span>
               ) : (

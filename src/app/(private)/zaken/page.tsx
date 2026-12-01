@@ -29,7 +29,10 @@ const Zaken = async () => {
     <>
       <Heading level={1}>Lopende zaken</Heading>
       <PageSearch />
-      <section className="rhc-mox-card" aria-labelledby="nieuwe-aanvraag">
+      <section
+        className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl"
+        aria-labelledby="nieuwe-aanvraag"
+      >
         <Heading level={2} id="nieuwe-aanvraag">
           Nieuwe aanvraag
         </Heading>

@@ -202,7 +202,9 @@ const BerichtDetail = ({
 
   return (
     <>
-      <div className="rhc-mox-card">
+      {/* Above the tabs: the tabs belong to the berichtenbox, not to the page. */}
+      <PageSearch />
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <BerichtenboxNav
           berichten={berichten}
           actief={status === "weg" ? null : status}
@@ -213,10 +215,9 @@ const BerichtDetail = ({
         {status === "weg" ? (
           <>
             <Heading level={1}>Bericht verwijderd</Heading>
-            <PageSearch />
             <Paragraph>
               U hebt dit bericht voorgoed verwijderd. Het staat niet meer in uw
-              Berichtenbox.
+              berichtenbox.
             </Paragraph>
             <Paragraph>
               <Link
@@ -266,10 +267,7 @@ const BerichtDetail = ({
                   pressed={gemarkeerd}
                   onClick={() => zetGemarkeerd(berichtId, !gemarkeerd)}
                 >
-                  <FlagIcon
-                    filled={gemarkeerd}
-                    className={gemarkeerd ? "rhc-mox-button-mark-true" : ""}
-                  />
+                  <FlagIcon filled={gemarkeerd} />
                   Markeren
                 </LinkButton>
 
@@ -286,7 +284,7 @@ const BerichtDetail = ({
                     onClick={(event) => setKiesMap(event.currentTarget)}
                   >
                     <FolderIcon />
-                    Naar map verplaatsen
+                    Verplaatsen
                   </LinkButton>
                 )}
 

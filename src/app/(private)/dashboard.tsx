@@ -41,8 +41,8 @@ const accordionSections = [
       <>
         <Paragraph>
           Of u nu ondernemer bent, een organisatie vertegenwoordigt of namens
-          een ander optreedt; via dit portaal heeft u altijd en overal inzicht
-          in belangrijke overheidscommunicatie.
+          een ander optreedt; via dit portaal hebt u altijd en overal inzicht in
+          belangrijke overheidscommunicatie.
         </Paragraph>
       </>
     ),
@@ -78,7 +78,7 @@ const Dashboard = async () => {
 
       <Heading level={1}>Welkom gemachtigde voor KVK-nummer {kvk}</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <Heading level={2}>Recente berichten in uw berichtenbox</Heading>
         <div className="rhc-mox-table-container">
           <Table>

@@ -45,16 +45,22 @@ const OnderdeelPagina = async ({
 
   return (
     <>
-      <Heading level={1}>{onderdeel.titel}</Heading>
+      {/* The way back belongs to the heading. */}
+      <div className="rhc-mox-stack rhc-mox-stack--md">
+        <Heading level={1}>{onderdeel.titel}</Heading>
+        <Paragraph>
+          <Link href="/bedrijfsgegevens">
+            <Icon icon="chevron-left" />
+            Terug naar Bedrijfsgegevens
+          </Link>
+        </Paragraph>
+      </div>
       <PageSearch />
-      <Paragraph>
-        <Link href="/bedrijfsgegevens">
-          <Icon icon="chevron-left" />
-          Terug naar Bedrijfsgegevens
-        </Link>
-      </Paragraph>
 
-      <section className="rhc-mox-card" aria-labelledby="onderdeel-kop">
+      <section
+        className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl"
+        aria-labelledby="onderdeel-kop"
+      >
         <Heading level={2} id="onderdeel-kop">
           {onderdeel.kop}
         </Heading>
@@ -67,7 +73,7 @@ const OnderdeelPagina = async ({
 
       <WithFlag flag="mox_onderwerpenMenu">
         <Heading level={2}>Veelgestelde vragen</Heading>
-        <div className="mox-faq-card">
+        <div className="mox-accordion-card">
           <AccordionProvider
             headingLevel={3}
             sections={onderdeel.vragen.map(({ vraag, antwoord }) => ({

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /**
  * Progress bar. With a value it shows how far along something is; without a
  * value the duration is unknown and a piece of the bar moves back and forth
@@ -19,7 +21,7 @@ const ProgressBar = ({
   valueText?: string;
 }) => {
   const determinate = value !== undefined;
-  const percent = determinate && max > 0 ? Math.round((value / max) * 100) : 0;
+  const fill = determinate && max > 0 ? Math.min(1, value / max) : 0;
 
   return (
     <div
@@ -29,11 +31,15 @@ const ProgressBar = ({
       aria-valuemax={determinate ? max : undefined}
       aria-valuenow={determinate ? value : undefined}
       aria-valuetext={determinate ? valueText : undefined}
-      className={`rhc-mox-progressbar${determinate ? "" : " rhc-mox-progressbar--indeterminate"}`}
+      className={`rhc-mox-track rhc-mox-progressbar${determinate ? "" : " rhc-mox-progressbar--indeterminate"}`}
     >
       <div
-        className="rhc-mox-progressbar-track"
-        style={determinate ? { inlineSize: `${percent}%` } : undefined}
+        className="rhc-mox-track__fill"
+        style={
+          determinate
+            ? ({ "--rhc-mox-track-fill": fill } as CSSProperties)
+            : undefined
+        }
       />
     </div>
   );

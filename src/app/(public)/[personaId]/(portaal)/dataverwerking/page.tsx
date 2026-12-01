@@ -66,7 +66,7 @@ const DataverwerkingPage = async ({
 
       <WithFlag flag="mox_onderwerpenMenu">
         <Heading level={2}>Veelgestelde vragen</Heading>
-        <div className="mox-faq-card">
+        <div className="mox-accordion-card">
           <AccordionProvider
             headingLevel={3}
             sections={vragen.map(({ vraag, antwoord }) => ({

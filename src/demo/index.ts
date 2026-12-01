@@ -36,6 +36,8 @@ export {
   getDemoWeDoItems,
   getDemoWorkInProgress,
   TASK_TOPICS,
+  DEMO_TODAY,
+  deadlineStatus,
   type DemoDoneTask,
   type DemoGovernmentActivity,
   type DemoTask,
@@ -88,3 +90,4 @@ export {
   type DemoAannemenFase,
   type DemoAannemenTrace,
 } from "./iemandAannemen";
+export { getDemoOrganisatieWebsite } from "./organisaties";

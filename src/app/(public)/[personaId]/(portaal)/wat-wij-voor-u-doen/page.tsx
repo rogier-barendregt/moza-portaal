@@ -50,45 +50,24 @@ const ItemGrid = ({ items }: { items: DemoWeDoItem[] }) => (
   </ul>
 );
 
-/** Compact rows for things the user only needs to know, not act on. */
-const ItemList = ({ items }: { items: DemoWeDoItem[] }) => (
-  <ul className="rhc-mox-icon-list">
-    {items.map((item) => (
-      <li key={item.id}>
-        <Link href={item.href} className="rhc-mox-icon-list__item">
-          <span className="rhc-mox-icon-list__text">
-            <span className="rhc-mox-icon-list__title">{item.title}</span>
-            <span>{item.text}</span>
-            <small className="rhc-mox-small-text">
-              Organisatie: {item.organisation}
-            </small>
-          </span>
-        </Link>
-      </li>
-    ))}
-  </ul>
-);
-
-/** A group of items: as a compact list, or as cards. */
+/** A group of items, as cards. */
 const Section = ({
   id,
   title,
   intro,
   items,
-  list = false,
 }: {
   id: string;
   title: string;
   intro: string;
   items: DemoWeDoItem[];
-  list?: boolean;
 }) => (
   <section className="rhc-mox-stack" aria-labelledby={id}>
     <Heading level={2} id={id} className="rhc-mox-group-heading">
       {title}
     </Heading>
     <Paragraph>{intro}</Paragraph>
-    {list ? <ItemList items={items} /> : <ItemGrid items={items} />}
+    <ItemGrid items={items} />
   </section>
 );
 
@@ -169,7 +148,7 @@ const WeDoPage = async ({
   ]);
 
   // A prepared task stays in its own entry; this only points to it.
-  const prepared: DemoWeDoItem[] = [
+  const preparable: (DemoWeDoItem & { onRequest: boolean })[] = [
     ...mustTasks.map((task) => ({
       task,
       path: "/wat-u-moet-doen",
@@ -190,10 +169,13 @@ const WeDoPage = async ({
             organisation: task.organisation,
             href: `${path}#${task.id}`,
             linkText: entry,
+            onRequest: Boolean(task.preparedOnRequest),
           },
         ]
       : [],
   );
+  const prepared = preparable.filter((item) => !item.onRequest);
+  const onRequest = preparable.filter((item) => item.onRequest);
 
   // Each part is a tab; a part without content gets no tab.
   const parts: { id: string; label: string; content: ReactNode }[] = [
@@ -208,6 +190,10 @@ const WeDoPage = async ({
                 title="Sinds uw laatste bezoek"
                 intro="Dit deden organisaties met de gegevens van uw bedrijf:"
                 items={recent}
+                link={{
+                  href: "/dataverwerking",
+                  text: "Gegevensdeling en dataverwerking",
+                }}
               />
             ),
           },
@@ -230,18 +216,30 @@ const WeDoPage = async ({
         />
       ),
     },
-    ...(prepared.length > 0
+    ...(preparable.length > 0
       ? [
           {
             id: "klaargezet",
             label: "Dit zetten wij voor u klaar",
             content: (
-              <Section
-                id="klaargezet"
-                title="Dit zetten wij voor u klaar"
-                intro="Wij vullen alvast in wat wij weten. U controleert het en beslist zelf of u het verstuurt."
-                items={prepared}
-              />
+              <div className="rhc-mox-stack rhc-mox-stack--2xl">
+                {prepared.length > 0 && (
+                  <Section
+                    id="klaargezet"
+                    title="Dit zetten wij voor u klaar"
+                    intro="Wij vullen alvast in wat wij weten. U controleert het en beslist zelf of u het verstuurt."
+                    items={prepared}
+                  />
+                )}
+                {onRequest.length > 0 && (
+                  <Section
+                    id="op-verzoek"
+                    title="Dit kunnen wij voor u klaarzetten"
+                    intro="Alleen als u daarom vraagt of toestemming geeft. U ziet dan eerst welke gegevens wij gebruiken en van welke organisatie die komen."
+                    items={onRequest}
+                  />
+                )}
+              </div>
             ),
           },
         ]
@@ -255,7 +253,6 @@ const WeDoPage = async ({
           title="Dit regelen wij al voor u"
           intro="Hiervoor hoeft u niets aan te vragen."
           items={alreadyDone}
-          list
         />
       ),
     },
@@ -268,7 +265,6 @@ const WeDoPage = async ({
           title="Dit houden wij voor u bij"
           intro="Verandert er iets dat voor uw bedrijf belangrijk is? Dan laten wij het u weten."
           items={keepingTrack}
-          list
         />
       ),
     },
@@ -281,7 +277,6 @@ const WeDoPage = async ({
           title="Wat wij met uw gegevens doen"
           intro="Hier ziet u welke organisatie welke gegevens van uw bedrijf gebruikte."
           items={dataUse}
-          list
         />
       ),
     },
@@ -293,7 +288,7 @@ const WeDoPage = async ({
       <Heading level={1}>Wat wij voor u doen</Heading>
       <PageSearch />
 
-      <div className="rhc-mox-card rhc-grid__gap-2xl">
+      <div className="rhc-mox-card rhc-mox-grid--gap-2xl">
         <nav aria-label="Onderdelen van Wat wij voor u doen">
           <ul className="rhc-mox-tabs">
             {parts.map((part, index) => (

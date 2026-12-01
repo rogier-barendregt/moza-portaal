@@ -32,7 +32,6 @@ import {
 } from "../_useAannemen";
 import { INGEDIEND_OP, nieuweZaakStand, zaakAanmaken } from "../_zaakStart";
 import { datumNL, euroHeel, type Werkgever } from "../_werkgever";
-import PageSearch from "@/layouts/search";
 
 const NAAM: Record<RegelingId, string> = {
   lks: "Loonkostensubsidie",
@@ -165,7 +164,7 @@ const AanvraagInhoud = ({
     <li
       key={id}
       id={`regeling-${id}`}
-      className={`rhc-mox-card${gekozen(id) ? " rhc-mox-card--selected" : ""}`}
+      className={`rhc-mox-card rhc-mox-stack--2xl rhc-grid__cell rhc-grid__cell-t-6${gekozen(id) ? " rhc-mox-card--selected" : ""}`}
     >
       <div className="rhc-mox-cluster">
         <Heading level={3}>{NAAM[id]}</Heading>
@@ -178,7 +177,7 @@ const AanvraagInhoud = ({
       {/* De naam van de regeling alleen voor schermlezers: elk vinkje heet
           anders, ook buiten de kaart, zoals in een lijst met formuliervelden. */}
       <FormFieldCheckboxOption
-        className="rhc-mox-card__action"
+        className="rhc-mox-card__action rhc-mox-checkbox-button"
         label={
           <>
             Kies deze regeling
@@ -386,7 +385,7 @@ const AanvraagInhoud = ({
           </>,
         );
 
-  // Zonder panelen is er niets te versturen. Bij WIA maakt "Dossier indienen" de zaak
+  // Zonder panelen is er niets te versturen. Bij WIA maakt "Afronden" de zaak
   // aan (de werknemer vraagt de verklaring aan). Daarna altijd de bedankpagina.
   const klaar = () => {
     // Minimaal één regeling, ook als er niets te versturen is.
@@ -472,8 +471,7 @@ const AanvraagInhoud = ({
     return (
       <>
         <Heading level={1}>{TAAK_TITEL}</Heading>
-        <PageSearch />
-        <div className="rhc-mox-card">
+        <div className="rhc-mox-card rhc-mox-stack--2xl">
           <Stappen huidige={2} />
           <Paragraph>
             Kies eerst in stap 1 wie u wilt aannemen en vul de eerste werkdag
@@ -490,8 +488,7 @@ const AanvraagInhoud = ({
   return (
     <>
       <Heading level={1}>{TAAK_TITEL}</Heading>
-      <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack--2xl">
         <Stappen huidige={2} />
         {!bekend && !resultaat.fout ? (
           <LoadingStatus>
@@ -516,7 +513,7 @@ const AanvraagInhoud = ({
         )}
 
         {bekend && rijIds.length > 0 && (
-          <section className="rhc-mox-row-gap" aria-labelledby="regelingen">
+          <section className="rhc-mox-stack" aria-labelledby="regelingen">
             <Heading level={2} id="regelingen">
               Kies de regelingen
             </Heading>
@@ -531,7 +528,8 @@ const AanvraagInhoud = ({
                 </Alert>
               </div>
             )}
-            <ul className="rhc-mox-card-grid">
+            {/* Cards in the page grid, like the three entries on the home page. */}
+            <ul className="rhc-grid">
               {paneelIds.map(paneel)}
               {route.vanzelf.map(vanzelf)}
               {route.taken.map(taak)}
@@ -566,7 +564,7 @@ const AanvraagInhoud = ({
           paneelIds.length > 0 &&
           !bestaand?.ingediend &&
           verstuurt.length > 0 && (
-            <section className="rhc-mox-row-gap" aria-labelledby="versturen">
+            <section className="rhc-mox-stack" aria-labelledby="versturen">
               <Heading level={2} id="versturen">
                 Versturen
               </Heading>
@@ -600,10 +598,10 @@ const AanvraagInhoud = ({
             next={
               paneelIds.length > 0 && bestaand?.ingediend
                 ? { label: "Bekijk de zaak", href: demo.zaak.url }
-                : // Altijd dezelfde knop; zonder iets te versturen rondt de
-                  // ondernemer hier af. Beide gaan naar de bedankpagina.
+                : // Versturen als er iets naar een organisatie gaat, anders
+                  // Afronden. Beide gaan naar de bedankpagina.
                   {
-                    label: "Dossier indienen",
+                    label: verstuurt.length > 0 ? "Versturen" : "Afronden",
                     onClick: verstuurt.length > 0 ? indienen : klaar,
                     final: true,
                     noIcon: true,

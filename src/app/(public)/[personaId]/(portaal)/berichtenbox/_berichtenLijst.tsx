@@ -123,7 +123,7 @@ const RijActies = ({
         icon={<FolderIcon />}
         onSelect={() => onVerplaats(knopRef.current)}
       >
-        Naar map verplaatsen
+        Verplaatsen
       </DropdownItem>
       {map && (
         <DropdownItem icon={<Icon icon="inbox" />} onSelect={onUitMap}>
@@ -381,11 +381,11 @@ const BerichtenLijst = ({
     .size;
 
   return (
-    <div className="rhc-mox-stack rhc-mox-stack--2xl">
+    <div className="rhc-mox-stack rhc-mox-stack--lg">
       {bezig ||
       stelsel?.fout ||
       storing?.scenario === "geen" ? null : weergave === "inbox" ? (
-        <Paragraph className="rhc-mox-notice-amount-inbox">
+        <Paragraph className="rhc-mox-small-text">
           {map && `Map ${map}: `}
           {meervoud(inWeergave.length, "bericht", "berichten")} van{" "}
           {meervoud(organisaties, "organisatie", "organisaties")}, {ongelezen}{" "}
@@ -393,17 +393,17 @@ const BerichtenLijst = ({
         </Paragraph>
       ) : inWeergave.length === 0 ? null : (
         // Leeg archief of lege prullenbak: de lege-tekst eronder zegt het al.
-        <Paragraph>
+        <Paragraph className="rhc-mox-small-text">
           {weergave === "archief"
             ? meervoud(
                 inWeergave.length,
-                "gearchiveerd bericht",
-                "gearchiveerde berichten",
+                "gearchiveerd bericht.",
+                "gearchiveerde berichten.",
               )
             : meervoud(
                 inWeergave.length,
-                "verwijderd bericht",
-                "verwijderde berichten",
+                "verwijderd bericht.",
+                "verwijderde berichten.",
               )}
         </Paragraph>
       )}
@@ -468,7 +468,7 @@ const BerichtenLijst = ({
       </div>
 
       {weergave === "inbox" && (
-        <div className="rhc-mox-inbox-filters">
+        <div className="rhc-mox-filters">
           <FormFieldTextInput
             label="Filter berichten"
             type="search"
@@ -545,13 +545,13 @@ const BerichtenLijst = ({
       ) : (
         <>
           <div className="rhc-mox-table-container">
-            <Table>
+            <Table role="table" className="rhc-mox-message-table">
               <caption className="rhc-visually-hidden">
                 Berichten, pagina {huidigePagina} van {totaalPaginas}
               </caption>
-              <TableHeader>
-                <TableRow>
-                  <TableHeaderCell scope="col">
+              <TableHeader role="rowgroup">
+                <TableRow role="row">
+                  <TableHeaderCell scope="col" role="columnheader">
                     <VisuallyHidden>Gemarkeerd</VisuallyHidden>
                   </TableHeaderCell>
                   <SortableHeaderCell
@@ -575,17 +575,17 @@ const BerichtenLijst = ({
                   >
                     Datum
                   </SortableHeaderCell>
-                  <TableHeaderCell scope="col">
+                  <TableHeaderCell scope="col" role="columnheader">
                     <VisuallyHidden>Bijlage</VisuallyHidden>
                   </TableHeaderCell>
                   {weergave === "inbox" && (
-                    <TableHeaderCell scope="col">
+                    <TableHeaderCell scope="col" role="columnheader">
                       <VisuallyHidden>Acties</VisuallyHidden>
                     </TableHeaderCell>
                   )}
                 </TableRow>
               </TableHeader>
-              <TableBody>
+              <TableBody role="rowgroup">
                 {zichtbaar.map((bericht) => {
                   const gemarkeerd = isGemarkeerd(staat, bericht.id);
                   return (
@@ -602,7 +602,10 @@ const BerichtenLijst = ({
                       onMarkeer={() => zetGemarkeerd(bericht.id, !gemarkeerd)}
                     >
                       {weergave === "inbox" && (
-                        <TableCell className="rhc-mox-table-cell-actions">
+                        <TableCell
+                          role="cell"
+                          className="rhc-mox-table-cell-actions"
+                        >
                           <RijActies
                             onderwerp={bericht.onderwerp}
                             href={`/berichtenbox/${bericht.id}`}

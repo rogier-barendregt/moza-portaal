@@ -103,9 +103,9 @@ const BewaardeItems = ({
         leeg
       ) : (
         // Inside the card of the page: no card of its own per category.
-        <div className="mox-card-topic-list">
+        <div className="rhc-mox-topic-list">
           {[...perCategorie].map(([categorie, inCategorie]) => (
-            <section key={categorie} className="rhc-mox-row-gap">
+            <section key={categorie} className="rhc-mox-stack">
               <Heading
                 level={2}
                 tabIndex={-1}
@@ -116,7 +116,7 @@ const BewaardeItems = ({
               >
                 {categorie}
               </Heading>
-              <ul className="mox-card-topic-list">
+              <ul className="rhc-mox-topic-list">
                 {inCategorie.map((item) => (
                   <li key={item.sleutel}>
                     <Heading level={3} appearanceLevel={4}>

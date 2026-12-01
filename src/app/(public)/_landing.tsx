@@ -16,10 +16,10 @@ const PublicPage = () => {
   return (
     <div className="utrecht-page-body">
       <div className="rhc-mox-landing-hero rhc-rounded-corner rhc-rounded-corner--position-start-end">
-        <div className="mox-landing-hero-text rhc-rounded-corner rhc-rounded-corner--position-end-end">
+        <div className="rhc-mox-landing-hero-text rhc-rounded-corner rhc-rounded-corner--position-end-end">
           <Heading level={1}>MijnOverheid Zakelijk</Heading>
           <Paragraph>Makkelijk zakendoen met de overheid</Paragraph>
-          <Link href="/?persona=1111" className="mox-login-digid">
+          <Link href="/?persona=1111" className="rhc-mox-login-digid">
             <svg
               viewBox="0 0 150 150"
               width={40}
@@ -39,7 +39,7 @@ const PublicPage = () => {
             </svg>
             <span>Inloggen met DigiD</span>
           </Link>
-          <Link href="/?persona=9999" className="mox-login-eherkenning">
+          <Link href="/?persona=9999" className="rhc-mox-login-eherkenning">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="40"
@@ -112,10 +112,10 @@ const PublicPage = () => {
         </div>
       </div>
 
-      <Heading level={2} className="mox-landing-quicklinks-heading">
+      <Heading level={2} className="rhc-mox-landing-quicklinks-heading">
         Snel naar
       </Heading>
-      <div className="mox-landing-quicklinks">
+      <div className="rhc-mox-landing-quicklinks">
         <NavigationList className="rhc-mox-navigation-grid">
           <NavigationListItem
             description="Lorem ipsum dolor sit amet, consectetur adipiscing elit"

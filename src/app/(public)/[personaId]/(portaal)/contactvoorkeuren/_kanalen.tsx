@@ -174,9 +174,11 @@ const Formulier = ({
             name="bellen"
             value={optie}
             label={BELLEN[optie]}
-            disabled={!serviceWerkt}
+            // aria-disabled: stays focusable, so a screen reader reads why.
+            aria-disabled={!serviceWerkt || undefined}
             checked={gekozenBellen === optie}
             onChange={() => {
+              if (!serviceWerkt) return;
               setMelding(null);
               setBellen(optie);
             }}
@@ -190,7 +192,7 @@ const Formulier = ({
         )}
       </Fieldset>
 
-      <Alert type="info" closable>
+      <Alert type="info">
         <Paragraph>
           Blijft een bericht 14 dagen ongelezen? Dan stuurt de overheid
           automatisch een herinnering naar uw voorkeurskanaal.

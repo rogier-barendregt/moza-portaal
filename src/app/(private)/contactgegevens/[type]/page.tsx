@@ -20,7 +20,7 @@ const ContactgegevensPage = async ({
     <>
       <Heading level={1}>Contactgegevens</Heading>
       <PageSearch />
-      <div className="rhc-mox-card rhc-mox-row-gap">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <nav aria-label="Soort contactgegevens">
           <ul className="rhc-mox-tabs">
             {tabs.map((tab) => (

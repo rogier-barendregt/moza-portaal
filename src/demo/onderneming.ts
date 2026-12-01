@@ -14,15 +14,18 @@ const gegevens: DemoGegeven[] = [
   { label: "Handelsnaam", waarde: "Kwekerij De Bloesem" },
   { label: "KVK-nummer", waarde: "62345681" },
   { label: "Vestigingsnummer", waarde: "000062345681" },
-  { label: "RSIN-nummer", waarde: "62345681" },
+  {
+    label: "Rechtspersonen en Samenwerkingsverbanden Informatienummer (RSIN)",
+    waarde: "62345681",
+  },
   { label: "Btw-identificatienummer", waarde: "NL00062345681" },
   { label: "Omzetbelastingnummer", waarde: "062345681B01" },
   { label: "Loonheffingennummer", waarde: "062345681L01" },
   { label: "Startdatum", waarde: "12 februari 2011" },
   { label: "Rechtsvorm", waarde: "Vennootschap onder firma" },
   { label: "Zakelijke IBAN", waarde: "NL62 RABO 0006 2345 68" },
-  { label: "Werkzame personen (fulltime)", waarde: "5" },
-  { label: "Werkzame personen (parttime)", waarde: "2" },
+  { label: "Werkzame personen (voltijd)", waarde: "5" },
+  { label: "Werkzame personen (deeltijd)", waarde: "2" },
   {
     label: "Website",
     waarde: "www.kwekerijdebloesem.nl",
@@ -93,15 +96,18 @@ export const getDemoOndernemingsgegevens = async (
     ["Handelsnaam", organisatie.handelsnaam],
     ["KVK-nummer", organisatie.kvkNummer],
     ["Vestigingsnummer", organisatie.vestigingsnummer],
-    ["RSIN-nummer", organisatie.rsinNummer],
+    [
+      "Rechtspersonen en Samenwerkingsverbanden Informatienummer (RSIN)",
+      organisatie.rsinNummer,
+    ],
     ["Btw-identificatienummer", organisatie.btwNummer],
     ["Omzetbelastingnummer", organisatie.omzetbelastingnummer],
     ["Loonheffingennummer", organisatie.loonheffingennummer],
     ["Startdatum", organisatie.startdatum],
     ["Rechtsvorm", organisatie.rechtsvorm],
     ["Zakelijke IBAN", organisatie.iban],
-    ["Werkzame personen (fulltime)", organisatie.werkzamePersonenFulltime],
-    ["Werkzame personen (parttime)", organisatie.werkzamePersonenParttime],
+    ["Werkzame personen (voltijd)", organisatie.werkzamePersonenFulltime],
+    ["Werkzame personen (deeltijd)", organisatie.werkzamePersonenParttime],
   ];
   const website = organisatie.website;
   return [

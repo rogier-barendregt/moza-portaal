@@ -366,14 +366,16 @@ const Bronnen = ({
 
   return (
     <>
-      <section className="rhc-mox-stack" aria-labelledby="kandidaat">
+      <section
+        className="rhc-mox-stack rhc-mox-stack--2xl"
+        aria-labelledby="kandidaat"
+      >
         <Heading level={2} id="kandidaat">
           Wie wilt u aannemen?
         </Heading>
         <Paragraph>
-          Wij dienen de kandidaat eerst om te vragen.{" "}
-          {wie.charAt(0).toUpperCase() + wie.slice(1)}{" "}
-          {meer ? "zoeken" : "zoekt"} de kandidaat op met het
+          Wij vragen de kandidaat eerst om toestemming. Daarna{" "}
+          {meer ? "zoeken" : "zoekt"} {wie} de kandidaat op met het
           burgerservicenummer (BSN). Werkt de kandidaat al bij u? Dan staat het
           BSN in uw loonadministratie.
         </Paragraph>
@@ -427,9 +429,16 @@ const Bronnen = ({
             checked={keuze === NIEUW}
             onChange={() => werkBij({ kandidaat: NIEUW })}
           />
+          {gekozen && (
+            <Paragraph className="rhc-mox-small-text">
+              {geenAanvraag
+                ? "U ziet alleen de laatste vier cijfers van het BSN."
+                : "Het BSN gaat mee met de aanvraag. U ziet alleen de laatste vier cijfers."}
+            </Paragraph>
+          )}
         </Fieldset>
         {keuze === NIEUW && (
-          <div className="rhc-mox-row-gap">
+          <div className="rhc-mox-stack">
             <FormFieldTextInput
               id="kandidaat-naam"
               label="Naam van de kandidaat"
@@ -491,13 +500,6 @@ const Bronnen = ({
               U krijgt een melding zodra de kandidaat toestemming heeft gegeven.
             </Paragraph>
           </div>
-        )}
-        {gekozen && (
-          <Paragraph className="rhc-mox-small-text">
-            {geenAanvraag
-              ? "U ziet alleen de laatste vier cijfers van het BSN."
-              : "Het BSN gaat mee met de aanvraag. U ziet alleen de laatste vier cijfers."}
-          </Paragraph>
         )}
         {gekozen && (
           <EigenOpgave

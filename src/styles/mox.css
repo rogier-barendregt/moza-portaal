@@ -8,7 +8,7 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 
 .rhc-theme.mox-theme:where(.mox-current-brand) {
 	/* ==== Tokens ============================================================= */
-	--utrecht-page-body-padding-block-start: var(--rhc-space-xl);
+	--utrecht-page-body-padding-block-start: calc(2 * var(--rhc-space-xl));
 	--rhc-text-font-weight-bold: var(--rhc-text-font-weight-semi-bold);
 	--rhc-text-font-weight-strong: var(--rhc-text-font-weight-semi-bold);
 	--rhc-navigation-list-item-content-column-gap: var(--rhc-space-xl);
@@ -97,12 +97,6 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 		text-align: start;
 	}
 
-	.rhc-mox-header-account {
-		.utrecht-icon {
-			margin-inline-end: var(--rhc-space-sm);
-		}
-	}
-
 	.rhc-mox-header-organizations__identity {
 		max-inline-size: 100%;
 		overflow: hidden;
@@ -120,7 +114,7 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 		inset-block-start: var(--rhc-space-sm);
 		inset-inline-start: var(--rhc-mox-page-margin, 0);
 		position: absolute;
-		z-index: 1;
+		z-index: var(--rhc-mox-z-raised);
 	}
 
 	.utrecht-page-header__content {
@@ -131,7 +125,7 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 		inset-block-start: var(--rhc-space-2xl);
 		inset-inline-end: var(--rhc-mox-page-margin, 0);
 		position: absolute;
-		z-index: 2;
+		z-index: var(--rhc-mox-z-popup);
 
 		button {
 			text-decoration: none;
@@ -156,12 +150,14 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 		padding-inline-start: var(--rhc-sidenav-link-padding-inline-start);
 		text-decoration: none;
 
-		&:hover {
-			background-color: var(--rhc-color-cool-grey-200);
+		/* The old theme marks the current page like hover. */
+		&:hover,
+		&[aria-current="page"] {
+			background-color: var(--rhc-mox-interactive-hover-background);
 		}
 
-		&[aria-current="page"] {
-			background-color: var(--rhc-color-cool-grey-200);
+		&:active {
+			background-color: var(--rhc-mox-interactive-active-background);
 		}
 	}
 
@@ -189,7 +185,6 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 	/* --- Badges --- */
 	.rhc-number-badge {
 		--nl-number-badge-background-color: var(--rhc-color-light-rood-600);
-		font-size: var(--rhc-text-font-size-xs);
 		min-inline-size: var(--rhc-space-md);
 		padding: 0 var(--rhc-space-md);
 	}
@@ -201,10 +196,10 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 
 	/* --- Kaarten --- */
 	.rhc-mox-card,
-	.mox-faq-card,
+	.mox-accordion-card,
 	.rhc-table {
 		background-color: var(--rhc-color-wit);
-		box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-200);
+		box-shadow: var(--rhc-mox-shadow-raised);
 		padding: var(--rhc-space-3xl);
 
 		@media (width < 768px) {
@@ -212,14 +207,14 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 		}
 	}
 
-	.mox-faq-card {
+	.mox-accordion-card {
 		padding: var(--rhc-space-xl);
 	}
 
 	.rhc-mox-card,
 	.rhc-mox-sticky-info-box,
-	.mox-faq-card {
-		border-color: var(--rhc-color-light-cool-grey-300);
+	.mox-accordion-card {
+		border-color: var(--rhc-mox-border-color-default);
 		border-radius: var(--rhc-border-radius-md);
 		border-width: var(--rhc-border-width-sm);
 		gap: var(--rhc-space-2xl);
@@ -286,7 +281,7 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 	.ams-pagination__link {
 		align-items: center;
 		background-color: var(--rhc-color-wit);
-		border: var(--rhc-border-width-sm) solid var(--rhc-color-cool-grey-300);
+		border: var(--rhc-border-width-sm) solid var(--rhc-mox-border-color-default);
 		border-radius: var(--rhc-border-radius-md);
 		justify-content: center;
 		margin-inline: var(--rhc-space-sm);
@@ -305,55 +300,6 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 			font-size: var(--rhc-text-font-size-xl);
 			line-height: 1;
 			margin-inline: var(--rhc-space-md);
-		}
-	}
-
-	/* --- Tekst --- */
-	.mox-line-clamp {
-		-webkit-box-orient: vertical;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		overflow: hidden;
-	}
-
-	/* HTML uit een API, zoals de tekst van een artikel */
-	.mox-rich-text {
-		> * + * {
-			margin-block-start: var(--rhc-space-lg);
-		}
-
-		h2,
-		h3,
-		h4 {
-			color: var(--nl-heading-level-1-color);
-			font-weight: var(--rhc-text-font-weight-bold);
-			margin-block-start: var(--rhc-space-2xl);
-		}
-
-		h2 {
-			font-size: var(--nl-heading-level-2-font-size);
-		}
-
-		h3 {
-			font-size: var(--nl-heading-level-3-font-size);
-		}
-
-		ul,
-		ol {
-			padding-inline-start: var(--rhc-space-2xl);
-		}
-
-		ul {
-			list-style: disc;
-		}
-
-		ol {
-			list-style: decimal;
-		}
-
-		a {
-			color: var(--nl-link-color, var(--utrecht-link-color));
-			text-decoration: underline;
 		}
 	}
 

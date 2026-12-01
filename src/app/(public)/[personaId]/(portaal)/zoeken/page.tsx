@@ -70,7 +70,10 @@ const ZoekenPage = async ({ searchParams }: { searchParams: SearchParams }) => {
       <Heading level={1}>Zoekresultaten</Heading>
       <PageSearch key={query} defaultValue={query} />
 
-      <section className="rhc-mox-card" aria-labelledby="zoekresultaten">
+      <section
+        className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl"
+        aria-labelledby="zoekresultaten"
+      >
         <Heading level={2} appearanceLevel={4} id="zoekresultaten">
           {query ? (
             <>

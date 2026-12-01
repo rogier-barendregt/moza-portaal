@@ -77,13 +77,14 @@ const taskBasedMenuPages = new Set([
   "/wat-wij-voor-u-doen",
   "/bedrijfsgegevens",
   "/berichtenbox",
+  "/lopendezaken",
   "/contactvoorkeuren",
   "/digitale-assistent",
 ]);
 
 /** Task-based menu: sections that live under one of its entries. */
 const taskBasedParents: Record<string, string> = {
-  lopendezaken: "/wat-wij-voor-u-doen",
+  dataverwerking: "/wat-wij-voor-u-doen",
 };
 
 /** Label of a segment: from the list, the footer, or the segment without dashes. */

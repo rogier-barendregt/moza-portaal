@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import {
   Alert,
@@ -12,6 +12,10 @@ import {
   TableRow,
   VisuallyHidden,
 } from "@/components/rhc";
+import SortableHeaderCell, {
+  nextSorting,
+  type Sorting,
+} from "@/components/SortableHeaderCell";
 import type { DemoBericht } from "@/demo";
 import BerichtRij from "./berichtenbox/_berichtRij";
 import LaadTabel from "./berichtenbox/_laadTabel";
@@ -34,21 +38,42 @@ import { ketenFoutTekst, useKeten } from "./berichtenbox/_useKeten";
 
 const AANTAL = 5;
 
-const tabelkop = (
-  <TableHeader>
-    <TableRow>
-      <TableHeaderCell scope="col">
-        <VisuallyHidden>Gemarkeerd</VisuallyHidden>
+type SorteerSleutel = "afzender" | "onderwerp" | "datum";
+
+/** Kolomkoppen; met `onSort` zijn Afzender, Onderwerp en Datum te sorteren. */
+const Tabelkop = ({
+  sortering = null,
+  onSort,
+}: {
+  sortering?: Sorting<SorteerSleutel> | null;
+  onSort?: (sleutel: SorteerSleutel) => void;
+}) => {
+  const kop = (sleutel: SorteerSleutel, label: string) =>
+    onSort ? (
+      <SortableHeaderCell sortKey={sleutel} sorting={sortering} onSort={onSort}>
+        {label}
+      </SortableHeaderCell>
+    ) : (
+      <TableHeaderCell scope="col" role="columnheader">
+        {label}
       </TableHeaderCell>
-      <TableHeaderCell scope="col">Afzender</TableHeaderCell>
-      <TableHeaderCell scope="col">Onderwerp</TableHeaderCell>
-      <TableHeaderCell scope="col">Datum</TableHeaderCell>
-      <TableHeaderCell scope="col">
-        <VisuallyHidden>Bijlage</VisuallyHidden>
-      </TableHeaderCell>
-    </TableRow>
-  </TableHeader>
-);
+    );
+  return (
+    <TableHeader role="rowgroup">
+      <TableRow role="row">
+        <TableHeaderCell scope="col" role="columnheader">
+          <VisuallyHidden>Gemarkeerd</VisuallyHidden>
+        </TableHeaderCell>
+        {kop("afzender", "Afzender")}
+        {kop("onderwerp", "Onderwerp")}
+        {kop("datum", "Datum")}
+        <TableHeaderCell scope="col" role="columnheader">
+          <VisuallyHidden>Bijlage</VisuallyHidden>
+        </TableHeaderCell>
+      </TableRow>
+    </TableHeader>
+  );
+};
 
 /**
  * De vijf nieuwste berichten uit de berichtenbox. Net als in de berichtenbox worden
@@ -69,6 +94,9 @@ const RecenteBerichten = ({
   children?: ReactNode;
 }) => {
   const { staat, zetGemarkeerd } = useBerichtenboxState();
+  const [sortering, setSortering] = useState<Sorting<SorteerSleutel> | null>(
+    null,
+  );
   const stelsel = !!ontvanger;
   const keten = useKeten(ontvanger);
   const nieuwe = useNieuweBerichten();
@@ -131,10 +159,19 @@ const RecenteBerichten = ({
     );
   }
 
-  // Nieuwste eerst; een bericht dat net binnenkwam staat bovenaan.
-  const recent = [...inbox]
+  // De vijf nieuwste; daarna in de volgorde die de gebruiker kiest.
+  const nieuwste = [...inbox]
     .sort((a, b) => b.datum.localeCompare(a.datum))
     .slice(0, AANTAL);
+  const recent = sortering
+    ? [...nieuwste].sort(
+        (a, b) =>
+          (sortering.ascending ? 1 : -1) *
+          a[sortering.key].localeCompare(b[sortering.key], "nl", {
+            numeric: true,
+          }),
+      )
+    : nieuwste;
 
   return (
     <>
@@ -149,14 +186,19 @@ const RecenteBerichten = ({
       )}
       {recent.length === 0 ? (
         <Paragraph>
-          Er staan geen berichten in uw berichtenbox Oudere berichten vindt u in
-          uw berichtenbox.
+          U hebt nu geen berichten in Ontvangen. Berichten die u archiveerde,
+          vindt u in het archief van uw berichtenbox.
         </Paragraph>
       ) : (
         <div className="rhc-mox-table-container">
-          <Table>
-            {tabelkop}
-            <TableBody>
+          <Table role="table" className="rhc-mox-message-table">
+            <Tabelkop
+              sortering={sortering}
+              onSort={(sleutel) =>
+                setSortering(nextSorting(sortering, sleutel))
+              }
+            />
+            <TableBody role="rowgroup">
               {recent.map((bericht) => {
                 const gemarkeerd = isGemarkeerd(staat, bericht.id);
                 return (

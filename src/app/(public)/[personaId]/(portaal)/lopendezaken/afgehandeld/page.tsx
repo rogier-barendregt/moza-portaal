@@ -14,7 +14,7 @@ const AfgehandeldPage = async () => {
     <>
       <Heading level={1}>Lopende zaken</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <ZakenTabs actief="afgehandeld" />
         <ZakenTabel zaken={zaken} soort="afgehandeld" />
       </div>

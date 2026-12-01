@@ -67,6 +67,18 @@ const Navigation = ({
   const metDigitaleAssistent = useFlag("mox_digitaleAssistent");
   // Task-based entries by default; the topic menu is a flag.
   const taskBased = !useFlag("mox_onderwerpenMenu");
+  const lopendeZaken = (
+    <SideNavItem>
+      <SideNavLink
+        current={isActief("/lopendezaken")}
+        href="/lopendezaken"
+        icon="activiteit"
+      >
+        Lopende zaken
+        {lopendeZakenBadge}
+      </SideNavLink>
+    </SideNavItem>
+  );
 
   return (
     <SideNav aria-label={isDemo ? "Componenten" : "Hoofdmenu"}>
@@ -111,26 +123,19 @@ const Navigation = ({
                 </SideNavItem>
                 <SideNavItem>
                   <SideNavLink
-                    current={isActief("/wat-wij-voor-u-doen", "/lopendezaken")}
+                    current={isActief(
+                      "/wat-wij-voor-u-doen",
+                      "/dataverwerking",
+                    )}
                     href="/wat-wij-voor-u-doen"
                   >
                     <HeartHandshakeIcon />
                     Wat wij voor u doen
-                    {lopendeZakenBadge}
                   </SideNavLink>
                 </SideNavItem>
               </SideNavList>
             )}
             <SideNavList>
-              <SideNavItem>
-                <SideNavLink
-                  current={isActief("/bedrijfsgegevens")}
-                  href="/bedrijfsgegevens"
-                  icon="briefcase"
-                >
-                  Bedrijfsgegevens
-                </SideNavLink>
-              </SideNavItem>
               <SideNavItem>
                 <SideNavLink
                   current={isActief("/berichtenbox")}
@@ -139,6 +144,17 @@ const Navigation = ({
                 >
                   Berichtenbox
                   {berichtenboxBadge}
+                </SideNavLink>
+              </SideNavItem>
+              {/* A place to look things up, like the berichtenbox: not a task. */}
+              {taskBased && lopendeZaken}
+              <SideNavItem>
+                <SideNavLink
+                  current={isActief("/bedrijfsgegevens")}
+                  href="/bedrijfsgegevens"
+                  icon="briefcase"
+                >
+                  Bedrijfsgegevens
                 </SideNavLink>
               </SideNavItem>
               {taskBased ? (
@@ -152,16 +168,7 @@ const Navigation = ({
                   </SideNavLink>
                 </SideNavItem>
               ) : (
-                <SideNavItem>
-                  <SideNavLink
-                    current={isActief("/lopendezaken")}
-                    href="/lopendezaken"
-                    icon="activiteit"
-                  >
-                    Lopende zaken
-                    {lopendeZakenBadge}
-                  </SideNavLink>
-                </SideNavItem>
+                lopendeZaken
               )}
             </SideNavList>
             {(!taskBased || metDigitaleAssistent) && (
@@ -289,7 +296,7 @@ const Navigation = ({
                 <span className="mox-menu-identity">
                   <span>{naam}</span>
                   {actieveOrganisatieNaam && (
-                    <span className="mox-header-organization">
+                    <span className="rhc-mox-header-organization">
                       {actieveOrganisatieNaam}
                     </span>
                   )}

@@ -28,8 +28,11 @@ const BerichtRij = ({
 }) => (
   // De link van het onderwerp beslaat de hele rij (rhc-mox-row-linked): klikken op
   // afzender of datum opent ook het bericht, met maar één link per bericht.
-  <TableRow className={`rhc-mox-row-linked${nieuw ? " rhc-mox-row-new" : ""}`}>
-    <TableCell>
+  <TableRow
+    role="row"
+    className={`rhc-mox-row-linked${nieuw ? " rhc-mox-row-new" : ""}`}
+  >
+    <TableCell role="cell">
       <button
         type="button"
         aria-pressed={gemarkeerd}
@@ -37,10 +40,10 @@ const BerichtRij = ({
         className={`rhc-mox-button-mark`}
       >
         <FlagIcon filled={gemarkeerd} />
-        <VisuallyHidden>Markeren</VisuallyHidden>
+        <VisuallyHidden>Markeren: {bericht.onderwerp}</VisuallyHidden>
       </button>
     </TableCell>
-    <TableCell>
+    <TableCell role="cell">
       <span
         className={
           ongelezen ? "rhc-mox-sender rhc-mox-unread" : "rhc-mox-sender"
@@ -55,7 +58,7 @@ const BerichtRij = ({
         {bericht.afzender}
       </span>
     </TableCell>
-    <TableCell>
+    <TableCell role="cell">
       <Link
         href={`/berichtenbox/${bericht.id}`}
         className={`utrecht-link utrecht-link--html-a rhc-mox-row-linked__link ${ongelezen ? "rhc-mox-unread" : ""}`}
@@ -63,10 +66,10 @@ const BerichtRij = ({
         {bericht.onderwerp}
       </Link>
     </TableCell>
-    <TableCell className="rhc-mox-table-cell-date">
+    <TableCell role="cell" className="rhc-mox-table-cell-date">
       {formatDatum(bericht.datum)}
     </TableCell>
-    <TableCell>
+    <TableCell role="cell">
       {bericht.heeftBijlage && (
         <>
           <Icon icon="paperclip" className="rhc-mox-attachment-icon" />

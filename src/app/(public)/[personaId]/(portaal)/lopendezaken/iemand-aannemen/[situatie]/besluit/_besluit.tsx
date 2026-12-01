@@ -139,7 +139,7 @@ const Besluit = ({
   const dienstverbandTekst = `een dienstbetrekking van ${w.uren} uur per week (uurloon: ${uurloonTekst(antwoorden)})`;
 
   return (
-    <div className="rhc-mox-card rhc-mox-row-gap">
+    <div className="rhc-mox-card rhc-mox-stack">
       <Link href={zaak.url} className="utrecht-link utrecht-link--html-a">
         Terug naar de zaak
       </Link>
@@ -251,7 +251,7 @@ const Besluit = ({
             <Paragraph>
               Dan kunt u bezwaar maken bij {besluit.organisatie}. Doe dat binnen{" "}
               {besluit.bezwaar} na {datumNL(besluit.datum)} (Algemene wet
-              bestuursrecht, artikel 6:7). Heeft u eerst een vraag? Stel die
+              bestuursrecht, artikel 6:7). Hebt u eerst een vraag? Stel die
               hieronder. Uw vraag komt dan in deze zaak.
             </Paragraph>
           </>

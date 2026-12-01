@@ -1,6 +1,10 @@
-/** Flag for marked messages. Outlined when not marked, filled when marked. */
+/**
+ * Flag for marked messages. Outlined when not marked; filled and in the
+ * colour of a marked message (rhc-mox-flag--marked) when marked.
+ */
 export const FlagIcon = ({
   filled = false,
+  className,
   ...props
 }: React.SVGProps<SVGSVGElement> & { filled?: boolean }) => (
   <svg
@@ -15,6 +19,10 @@ export const FlagIcon = ({
     strokeLinejoin="round"
     aria-hidden="true"
     focusable="false"
+    className={
+      [filled && "rhc-mox-flag--marked", className].filter(Boolean).join(" ") ||
+      undefined
+    }
     {...props}
   >
     <path

@@ -206,7 +206,7 @@ export const ContactDetails = ({
     emailChanged && !email?.isGeverifieerd && !!email?.waarde && !editing;
 
   return (
-    <div className="rhc-mox-row-gap">
+    <div className="rhc-mox-stack">
       <div role="status">
         {notice && (
           <Alert type="ok" closable onClose={() => setNotice(null)}>

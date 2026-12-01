@@ -13,6 +13,7 @@ import {
   Button,
   Fieldset,
   FormFieldCheckboxOption,
+  Heading,
   Paragraph,
   UnorderedList,
   UnorderedListItem,
@@ -118,13 +119,17 @@ const Organisaties = ({
         </div>
       )}
 
-      <Fieldset legend="Altijd aangesloten">
+      {/* No form controls here, so a heading and a list instead of a fieldset. */}
+      <section className="rhc-mox-stack" aria-labelledby="altijd-aangesloten">
+        <Heading level={3} id="altijd-aangesloten">
+          Altijd aangesloten
+        </Heading>
         <UnorderedList>
           {vast.map((o) => (
             <UnorderedListItem key={o.id}>{o.naam}</UnorderedListItem>
           ))}
         </UnorderedList>
-      </Fieldset>
+      </section>
 
       <Fieldset legend="Kies welke organisaties ook uw contactgegevens gebruiken">
         {keuzes.map((o) => (

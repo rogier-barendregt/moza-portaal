@@ -1,4 +1,5 @@
 import personas from "./personas.json";
+import { getDemoOrganisatieWebsite } from "./organisaties";
 
 export type DemoBericht = {
   id: string;
@@ -20,9 +21,16 @@ export type DemoBericht = {
   /** Variant C: wat de ondernemer nu kan doen. */
   actiesUitleg?: string;
   acties?: DemoBerichtActie[];
+  /** De lopende zaak waar dit bericht bij hoort. */
+  zaak?: { id: string; titel: string };
 };
 
-export type DemoBerichtActie = { label: string; primair?: boolean };
+export type DemoBerichtActie = {
+  label: string;
+  primair?: boolean;
+  /** Waar de actie heen gaat. Zonder: het originele bericht (pdf). */
+  href?: string;
+};
 
 const AANTAL_BERICHTEN = 120;
 const AANTAL_ONGELEZEN = 12;
@@ -42,6 +50,7 @@ const AFZENDERS = [
   { id: "gem-s-gravenhage", naam: "Gemeente 's-Gravenhage" },
   { id: "gem-voorburg", naam: "Gemeente Voorburg" },
   { id: "gem-rotterdam", naam: "Gemeente Rotterdam" },
+  { id: "gem-lansingerland", naam: "Gemeente Lansingerland" },
 ];
 
 const ONDERWERPEN: Record<string, string[]> = {
@@ -201,17 +210,46 @@ const actiesVoor = (
     return res("Controleer of de gegevens kloppen.", [
       { label: "Gegevens controleren", primair: true },
     ]);
-  return res("Bekijk dit bericht en onderneem waar nodig actie.", [
-    { label: "Bericht bekijken", primair: true },
-    { label: "Reageren" },
+  return res("Hebt u een vraag over dit bericht? Stel die aan de afzender.", [
+    { label: "Vraag stellen", primair: true },
   ]);
+};
+
+const assistent = (vraag: string) =>
+  `/digitale-assistent?vraag=${encodeURIComponent(vraag)}`;
+
+/**
+ * Waar een actie heen gaat, afgeleid van het label. Iets regelen bij de
+ * organisatie gaat naar haar website; een vraag naar de digitale assistent.
+ * Zonder href opent de actie het originele bericht, zoals een beschikking.
+ */
+const actieHref = (label: string, bericht: DemoBericht): string | undefined => {
+  const l = label.toLowerCase();
+  const website = getDemoOrganisatieWebsite(bericht.afzender);
+  const onderwerp = `“${bericht.onderwerp}”`;
+  if (l.includes("status")) {
+    return bericht.zaak ? `/lopendezaken/${bericht.zaak.id}` : "/lopendezaken";
+  }
+  if (l.includes("uitstel"))
+    return assistent(`Hoe vraag ik uitstel aan voor ${onderwerp}?`);
+  if (l.includes("bezwaar"))
+    return assistent(`Hoe maak ik bezwaar tegen ${onderwerp}?`);
+  if (l.includes("gegevens controleren") || l.includes("wijziging"))
+    return "/bedrijfsgegevens";
+  if (l.includes("bekijken wat") || l.startsWith("lees"))
+    return assistent(`Wat betekent ${onderwerp} voor mijn bedrijf?`);
+  if (l.includes("bekijken")) return undefined;
+  if (l.includes("vraag") || l.includes("reageren") || l.includes("contact"))
+    return website ?? assistent(`Ik heb een vraag over ${onderwerp}.`);
+  // Iets doen bij de organisatie, zoals betalen of aangifte doen.
+  return website ?? assistent(`Hoe regel ik ${onderwerp}?`);
 };
 
 /** Variant C voor berichten zonder eigen uitleg, zoals in moza-poc. */
 const metVariantC = (bericht: DemoBericht): DemoBericht => ({
   variantCInhoud: [
-    `Dit bericht van ${bericht.afzender} gaat over "${bericht.onderwerp}". Hieronder leest u wat dit voor uw onderneming betekent en wat u nu kunt doen.`,
-    "Bekijk de details en onderneem waar nodig actie. Heeft u vragen over de inhoud? Neem dan contact op met de afzender.",
+    `Dit bericht van ${bericht.afzender} gaat over “${bericht.onderwerp}”. Hieronder leest u wat dit voor uw onderneming betekent en wat u nu kunt doen.`,
+    "Bekijk de details en onderneem waar nodig actie. Hebt u vragen over de inhoud? Neem dan contact op met de afzender.",
   ],
   ...actiesVoor(bericht.onderwerp),
   ...bericht,
@@ -219,8 +257,8 @@ const metVariantC = (bericht: DemoBericht): DemoBericht => ({
 
 const standaardInhoud = (afzender: string, onderwerp: string) => [
   "Geachte ondernemer,",
-  `Dit bericht van ${afzender} gaat over "${onderwerp}".`,
-  `Heeft u vragen over dit bericht? Neem dan contact op met ${afzender}.`,
+  `Dit bericht van ${afzender} gaat over “${onderwerp}”.`,
+  `Hebt u vragen over dit bericht? Neem dan contact op met ${afzender}.`,
 ];
 
 const datumVoorIndex = (index: number) => {
@@ -498,11 +536,55 @@ const personaBerichten: DemoBericht[] = [
   };
 });
 
+// Berichten die bij een lopende zaak horen: de zaak linkt terug naar het bericht.
+const zaakBerichten: DemoBericht[] = [
+  {
+    afzenderId: "rvo",
+    onderwerp: "Ontvangstbevestiging van uw subsidieaanvraag",
+    datum: "2026-03-05",
+    isOngelezen: false,
+    heeftBijlage: true,
+    zaak: { id: "subsidie", titel: "Subsidie aangevraagd" },
+    actiesUitleg: "Volg uw aanvraag bij Lopende zaken.",
+    acties: [{ label: "Status bekijken", primair: true }],
+  },
+  {
+    afzenderId: "gem-lansingerland",
+    onderwerp: "Meer informatie nodig voor uw melding openbare ruimte",
+    datum: "2026-04-30",
+    isOngelezen: true,
+    heeftBijlage: false,
+    zaak: { id: "melding-openbare-ruimte", titel: "Melding openbare ruimte" },
+    actiesUitleg:
+      "Stuur de gevraagde informatie, dan kan de gemeente uw melding afhandelen.",
+    acties: [{ label: "Status bekijken", primair: true }],
+  },
+].map((bericht, index) => {
+  const afzender =
+    AFZENDERS.find(({ id }) => id === bericht.afzenderId)?.naam ??
+    bericht.afzenderId;
+  return {
+    ...bericht,
+    id: `bericht-${String(AANTAL_BERICHTEN + belastingdienst.length + personaBerichten.length + index + 1).padStart(4, "0")}`,
+    afzender,
+    inhoud: standaardInhoud(afzender, bericht.onderwerp),
+  };
+});
+
 const berichten = spreidOverAfzenders([
   ...gegenereerd,
   ...belastingdienst,
   ...personaBerichten,
-]).map(metVariantC);
+  ...zaakBerichten,
+])
+  .map(metVariantC)
+  .map((bericht) => ({
+    ...bericht,
+    acties: bericht.acties?.map((actie) => ({
+      ...actie,
+      href: actie.href ?? actieHref(actie.label, bericht),
+    })),
+  }));
 
 /**
  * Een persona met een `basis` (zoals Karin Jansen op de gegevens van de

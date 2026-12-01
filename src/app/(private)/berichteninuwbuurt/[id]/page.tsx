@@ -27,7 +27,7 @@ const PublicatieDetailPage = async ({
       <>
         <Heading level={1}>Publicatie niet gevonden</Heading>
         <PageSearch />
-        <div className="rhc-mox-card">
+        <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
           <Paragraph>
             Wij kunnen dit bericht nu niet ophalen. Probeer het later opnieuw.
           </Paragraph>
@@ -76,7 +76,7 @@ const PublicatieDetailPage = async ({
       <Heading level={1}>{publicatie.title || "Onbekende titel"}</Heading>
       <PageSearch />
 
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         {publicatie.abstract && <Paragraph>{publicatie.abstract}</Paragraph>}
 
         <DataSummary appearance="column">

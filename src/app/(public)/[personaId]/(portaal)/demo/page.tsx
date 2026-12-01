@@ -453,7 +453,7 @@ const BrandSwitch = () => {
 const DemoChangedValue = () => {
   const [hours, setHours] = useState(32);
   return (
-    <div className="rhc-mox-row-gap">
+    <div className="rhc-mox-stack">
       <Paragraph>
         Loonkosten:{" "}
         <ChangedValue>{`€${(hours * 52 * 14.99).toLocaleString("nl-NL", { maximumFractionDigits: 0 })} per jaar`}</ChangedValue>{" "}
@@ -483,7 +483,7 @@ const DemoStepNavigation = () => {
   const [error, setError] = useState(false);
   const [done, setDone] = useState(false);
   return (
-    <div className="rhc-mox-row-gap">
+    <div className="rhc-mox-stack">
       <FormFieldCheckboxOption
         id="demo-step-check"
         label="Ik heb alles gecontroleerd."
@@ -525,7 +525,7 @@ const DemoStepNavigation = () => {
 const DemoSiteSearch = () => {
   const [searched, setSearched] = useState("");
   return (
-    <div className="rhc-mox-row-gap">
+    <div className="rhc-mox-stack">
       <SiteSearch
         pageSuggestions={[
           "Wat is loondispensatie?",
@@ -739,13 +739,13 @@ const berichtenboxEntries: Entry[] = [
   },
   {
     name: "Filterbalk",
-    file: "rhc-mox-inbox-filters in src/styles/rhc.css",
+    file: "rhc-mox-filters in src/styles/rhc.css",
     description:
-      "Zoekveld en keuzelijst naast elkaar boven de lijst Ontvangen. Daaronder het aantal berichten (rhc-mox-notice-amount-inbox).",
+      "Zoekveld en keuzelijst naast elkaar boven de lijst Ontvangen. Daaronder het aantal berichten (rhc-mox-small-text).",
     options: [
-      ["rhc-mox-inbox-filters", "class", "", "Zet de velden naast elkaar"],
+      ["rhc-mox-filters", "class", "", "Zet de velden naast elkaar"],
       [
-        "rhc-mox-notice-amount-inbox",
+        "rhc-mox-small-text",
         "class",
         "",
         "Regel met het aantal berichten en organisaties",
@@ -753,7 +753,7 @@ const berichtenboxEntries: Entry[] = [
     ],
     example: (
       <>
-        <div className="rhc-mox-inbox-filters">
+        <div className="rhc-mox-filters">
           <FormFieldTextInput label="Filter berichten" type="search" />
           <FormFieldSelect label="Afzender" defaultValue="">
             <SelectOption value="">Alle afzenders</SelectOption>
@@ -761,7 +761,7 @@ const berichtenboxEntries: Entry[] = [
             <SelectOption value="kvk">KVK</SelectOption>
           </FormFieldSelect>
         </div>
-        <Paragraph className="rhc-mox-notice-amount-inbox">
+        <Paragraph className="rhc-mox-small-text">
           3 berichten van 3 organisaties, 2 ongelezen
         </Paragraph>
       </>
@@ -786,21 +786,16 @@ const berichtenboxEntries: Entry[] = [
   },
   {
     name: "Wat kunt u doen?",
-    file: "rhc-mox-message-actions in src/styles/rhc.css",
+    file: "rhc-mox-next-steps in src/styles/rhc.css",
     description:
       "Blok onder een bericht met de acties die de ondernemer nu kan doen (variant C).",
     options: [
-      [
-        "rhc-mox-message-actions",
-        "class",
-        "",
-        "Kader om kop, uitleg en knoppen",
-      ],
+      ["rhc-mox-next-steps", "class", "", "Kader om kop, uitleg en knoppen"],
     ],
     example: (
       <section
         aria-labelledby="demo-wat-kunt-u-doen"
-        className="rhc-mox-message-actions"
+        className="rhc-mox-next-steps"
       >
         <Heading level={5} id="demo-wat-kunt-u-doen">
           Wat kunt u doen?
@@ -1166,7 +1161,7 @@ const layoutEntries: Entry[] = [
                       <Icon icon="user" />
                       <span className="rhc-nav-bar__label rhc-mox-header-organizations__identity">
                         <span>Robin Vogel</span>
-                        <span className="mox-header-organization">
+                        <span className="rhc-mox-header-organization">
                           Bloemenkwekerij
                         </span>
                       </span>
@@ -1482,8 +1477,8 @@ const ComponentsDemoPage = () => {
 
   // <body> sits in the root layout; mark it only while this page is shown.
   useEffect(() => {
-    document.body.classList.add("rhc-mox-componenten-demo");
-    return () => document.body.classList.remove("rhc-mox-componenten-demo");
+    document.body.classList.add("prototype-demo-page");
+    return () => document.body.classList.remove("prototype-demo-page");
   }, []);
 
   const entries: Entry[] = [
@@ -1535,7 +1530,7 @@ const ComponentsDemoPage = () => {
         ],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <Heading level={5}>Alle soorten</Heading>
           <Alert type="info">
             <Paragraph>Informatie.</Paragraph>
@@ -1649,7 +1644,7 @@ const ComponentsDemoPage = () => {
         ],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <BarGraph
             title="Neutraal"
             items={[
@@ -1764,7 +1759,7 @@ const ComponentsDemoPage = () => {
         ],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <Dropdown
             align="start"
             trigger={
@@ -1795,9 +1790,7 @@ const ComponentsDemoPage = () => {
               </>
             }
           >
-            <DropdownItem icon={<FolderIcon />}>
-              Naar map verplaatsen
-            </DropdownItem>
+            <DropdownItem icon={<FolderIcon />}>Verplaatsen</DropdownItem>
             <DropdownItem icon={<ArchiveIcon />}>Archiveren</DropdownItem>
           </Dropdown>
         </div>
@@ -1861,7 +1854,7 @@ const ComponentsDemoPage = () => {
         ["ref.reset()", "() => void", "–", "Begint opnieuw met de volle tijd"],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <CountdownBar
             ref={countdownRef}
             onComplete={() => setCountdownDone((n) => n + 1)}
@@ -2055,7 +2048,7 @@ const ComponentsDemoPage = () => {
         ],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <ProgressBar label="Voorbeeld" value={40} valueText="40%" />
           <ProgressBar label="Laden" />
         </div>
@@ -2307,7 +2300,7 @@ const ComponentsDemoPage = () => {
         // Text on the left, the box on the right: the box sticks while the
         // text scrolls by, within this card.
         <div className="prototype-demo-sticky">
-          <div className="rhc-mox-row-gap">
+          <div className="rhc-mox-stack">
             {Array.from({ length: 6 }, (_, i) => (
               <Paragraph key={i}>
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
@@ -2419,7 +2412,7 @@ const ComponentsDemoPage = () => {
         ],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <Switch label="Aan/uit schakelaar" defaultChecked />
           <Switch
             label="Tweekeuze schakelaar"
@@ -2920,7 +2913,7 @@ const ComponentsDemoPage = () => {
         ],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <Heading level={5}>Eenvoudige tabel</Heading>
           <div className="rhc-mox-table-container">
             <Table>
@@ -3077,7 +3070,7 @@ const ComponentsDemoPage = () => {
         ],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <FormFieldTextInput
             label="Naam"
             description="Zoals in uw paspoort."
@@ -3148,7 +3141,7 @@ const ComponentsDemoPage = () => {
         ["Fieldset legend", "ReactNode", "–", "Koptekst van een groep keuzes"],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <FormFieldSelect label="Taalvoorkeur" defaultValue="nl">
             <SelectOption value="nl">Nederlands</SelectOption>
             <SelectOption value="en">English (Engels)</SelectOption>
@@ -3198,7 +3191,7 @@ const ComponentsDemoPage = () => {
         ],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <FormFieldRadioGroup
             label="Hoe wilt u bericht krijgen?"
             description="U kunt dit later aanpassen bij Contactvoorkeuren."
@@ -3379,7 +3372,7 @@ const ComponentsDemoPage = () => {
         ],
       ],
       example: (
-        <div className="rhc-mox-row-gap">
+        <div className="rhc-mox-stack">
           <ActionGroup>
             <Button appearance="subtle-button">
               <Icon icon="meer" />
@@ -3468,11 +3461,11 @@ const ComponentsDemoPage = () => {
     },
     {
       name: "FAQ-kaart",
-      file: "mox-faq-card (mox.css)",
+      file: "mox-accordion-card (mox.css)",
       description:
         "Kaart met veelgestelde vragen, onder de koptekst ‘Veelgestelde vragen’.",
       options: [
-        ["mox-faq-card", "class", "–", "Om <AccordionProvider> heen"],
+        ["mox-accordion-card", "class", "–", "Om <AccordionProvider> heen"],
         [
           "headingLevel",
           "number",
@@ -3481,7 +3474,7 @@ const ComponentsDemoPage = () => {
         ],
       ],
       example: (
-        <div className="mox-faq-card">
+        <div className="mox-accordion-card">
           <AccordionProvider
             headingLevel={5}
             sections={[
@@ -3825,7 +3818,7 @@ const ComponentsDemoPage = () => {
           Een leeg element in een stack of kaart, zoals een live-regio die nog
           op een melding wacht, krijgt geen ruimte. Een knop direct in een stack
           houdt zijn eigen breedte. Alleen lopende tekst uit een API (
-          <code>mox-rich-text</code>) gebruikt nog margins.
+          <code>rhc-mox-rich-text</code>) gebruikt nog margins.
         </>,
       ],
       options: [
@@ -3842,7 +3835,7 @@ const ComponentsDemoPage = () => {
           "Andere ruimte tussen de kinderen; formulieren gebruiken --2xl",
         ],
         [
-          "rhc-mox-row-gap",
+          "rhc-mox-stack",
           "class",
           "–",
           "Hetzelfde als rhc-mox-stack; oudere naam",

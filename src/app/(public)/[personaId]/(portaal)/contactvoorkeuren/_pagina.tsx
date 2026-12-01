@@ -38,7 +38,7 @@ const ContactvoorkeurenPagina = async ({
         Uw contactgegevens en de organisaties die deze mogen gebruiken.
       </Paragraph>
       <section
-        className="rhc-mox-card rhc-mox-row-gap"
+        className="rhc-mox-card rhc-mox-stack"
         aria-labelledby="contactgegevens"
       >
         <Heading level={2} id="contactgegevens">
@@ -82,7 +82,7 @@ const ContactvoorkeurenPagina = async ({
 
       <WithFlag flag="mox_onderwerpenMenu">
         <Heading level={2}>Veelgestelde vragen</Heading>
-        <div className="mox-faq-card">
+        <div className="mox-accordion-card">
           <AccordionProvider
             headingLevel={3}
             sections={vragen.map(({ vraag, antwoord }) => ({

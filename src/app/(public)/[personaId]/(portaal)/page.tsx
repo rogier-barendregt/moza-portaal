@@ -9,11 +9,13 @@ import {
   Paragraph,
 } from "@/components/rhc";
 import {
+  deadlineStatus,
   getDemoBerichten,
   getDemoMustTasks,
   getDemoPersona,
   getDemoSubsidies,
   getDemoWetten,
+  getDemoZaken,
 } from "@/demo";
 import {
   getActieveOrganisatie,
@@ -25,6 +27,7 @@ import { getFlagsFromServerCookie } from "@/app/actions";
 import { formatDatum } from "./berichtenbox/_formatDatum";
 import { stelselTekst } from "./berichtenbox/_lijstPagina";
 import RecenteBerichten from "./_recenteBerichten";
+import LopendeZaken from "./_lopendeZaken";
 import PageSearch from "@/layouts/search";
 import WithFlag from "@/app/(public)/_flags/withFlag";
 
@@ -39,7 +42,7 @@ const vragen = [
   {
     vraag: "Welk betrouwbaarheidsniveau van DigiD heb ik nodig?",
     antwoord:
-      "Voor de meeste diensten op MijnOverheid Zakelijk heeft u minimaal DigiD Midden nodig. Kijk bij de dienst of een hoger niveau nodig is.",
+      "Voor de meeste diensten op MijnOverheid Zakelijk hebt u minimaal DigiD Midden nodig. Kijk bij de dienst of een hoger niveau nodig is.",
   },
   {
     vraag: "Waar vind ik berichten van mijn gemeente?",
@@ -54,7 +57,7 @@ const HomePage = async ({
   params: Promise<{ personaId: string }>;
 }) => {
   const persona = await getDemoPersona((await params).personaId);
-  const [berichten, subsidies, wetten, naam, keten, flags, mustTasks] =
+  const [berichten, subsidies, wetten, naam, keten, flags, mustTasks, zaken] =
     await Promise.all([
       getDemoBerichten(persona?.id),
       getDemoSubsidies(persona?.homepageSubsidies),
@@ -63,8 +66,14 @@ const HomePage = async ({
       getKetenAccount().then(getKetenStatus),
       getFlagsFromServerCookie(),
       getActieveOrganisatie(persona).then(getDemoMustTasks),
+      getDemoZaken("lopend"),
     ]);
-  const firstDeadline = mustTasks.find((task) => task.deadline)?.deadline;
+  const late = mustTasks.filter(
+    (task) => deadlineStatus(task.deadline)?.late,
+  ).length;
+  const firstDeadline = mustTasks.find(
+    (task) => task.deadline && !deadlineStatus(task.deadline)?.late,
+  )?.deadline;
 
   // Only shown once the messages have loaded (RecenteBerichten).
   const naarBerichtenbox = (
@@ -85,7 +94,7 @@ const HomePage = async ({
       <PageSearch />
 
       {!flags.mox_onderwerpenMenu && (
-        <div className="rhc-grid rhc-grid__margin-xl">
+        <div className="rhc-grid rhc-mox-grid--margin-xl">
           <section
             className="rhc-mox-card rhc-grid__cell rhc-grid__cell-t-4"
             aria-labelledby="home-moet"
@@ -94,9 +103,13 @@ const HomePage = async ({
               Wat u moet doen
             </Heading>
             <Paragraph>
-              Uw bedrijf moet {mustTasks.length} dingen regelen.
-              {firstDeadline &&
-                ` Het eerste moet uiterlijk ${formatDatum(firstDeadline)}.`}
+              {mustTasks.length === 0
+                ? "Uw bedrijf hoeft nu niets te regelen. Wij laten het u weten als dat verandert."
+                : `Uw bedrijf moet ${mustTasks.length} ${mustTasks.length === 1 ? "ding" : "dingen"} regelen.`}
+              {late > 0
+                ? ` ${late === 1 ? "Eén daarvan is" : `${late} daarvan zijn`} te laat.`
+                : firstDeadline &&
+                  ` Het eerste moet uiterlijk ${formatDatum(firstDeadline)}.`}
             </Paragraph>
             <ActionGroup>
               <Link
@@ -174,6 +187,8 @@ const HomePage = async ({
         )}
       </section>
 
+      {!flags.mox_onderwerpenMenu && <LopendeZaken zaken={zaken} />}
+
       {flags.mox_onderwerpenMenu && (
         <div className="rhc-grid">
           <section
@@ -226,7 +241,7 @@ const HomePage = async ({
 
       <WithFlag flag="mox_onderwerpenMenu">
         <Heading level={2}>Veelgestelde vragen</Heading>
-        <div className="mox-faq-card">
+        <div className="mox-accordion-card">
           <AccordionProvider
             headingLevel={3}
             sections={vragen.map(({ vraag, antwoord }) => ({

@@ -116,7 +116,6 @@ const StelselBericht = ({
         }}
       >
         <Heading level={1}>{bericht.onderwerp}</Heading>
-        <PageSearch />
 
         <DataSummary appearance="column">
           <DataSummaryItem itemKey="Afzender" itemValue={bericht.afzender} />

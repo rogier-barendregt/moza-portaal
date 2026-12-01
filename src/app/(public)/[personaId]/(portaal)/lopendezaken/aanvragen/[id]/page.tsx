@@ -44,7 +44,7 @@ const AanvraagPage = async ({
       <Heading level={1}>{aanvraag.titel}</Heading>
       <PageSearch />
 
-      <div className="rhc-mox-card rhc-mox-row-gap">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         {aanvraag.indienenVoor && (
           <Alert type="info" closable>
             Verstuur de aanvraag voor {aanvraag.indienenVoor}.

@@ -276,7 +276,7 @@ const VragenMetStaat = ({
   return (
     <>
       <div className="rhc-grid">
-        <div className="rhc-grid__cell rhc-grid__cell-t-7 rhc-mox-row-gap rhc-mox-stack--3xl">
+        <div className="rhc-grid__cell rhc-grid__cell-t-7 rhc-mox-stack rhc-mox-stack--3xl">
           <div className="rhc-mox-stack rhc-mox-stack--sm">
             <Fieldset
               legend="1. Staat de persoon in het doelgroepregister?"

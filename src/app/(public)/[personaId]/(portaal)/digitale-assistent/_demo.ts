@@ -281,15 +281,16 @@ const energieBeurten = (bedrijf?: AssistentPersona["bedrijf"]) => {
         data: {
           organisatie: "Rijksdienst voor Ondernemend Nederland",
           onderwerp: "Rapportage informatieplicht energiebesparing",
-          referentienummer: "RVO-2026-DEMO-0041",
-          status: "In behandeling",
-          ingediend_op: "2026-08-20",
+          // Same as the case it links to (proef-zaken.json).
+          referentienummer: "IPE-2026-014729",
+          status: "Ontvangst bevestigd",
+          ingediend_op: "2026-06-18",
           zaak_type: "Rapportage",
         },
       }),
       antwoord(
         800,
-        "Uw rapportage is ingediend bij de RVO onder referentienummer RVO-2026-DEMO-0041. U hoort binnen vijf werkdagen of de rapportage compleet is.\n\nDe maatregelen die u nog niet heeft uitgevoerd, blijven verplicht. Uw omgevingsdienst houdt daar toezicht op.",
+        "Uw rapportage is ingediend bij de RVO onder zaaknummer IPE-2026-014729. De RVO controleert binnen 8 weken of de rapportage compleet is. U volgt dit bij Lopende zaken.\n\nDe maatregelen die u nog niet heeft uitgevoerd, blijven verplicht. Uw omgevingsdienst houdt daar toezicht op.",
         { bronnen: BRONNEN_ENERGIE },
       ),
     ],

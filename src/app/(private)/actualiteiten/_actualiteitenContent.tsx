@@ -122,7 +122,7 @@ const ActualiteitenContent = () => {
             />
           </aside>
 
-          <div className="rhc-grid__cell rhc-grid__cell-d-8 rhc-mox-row-gap">
+          <div className="rhc-grid__cell rhc-grid__cell-d-8 rhc-mox-stack">
             <ActiveFilters />
             {sections}
           </div>
@@ -175,7 +175,7 @@ function CollapsibleSection({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="mox-faq-card">
+    <div className="mox-accordion-card">
       <Accordion>
         <AccordionSection
           headingLevel={2}

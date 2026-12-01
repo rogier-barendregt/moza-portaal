@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Table,
@@ -9,6 +10,7 @@ import {
   TableHeader,
   TableHeaderCell,
   TableRow,
+  Paragraph,
 } from "@/components/rhc";
 import PageNumberNavigation from "@/components/pageNumberNavigation";
 import SortableHeaderCell, {
@@ -91,31 +93,58 @@ const ActivityLog = ({
                 Datum en tijd
               </SortableHeaderCell>
               <TableHeaderCell scope="col">Gegevens</TableHeaderCell>
+              <TableHeaderCell scope="col">Waarvoor</TableHeaderCell>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {visible.map(({ id, organisatie, tijdstip, gegevens }) => (
-              <TableRow key={id}>
-                <TableCell>{organisatie}</TableCell>
-                <TableCell className="rhc-mox-table-cell-date">
-                  <time dateTime={tijdstip}>
-                    {dateTime.format(new Date(tijdstip))}
-                  </time>
-                </TableCell>
-                <TableCell>
-                  <ul>
-                    {gegevens.map(({ soort, waarde }) => (
-                      <li key={soort}>
-                        {soort}: {waarde}
-                      </li>
-                    ))}
-                  </ul>
-                </TableCell>
-              </TableRow>
-            ))}
+            {visible.map(
+              ({ id, organisatie, tijdstip, gegevens, doel, grondslag }) => (
+                <TableRow key={id}>
+                  <TableCell>{organisatie}</TableCell>
+                  <TableCell className="rhc-mox-table-cell-date">
+                    <time dateTime={tijdstip}>
+                      {dateTime.format(new Date(tijdstip))}
+                    </time>
+                  </TableCell>
+                  <TableCell>
+                    <ul>
+                      {gegevens.map(({ soort, waarde }) => (
+                        <li key={soort}>
+                          {soort}: {waarde}
+                        </li>
+                      ))}
+                    </ul>
+                  </TableCell>
+                  <TableCell>
+                    {doel ?? "Niet bekend"}
+                    {grondslag && (
+                      <>
+                        <br />
+                        <small className="rhc-mox-small-text">
+                          Op grond van: {grondslag}
+                        </small>
+                      </>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ),
+            )}
           </TableBody>
         </Table>
       </div>
+
+      <Paragraph>
+        Herkent u een verwerking niet, of klopt het doel niet? Neem contact op
+        met de organisatie in die regel. Komt u er samen niet uit? Dan kunt u
+        een klacht indienen bij de{" "}
+        <Link
+          href="https://www.autoriteitpersoonsgegevens.nl"
+          className="utrecht-link utrecht-link--html-a"
+        >
+          Autoriteit Persoonsgegevens
+        </Link>
+        .
+      </Paragraph>
 
       {totalPages > 1 && (
         <PageNumberNavigation

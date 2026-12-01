@@ -36,7 +36,7 @@ const QUESTIONS = [
 
 const Content = () => (
   <FooterArticle title="Veelgestelde vragen">
-    <div className="mox-faq-card">
+    <div className="mox-accordion-card">
       <AccordionProvider
         headingLevel={2}
         sections={QUESTIONS.map(({ question, answer }) => ({

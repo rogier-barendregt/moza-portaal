@@ -37,7 +37,7 @@ const LijstPagina = async ({
       <>
         <Heading level={1}>Berichtenbox</Heading>
         <PageSearch />
-        <div className="rhc-mox-card">
+        <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
           <StelselLijst
             ontvanger={keten.ontvanger}
             weergave={weergave}
@@ -65,7 +65,7 @@ const LijstPagina = async ({
     <>
       <Heading level={1}>Berichtenbox</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <BerichtenboxNav berichten={berichten} actief={weergave} />
         <BerichtenLijst
           berichten={berichten}

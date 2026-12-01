@@ -13,7 +13,6 @@ import type { DemoAannemen } from "@/demo";
 import { situatieVan, type TaakId, type VanzelfId } from "../_route";
 import { useAannemen, zaakVan } from "../_useAannemen";
 import { datumNL } from "../_werkgever";
-import PageSearch from "@/layouts/search";
 
 const BESLUIT = {
   gemeente:
@@ -67,16 +66,15 @@ const Verstuurd = ({
       .map((id) => ZONDER_AANVRAAG[id](voornaam));
     return (
       <>
-        <Heading level={1}>Bedankt, uw dossier is ingediend</Heading>
-        <PageSearch />
+        <Heading level={1}>Uw dossier is afgerond</Heading>
         <Alert type="ok">
           <Paragraph>
             U hoeft niets te versturen. Hieronder staat wat er nu gebeurt.
           </Paragraph>
         </Alert>
-        <div className="rhc-mox-card rhc-mox-row-gap">
+        <div className="rhc-mox-card rhc-mox-stack">
           <section
-            className="rhc-mox-row-gap"
+            className="rhc-mox-stack"
             aria-labelledby="wat-er-nu-gebeurt"
           >
             <Heading level={2} id="wat-er-nu-gebeurt">
@@ -112,11 +110,10 @@ const Verstuurd = ({
   if (!stand.ingediend)
     return (
       <>
-        <Heading level={1}>Nog niets ingediend</Heading>
-        <PageSearch />
+        <Heading level={1}>Nog niets verstuurd</Heading>
         <Paragraph>
-          U hebt uw dossier nog niet ingediend. Controleer uw gegevens en kies{" "}
-          <strong>Dossier indienen</strong>.
+          U hebt uw dossier nog niet verstuurd. Controleer uw gegevens en kies{" "}
+          <strong>Versturen</strong> of <strong>Afronden</strong>.
         </Paragraph>
         <Paragraph>
           <Link
@@ -139,19 +136,17 @@ const Verstuurd = ({
   return (
     <>
       <Heading level={1}>Bedankt, uw aanvraag is verstuurd</Heading>
-      <PageSearch />
       <Alert type="ok">
         <Paragraph>
-          De aanvraag {onderwerp} is verstuurd naar {organisatie}
-          {stand.verstuurdOp && ` op ${datumNL(stand.verstuurdOp)}`}.
+          {organisatie[0].toUpperCase() + organisatie.slice(1)} heeft uw
+          aanvraag {onderwerp} ontvangen
+          {stand.verstuurdOp && ` op ${datumNL(stand.verstuurdOp)}`}. Uw
+          zaaknummer is <strong>{zaak.nummer}</strong>.
         </Paragraph>
       </Alert>
       {/* Eén witte kaart; de secties blijven, elk met een eigen kop. */}
-      <div className="rhc-mox-card rhc-mox-row-gap">
-        <section
-          className="rhc-mox-row-gap"
-          aria-labelledby="wat-er-nu-gebeurt"
-        >
+      <div className="rhc-mox-card rhc-mox-stack">
+        <section className="rhc-mox-stack" aria-labelledby="wat-er-nu-gebeurt">
           <Heading level={2} id="wat-er-nu-gebeurt">
             Wat er nu gebeurt
           </Heading>
@@ -176,7 +171,7 @@ const Verstuurd = ({
             </OrderedListItem>
           </OrderedList>
         </section>
-        <section className="rhc-mox-row-gap" aria-labelledby="uw-dossier">
+        <section className="rhc-mox-stack" aria-labelledby="uw-dossier">
           <Heading level={2} id="uw-dossier">
             Uw dossier
           </Heading>

@@ -5,6 +5,11 @@
 
 /* ==== Hulpmiddelen voor het prototype ==================================== */
 
+/* Prototype tools stay above the product. */
+:root {
+	--prototype-z-overlay: 100;
+}
+
 /* --- Flags- en persona-paneel --- */
 
 /* Knoppen rechtsonder die het Flags- en persona-paneel openen. */
@@ -22,7 +27,7 @@
 	> button {
 		background-color: var(--rhc-color-wit);
 		opacity: 0;
-		transition: opacity 0.2s ease-in-out;
+		transition: opacity var(--rhc-mox-transition-duration-slow) ease-in-out;
 	}
 
 	/* De knoppen zijn onzichtbaar tot je over dit vlak beweegt, of er met Tab
@@ -43,7 +48,7 @@ dialog.prototype-side-overlay {
 	--utrecht-drawer-padding-inline-end: var(--rhc-space-3xl);
 	--utrecht-drawer-padding-inline-start: var(--rhc-space-3xl);
 	background: var(--utrecht-drawer-background-color);
-	box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-400);
+	box-shadow: var(--rhc-mox-shadow-overlay);
 	inset-block: 0;
 	inset-inline-end: 0;
 	position: fixed;
@@ -151,7 +156,7 @@ dialog.prototype-side-overlay[open] {
 	background: var(--rhc-color-wit);
 	border: var(--rhc-border-width-sm) solid var(--rhc-color-light-cool-grey-300);
 	border-radius: var(--rhc-border-radius-md);
-	box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-200);
+	box-shadow: var(--rhc-mox-shadow-raised);
 	display: flex;
 	flex-direction: column;
 	padding-block-end: var(--rhc-space-xl);
@@ -221,7 +226,7 @@ dialog.prototype-side-overlay[open] {
 
 .prototype-persona-card__avatar {
 	aspect-ratio: 1;
-	background: var(--prototype-persona-kleur, var(--rhc-color-cool-grey-100));
+	background: var(--prototype-persona-color, var(--rhc-color-cool-grey-100));
 	block-size: auto;
 	border-radius: var(--rhc-border-radius-round);
 	inline-size: 6rem;
@@ -256,8 +261,8 @@ dialog.prototype-side-overlay[open] {
 
 .prototype-persona-card__role {
 	background: var(
-		--prototype-persona-label-kleur,
-		var(--prototype-persona-kleur, var(--rhc-color-cool-grey-100))
+		--prototype-persona-label-color,
+		var(--prototype-persona-color, var(--rhc-color-cool-grey-100))
 	);
 	border-radius: var(--rhc-border-radius-sm);
 	font-size: var(--rhc-text-font-size-sm);
@@ -287,7 +292,7 @@ dialog.prototype-side-overlay[open] {
 	text-decoration: none;
 	transform: rotate(45deg);
 	transform-origin: center;
-	z-index: 9;
+	z-index: calc(var(--prototype-z-overlay) + 1);
 
 	&:hover,
 	&:focus-visible {
@@ -311,7 +316,7 @@ dialog.prototype-side-overlay[open] {
 		}
 
 		.utrecht-icon {
-			transition: transform 150ms;
+			transition: transform var(--rhc-mox-transition-duration);
 		}
 	}
 
@@ -368,7 +373,7 @@ dialog.prototype-side-overlay[open] {
 	padding: var(--rhc-space-md);
 	position: absolute;
 	visibility: hidden;
-	z-index: 1;
+	z-index: var(--prototype-z-overlay);
 
 	li:hover > &,
 	li:focus-within > & {
@@ -386,7 +391,7 @@ code,
 kbd {
 	background: var(--rhc-color-cool-grey-100);
 	border-radius: var(--rhc-border-radius-md);
-	font-size: 0.875rem;
+	font-size: var(--rhc-text-font-size-sm);
 	padding: var(--rhc-space-sm) var(--rhc-space-md);
 }
 
@@ -411,7 +416,7 @@ kbd {
 	inset-block-start: 0;
 	justify-content: flex-end;
 	position: sticky;
-	z-index: 3;
+	z-index: var(--prototype-z-overlay);
 }
 
 .prototype-demo-brand-switch__box {
@@ -425,7 +430,7 @@ kbd {
 	background-color: var(--rhc-color-cool-grey-100);
 }
 
-.rhc-mox-componenten-demo {
+.prototype-demo-page {
 	code {
 		font-weight: var(--rhc-text-font-weight-semi-bold);
 	}

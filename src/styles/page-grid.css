@@ -65,28 +65,24 @@
 		grid-column-end: span 4;
 	}
 
-	.rhc-grid__gap-xl {
+	.rhc-mox-grid--gap-xl {
 		gap: var(--rhc-space-xl);
 	}
 
-	.rhc-grid__gap-2xl {
+	.rhc-mox-grid--gap-2xl {
 		gap: var(--rhc-space-2xl);
 	}
 
-	.rhc-grid__gap-3xl {
+	.rhc-mox-grid--gap-3xl {
 		gap: var(--rhc-space-3xl);
 	}
 
-	.rhc-grid__margin-xl {
+	.rhc-mox-grid--margin-xl {
 		margin-block: var(--rhc-space-xl);
 	}
 
-	.rhc-grid__margin-2xl {
-		margin-block: var(--rhc-space-2xl);
-	}
-
 	/* Medium: 8 kolommen. Het menu (t-3) wordt 2 kolommen, de inhoud (t-9) 6. */
-	@media (width >=768px) {
+	@media (width >= 768px) {
 		.rhc-grid {
 			grid-template-columns: repeat(8, minmax(0, 1fr));
 		}
@@ -194,7 +190,7 @@
 
 	/* Large: weer 12 kolommen zoals RHC. Opnieuw opgeschreven, omdat de regels
     hierboven specifieker zijn dan die van RHC. */
-	@media (width >=1024px) {
+	@media (width >= 1024px) {
 		.rhc-grid {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}

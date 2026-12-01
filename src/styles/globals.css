@@ -142,10 +142,10 @@
 	dialog,
 	dialog::backdrop {
 		transition:
-			display 300ms allow-discrete,
-			overlay 300ms allow-discrete,
-			transform 300ms,
-			opacity 300ms;
+			display var(--rhc-mox-transition-duration-slow, 250ms) allow-discrete,
+			overlay var(--rhc-mox-transition-duration-slow, 250ms) allow-discrete,
+			transform var(--rhc-mox-transition-duration-slow, 250ms),
+			opacity var(--rhc-mox-transition-duration-slow, 250ms);
 	}
 
 	dialog {
@@ -153,7 +153,8 @@
 	}
 
 	dialog::backdrop {
-		background: rgb(0 0 0 / 50%);
+		/* Fallback: older browsers do not pass custom properties to ::backdrop. */
+		background: var(--rhc-mox-backdrop, rgb(0 0 0 / 50%));
 		opacity: 0;
 	}
 

@@ -7,7 +7,7 @@ export default function PrivateNotFound() {
     <>
       <Heading level={1}>Pagina niet gevonden</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <Paragraph>
           De pagina die u zoekt bestaat niet of is verplaatst.
         </Paragraph>

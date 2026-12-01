@@ -34,7 +34,7 @@ const BerichtenOverzicht = ({
   }
 
   return (
-    <div className="rhc-mox-row-gap">
+    <div className="rhc-mox-stack">
       <PaginatedList
         items={berichten}
         status={status}
@@ -68,7 +68,7 @@ function PublicatieRow({ publicatie }: { publicatie: SruPublicatie }) {
         </Link>
       </Heading>
       {(date || description) && (
-        <Paragraph className="mox-line-clamp">
+        <Paragraph className="rhc-mox-line-clamp">
           {date}
           {date && description ? ": " : ""}
           {description}

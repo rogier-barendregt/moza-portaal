@@ -8,6 +8,49 @@ export type DemoVerwerking = {
   /** Tijdstip als ISO-datum. */
   tijdstip: string;
   gegevens: { soort: string; waarde: string }[];
+  /** Waarvoor de organisatie de gegevens gebruikte. */
+  doel?: string;
+  /** De wet waarop de verwerking steunt. */
+  grondslag?: string;
+};
+
+/**
+ * Doel en wet per organisatie in het logboek. Voorbeelden voor het
+ * prototype; de echte grondslag komt van de organisatie zelf.
+ */
+const DOELEN: Record<string, { doel: string; grondslag: string }> = {
+  KVK: {
+    doel: "U een bericht sturen over uw inschrijving",
+    grondslag: "Handelsregisterwet 2007",
+  },
+  Belastingdienst: {
+    doel: "Contact met u opnemen over uw aangifte",
+    grondslag: "Algemene wet inzake rijksbelastingen",
+  },
+  Politie: {
+    doel: "U bereiken over een melding bij uw bedrijfsadres",
+    grondslag: "Politiewet 2012",
+  },
+  UWV: {
+    doel: "Contact met u opnemen over uw werknemers",
+    grondslag: "Wet structuur uitvoeringsorganisatie werk en inkomen",
+  },
+  "Gemeente Amsterdam": {
+    doel: "U informeren over een vergunning of melding",
+    grondslag: "Gemeentewet",
+  },
+  "Gemeente Den Haag": {
+    doel: "U informeren over een vergunning of melding",
+    grondslag: "Gemeentewet",
+  },
+  RVO: {
+    doel: "Contact met u opnemen over uw subsidie",
+    grondslag: "Kaderwet EZK- en LNV-subsidies",
+  },
+  Kadaster: {
+    doel: "U informeren over uw registratie in het Kadaster",
+    grondslag: "Kadasterwet",
+  },
 };
 
 const SOORTEN: Record<string, string> = {
@@ -61,7 +104,7 @@ const vragen: DemoVraag[] = [
   {
     vraag: "Kan ik een verwerking tegenhouden?",
     antwoord:
-      "Niet altijd. Veel organisaties mogen uw gegevens opvragen omdat de wet dat toestaat. Deelt u gegevens vrijwillig, dan kunt u die toestemming hier intrekken.",
+      "Niet altijd. Veel organisaties mogen uw gegevens opvragen omdat de wet dat toestaat. Gebruikt een organisatie uw contactgegevens omdat u daarvoor koos? Dan kunt u dat uitzetten bij Contactvoorkeuren.",
   },
   {
     vraag: "Ik zie een verwerking die ik niet herken. Wat nu?",
@@ -82,6 +125,7 @@ export const getDemoVerwerkingen = async (
       id: regel.id,
       organisatie: regel.source,
       tijdstip: regel.datetime,
+      ...DOELEN[regel.source],
       gegevens: regel.data.map(({ request, response }) => ({
         soort: SOORTEN[request] ?? request,
         waarde: waardeVoor(request, response, organisatie),

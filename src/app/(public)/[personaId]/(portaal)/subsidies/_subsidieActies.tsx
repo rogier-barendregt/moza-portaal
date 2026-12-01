@@ -39,7 +39,7 @@ const SubsidieActies = ({ subsidie }: { subsidie: DemoSubsidie }) => {
       {/* Een echte link (naar de assistent), met dezelfde opmaak. */}
       <Link href={assistentLink(subsidie)} className="utrecht-link-button">
         <DigitalAssistantIcon />
-        Vraag aan de digitale assistent
+        Vraag het de digitale assistent
       </Link>
       <NietRelevantKnop item={item} alsLink />
     </ActionGroup>

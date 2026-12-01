@@ -34,7 +34,7 @@ const Zakelijk = () => {
   }
 
   return (
-    <div className="rhc-mox-row-gap">
+    <div className="rhc-mox-stack">
       <ContactDetails
         idenType={"KVK"}
         idenValue={kvk}

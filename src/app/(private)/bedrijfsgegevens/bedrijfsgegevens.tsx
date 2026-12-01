@@ -31,7 +31,7 @@ const Bedrijfsgegevens = ({ kvk }: { kvk: string }) => {
       <>
         <Heading level={1}>Bedrijfsgegevens</Heading>
         <PageSearch />
-        <div className="rhc-mox-card">
+        <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
           <Heading level={2}>Algemeen</Heading>
           <Paragraph>
             Dit zijn de gegevens die bij de overheid bekend zijn over uw
@@ -51,7 +51,7 @@ const Bedrijfsgegevens = ({ kvk }: { kvk: string }) => {
     { label: "Handelsnaam", waarde: profiel.naam },
     { label: "KVK-nummer", waarde: profiel.kvkNummer },
     {
-      label: "RSIN-nummer",
+      label: "Rechtspersonen en Samenwerkingsverbanden Informatienummer (RSIN)",
       waarde: profiel._embedded?.eigenaar?.rsin ?? "-",
     },
     { label: "Btw-nummer", waarde: "-" },
@@ -73,7 +73,7 @@ const Bedrijfsgegevens = ({ kvk }: { kvk: string }) => {
     <>
       <Heading level={1}>Bedrijfsgegevens</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <Heading level={2}>Algemene gegevens</Heading>
         <Paragraph>
           Dit zijn de gegevens die bij de overheid bekend zijn over uw

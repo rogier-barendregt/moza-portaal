@@ -30,7 +30,7 @@ const Prive = () => {
   }
 
   return (
-    <div className="rhc-mox-row-gap">
+    <div className="rhc-mox-stack">
       <ContactDetails
         idenType={"BSN"}
         idenValue={bsn}

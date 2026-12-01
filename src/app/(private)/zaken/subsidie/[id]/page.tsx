@@ -35,7 +35,7 @@ const SubsidieDetail = async ({
     <>
       <Heading level={1}>Uw aanvraag</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <DataSummary appearance="column">
           {gegevens.map(({ label, waarde }) => (
             <DataSummaryItem

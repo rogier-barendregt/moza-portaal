@@ -26,17 +26,23 @@ const WetPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   return (
     <>
       <HuidigeKruimel pad={`/wetten/${wet.id}`} label={wet.titel} />
-      <Heading level={1}>{wet.titel}</Heading>
+      {/* The way back belongs to the heading. */}
+      <div className="rhc-mox-stack rhc-mox-stack--md">
+        <Heading level={1}>{wet.titel}</Heading>
+        <Paragraph>
+          <Link href="/wetten" className="utrecht-link utrecht-link--html-a">
+            <Icon icon="chevron-left" />
+            Terug naar Wetten en regelgeving
+          </Link>
+        </Paragraph>
+      </div>
       <PageSearch />
-      <Paragraph>
-        <Link href="/wetten" className="utrecht-link utrecht-link--html-a">
-          <Icon icon="chevron-left" />
-          Terug naar Wetten en regelgeving
-        </Link>
-      </Paragraph>
 
       <RelevantItem item={bewaarItemVan(wet)}>
-        <section className="rhc-mox-card" aria-label={wet.titel}>
+        <section
+          className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl"
+          aria-label={wet.titel}
+        >
           <Paragraph purpose="lead">{wet.samenvatting}</Paragraph>
           <WetGegevens wet={wet} detail />
 
@@ -50,7 +56,7 @@ const WetPage = async ({ params }: { params: Promise<{ id: string }> }) => {
               href={assistentLink(wet)}
               className="utrecht-link utrecht-link--html-a"
             >
-              Vraag aan de digitale assistent
+              Vraag het de digitale assistent
             </Link>
             . Bijvoorbeeld: geldt deze regeling voor uw bedrijf, en wat moet u
             dan doen?

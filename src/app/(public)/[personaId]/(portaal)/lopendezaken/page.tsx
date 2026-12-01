@@ -18,14 +18,14 @@ const LopendeZakenPage = async () => {
     <>
       <Heading level={1}>Lopende zaken</Heading>
       <PageSearch />
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <ZakenTabs actief="lopend" />
         <ZakenTabel zaken={zaken} soort="lopend" />
       </div>
 
       <WithFlag flag="mox_onderwerpenMenu">
         <Heading level={2}>Veelgestelde vragen</Heading>
-        <div className="mox-faq-card">
+        <div className="mox-accordion-card">
           <AccordionProvider
             headingLevel={3}
             sections={vragen.map(({ vraag, antwoord }) => ({

@@ -9,7 +9,7 @@ const BerichtenInUwBuurtPage = async () => {
       <Heading level={1}>Berichten over uw buurt</Heading>
       <PageSearch />
 
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
         <PostcodesBeheer />
       </div>
 
