@@ -1443,8 +1443,7 @@ small,
 			/* gap: var(--rhc-space-lg); */
 		}
 		&.rhc-grid__cell {
-			border: var(--rhc-border-width-sm) solid
-				var(--rhc-mox-border-color-default);
+			border: var(--rhc-border-width-sm) solid var(--rhc-color-cool-grey-300);
 			border-radius: var(--rhc-border-radius-sm);
 		}
 	}
