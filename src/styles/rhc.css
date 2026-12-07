@@ -471,6 +471,14 @@ li {
 	}
 }
 
+.nl-heading--level-1,
+.nl-heading--level-2,
+.nl-heading--level-3,
+.nl-heading--level-4,
+.nl-heading--level-5 {
+	font-weight: var(--rhc-text-font-weight-semi-bold);
+}
+
 h1,
 h2,
 h3,
@@ -1988,6 +1996,19 @@ small,
 	vertical-align: -0.15em;
 }
 
+:where(h1, h2, h3, h4, h5, h6) .utrecht-icon {
+	--utrecht-icon-size: 1em;
+	align-self: baseline;
+	block-size: 1em;
+	inline-size: 1em;
+}
+
+:where(h1, h2, h3, h4, h5, h6):has(> .utrecht-icon) {
+	align-items: center;
+	display: flex;
+	gap: var(--rhc-space-sm);
+}
+
 :is(
 		.rhc-side-nav__link,
 		.rhc-nav-bar__link,
@@ -3177,6 +3198,7 @@ small,
 	white-space: nowrap;
 	.utrecht-icon {
 		align-self: baseline;
+		margin-block-start: 2px;
 	}
 }
 
@@ -3189,6 +3211,12 @@ small,
 	> *
 	+ .rhc-mox-text-badge {
 	margin-inline-start: var(--rhc-space-sm);
+}
+
+/* In a stack or card a badge keeps its own width. */
+:is(.rhc-mox-stack, .rhc-mox-card) > .rhc-mox-text-badge {
+	align-self: start;
+	justify-self: start;
 }
 
 .rhc-mox-text-badge--info {

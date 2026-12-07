@@ -22,6 +22,10 @@ import {
   getIngelogdeNaam,
   getKetenAccount,
 } from "@/app/(public)/_persona";
+import TextBadge from "@/components/TextBadge";
+import { ChecklistIcon } from "@/components/icons/checklistIcon";
+import { BulbIcon } from "@/components/icons/bulbIcon";
+import { HeartHandshakeIcon } from "@/components/icons/heartHandshakeIcon";
 import { getKetenStatus } from "@/network/keten";
 import { getFlagsFromServerCookie } from "@/app/actions";
 import { formatDatum } from "./berichtenbox/_formatDatum";
@@ -57,17 +61,28 @@ const HomePage = async ({
   params: Promise<{ personaId: string }>;
 }) => {
   const persona = await getDemoPersona((await params).personaId);
-  const [berichten, subsidies, wetten, naam, keten, flags, mustTasks, zaken] =
-    await Promise.all([
-      getDemoBerichten(persona?.id),
-      getDemoSubsidies(persona?.homepageSubsidies),
-      getDemoWetten(persona?.homepageRegelgeving),
-      getIngelogdeNaam(persona),
-      getKetenAccount().then(getKetenStatus),
-      getFlagsFromServerCookie(),
-      getActieveOrganisatie(persona).then(getDemoMustTasks),
-      getDemoZaken("lopend"),
-    ]);
+  const organisatie = getActieveOrganisatie(persona);
+  const [
+    berichten,
+    subsidies,
+    wetten,
+    naam,
+    keten,
+    flags,
+    mustTasks,
+    zaken,
+    bedrijf,
+  ] = await Promise.all([
+    getDemoBerichten(persona?.id),
+    getDemoSubsidies(persona?.homepageSubsidies),
+    getDemoWetten(persona?.homepageRegelgeving),
+    getIngelogdeNaam(persona),
+    getKetenAccount().then(getKetenStatus),
+    getFlagsFromServerCookie(),
+    organisatie.then(getDemoMustTasks),
+    getDemoZaken("lopend"),
+    organisatie,
+  ]);
   const late = mustTasks.filter(
     (task) => deadlineStatus(task.deadline)?.late,
   ).length;
@@ -90,27 +105,46 @@ const HomePage = async ({
 
   return (
     <>
-      <Heading level={1}>Welkom {naam}</Heading>
+      <Heading level={1}>
+        Welkom {naam}
+        {bedrijf && ` van ${bedrijf.handelsnaam}`}
+      </Heading>
       <PageSearch />
 
       {!flags.mox_onderwerpenMenu && (
         <div className="rhc-grid rhc-mox-grid--margin-xl">
           <section
-            className="rhc-mox-card rhc-grid__cell rhc-grid__cell-t-4"
+            className="rhc-mox-card rhc-mox-stack--lg rhc-grid__cell rhc-grid__cell-t-4"
             aria-labelledby="home-moet"
           >
             <Heading level={2} id="home-moet">
+              <ChecklistIcon />
               Wat u moet doen
             </Heading>
             <Paragraph>
-              {mustTasks.length === 0
-                ? "Uw bedrijf hoeft nu niets te regelen. Wij laten het u weten als dat verandert."
-                : `Uw bedrijf moet ${mustTasks.length} ${mustTasks.length === 1 ? "ding" : "dingen"} regelen.`}
-              {late > 0
-                ? ` ${late === 1 ? "Eén daarvan is" : `${late} daarvan zijn`} te laat.`
-                : firstDeadline &&
-                  ` Het eerste moet uiterlijk ${formatDatum(firstDeadline)}.`}
+              {mustTasks.length === 0 ? (
+                "Uw bedrijf hoeft nu niets te regelen. Wij laten het u weten als dat verandert."
+              ) : (
+                <>
+                  Uw bedrijf moet <strong>{mustTasks.length}</strong>{" "}
+                  {mustTasks.length === 1 ? "ding" : "dingen"} regelen.
+                </>
+              )}
             </Paragraph>
+            {late > 0 ? (
+              <TextBadge variant="error" href="/wat-u-moet-doen#met-datum">
+                <span>
+                  <strong>{late === 1 ? "Eén" : late}</strong> daarvan{" "}
+                  {late === 1 ? "is" : "zijn"} te laat
+                </span>
+              </TextBadge>
+            ) : (
+              firstDeadline && (
+                <Paragraph>
+                  Het eerste moet uiterlijk {formatDatum(firstDeadline)}.
+                </Paragraph>
+              )
+            )}
             <ActionGroup>
               <Link
                 href="/wat-u-moet-doen"
@@ -122,10 +156,11 @@ const HomePage = async ({
             </ActionGroup>
           </section>
           <section
-            className="rhc-mox-card rhc-grid__cell rhc-grid__cell-t-4"
+            className="rhc-mox-card rhc-mox-stack--lg rhc-grid__cell rhc-grid__cell-t-4"
             aria-labelledby="home-kan"
           >
             <Heading level={2} id="home-kan">
+              <BulbIcon />
               Wat u kunt doen
             </Heading>
             <Paragraph>
@@ -143,10 +178,11 @@ const HomePage = async ({
             </ActionGroup>
           </section>
           <section
-            className="rhc-mox-card rhc-grid__cell rhc-grid__cell-t-4"
+            className="rhc-mox-card rhc-mox-stack--lg rhc-grid__cell rhc-grid__cell-t-4"
             aria-labelledby="home-wij"
           >
             <Heading level={2} id="home-wij">
+              <HeartHandshakeIcon />
               Wat wij voor u doen
             </Heading>
             <Paragraph>
