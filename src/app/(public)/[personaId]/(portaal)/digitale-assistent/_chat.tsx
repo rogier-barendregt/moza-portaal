@@ -242,13 +242,22 @@ const Chat = ({
     const el = id
       ? venster.querySelector<HTMLElement>(`[data-item="${id}"]`)
       : null;
-    if (!el || el.offsetHeight < venster.clientHeight) {
+    // Keep the question this answers in view, like the answer itself.
+    const vorige = el?.previousElementSibling;
+    const anker =
+      vorige instanceof HTMLElement && vorige.dataset.soort === "gebruiker"
+        ? vorige
+        : el;
+    const vanaf = anker
+      ? venster.scrollTop +
+        anker.getBoundingClientRect().top -
+        venster.getBoundingClientRect().top -
+        8
+      : 0;
+    if (!anker || venster.scrollHeight - vanaf <= venster.clientHeight) {
       venster.scrollTop = venster.scrollHeight;
     } else {
-      venster.scrollTop +=
-        el.getBoundingClientRect().top -
-        venster.getBoundingClientRect().top -
-        8;
+      venster.scrollTop = vanaf;
     }
 
     // Vraagt de assistent iets in een kaart, dan hoort de focus daar. Niet als
@@ -261,9 +270,11 @@ const Chat = ({
       invoerRef.current?.value.trim()
     )
       return;
-    const doel = venster.querySelector<HTMLElement>(
-      `[data-kaart="${kaart}"] :is(input:not(:disabled), button:not(:disabled), h3)`,
-    );
+    // First the first question; the heading only when there is nothing to fill in.
+    const doel =
+      venster.querySelector<HTMLElement>(
+        `[data-kaart="${kaart}"] :is(input:not(:disabled), button:not(:disabled))`,
+      ) ?? venster.querySelector<HTMLElement>(`[data-kaart="${kaart}"] h3`);
     doel?.focus({ preventScroll: true });
   }, [items, denkt]);
 
@@ -852,7 +863,12 @@ const Chat = ({
         aria-live="polite"
       >
         {items.map((item) => (
-          <div key={item.id} data-item={item.id} className="rhc-mox-chat-rule">
+          <div
+            key={item.id}
+            data-item={item.id}
+            data-soort={item.soort}
+            className="rhc-mox-chat-rule"
+          >
             {item.soort === "gebruiker" && <Gebruiker item={item} />}
             {item.soort === "assistent" && <Assistent item={item} />}
             {item.soort === "fout" && <Fout item={item} />}
