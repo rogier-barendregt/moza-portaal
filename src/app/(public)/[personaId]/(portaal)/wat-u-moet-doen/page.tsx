@@ -62,7 +62,7 @@ const MustPage = async ({
           <Paragraph>
             {topic
               ? "Bij dit onderwerp hoeft u nu niets te doen. Kies een ander onderwerp of bekijk alles."
-              : "U hoeft nu niets te doen. Wij laten het u weten als er iets verandert."}
+              : "U hoeft nu niets te doen, wij laten het u weten als er iets verandert."}
           </Paragraph>
         )}
         <TaskSection

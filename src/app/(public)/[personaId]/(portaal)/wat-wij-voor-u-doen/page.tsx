@@ -5,6 +5,12 @@ import {
   ActionGroup,
   Heading,
   Paragraph,
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
   UnorderedList,
   UnorderedListItem,
   Icon,
@@ -14,7 +20,7 @@ import {
   getDemoMustTasks,
   getDemoRecentActivity,
   getDemoWeDoItems,
-  getDemoWorkInProgress,
+  getDemoZaken,
   type DemoGovernmentActivity,
   type DemoWeDoItem,
 } from "@/demo";
@@ -24,13 +30,14 @@ import {
 } from "@/app/(public)/_persona";
 import { formatDatum } from "../berichtenbox/_formatDatum";
 import PageSearch from "@/layouts/search";
+import ZakenTabel from "../lopendezaken/_zakenTabel";
 
 export const metadata: Metadata = { title: "Wat wij voor u doen" };
 
 const ItemGrid = ({ items }: { items: DemoWeDoItem[] }) => (
   <ul className="rhc-mox-card-grid rhc-mox-card-grid--stacked">
     {items.map((item) => (
-      <li key={item.id} className="rhc-mox-card">
+      <li key={item.id} className="rhc-mox-card rhc-mox-card--bordered">
         <Heading level={3}>{item.title}</Heading>
         <Paragraph>{item.text}</Paragraph>
         <Paragraph className="rhc-mox-small-text">
@@ -82,19 +89,51 @@ const ActivitySection = ({
   intro,
   items,
   link,
+  table,
+  children,
 }: {
   id: string;
   title: string;
   intro: string;
   items: DemoGovernmentActivity[];
   link?: { href: string; text: string };
+  /** Show the items as a table of data use. */
+  table?: "data-use";
+  /** Own content instead of the items, such as the cases table. */
+  children?: ReactNode;
 }) => (
   <section className="rhc-mox-stack" aria-labelledby={id}>
     <Heading level={2} id={id} className="rhc-mox-group-heading">
       {title}
     </Heading>
     <Paragraph>{intro}</Paragraph>
-    {items.length > 0 && (
+    {children}
+    {items.length > 0 && table === "data-use" && (
+      <div className="rhc-mox-table-container">
+        <Table>
+          <caption className="rhc-visually-hidden">{title}</caption>
+          <TableHeader>
+            <TableRow>
+              <TableHeaderCell scope="col">Datum</TableHeaderCell>
+              <TableHeaderCell scope="col">Organisatie</TableHeaderCell>
+              <TableHeaderCell scope="col">Gebruikte gegevens</TableHeaderCell>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {items.map((item) => (
+              <TableRow key={item.id}>
+                <TableCell className="rhc-mox-table-cell-date">
+                  <time dateTime={item.date}>{dateText(item.date)}</time>
+                </TableCell>
+                <TableCell>{item.organisation}</TableCell>
+                <TableCell>{item.data}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    )}
+    {items.length > 0 && !table && (
       <UnorderedList>
         {items.map((item) => (
           <UnorderedListItem key={item.id}>
@@ -138,13 +177,13 @@ const WeDoPage = async ({
     canTasks,
     { alreadyDone, keepingTrack, dataUse },
     recent,
-    inProgress,
+    cases,
   ] = await Promise.all([
     getDemoMustTasks(organisation),
     getDemoCanTasks(),
     getDemoWeDoItems(),
     getDemoRecentActivity(organisation),
-    getDemoWorkInProgress(),
+    getDemoZaken("lopend"),
   ]);
 
   // A prepared task stays in its own entry; this only points to it.
@@ -190,6 +229,7 @@ const WeDoPage = async ({
                 title="Sinds uw laatste bezoek"
                 intro="Dit deden organisaties met de gegevens van uw bedrijf:"
                 items={recent}
+                table="data-use"
                 link={{
                   href: "/dataverwerking",
                   text: "Gegevensdeling en dataverwerking",
@@ -206,14 +246,12 @@ const WeDoPage = async ({
         <ActivitySection
           id="lopende-zaken"
           title="Lopende zaken"
-          intro={
-            inProgress.length > 0
-              ? "Hier werken organisaties nu aan. U hoeft nu niets te doen. Wij laten het u weten als dat verandert."
-              : "Er loopt nu geen zaak waaraan organisaties voor u werken. Uw afgehandelde zaken staan bij Lopende zaken."
-          }
-          items={inProgress}
+          intro="Hier werken organisaties nu aan. Vraagt een zaak iets van u, dan ziet u dat bij de status."
+          items={[]}
           link={{ href: "/lopendezaken", text: "Lopende zaken" }}
-        />
+        >
+          <ZakenTabel zaken={cases} soort="lopend" />
+        </ActivitySection>
       ),
     },
     ...(preparable.length > 0

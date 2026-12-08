@@ -487,7 +487,8 @@ h5,
 p,
 li,
 dd,
-span {
+span,
+.utrecht-alert {
 	max-inline-size: 75ch;
 }
 
@@ -1456,9 +1457,14 @@ small,
 		}
 	}
 
-	.rhc-mox-card.rhc-mox-card--selected {
+	.rhc-mox-card--selected {
 		background-color: var(--rhc-color-groen-50);
 		border-color: var(--rhc-color-groen-300);
+	}
+
+	.rhc-mox-card--bordered {
+		border: 1px solid var(--rhc-color-cool-grey-300);
+		border-radius: var(--rhc-border-radius-sm);
 	}
 }
 

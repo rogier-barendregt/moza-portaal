@@ -382,29 +382,27 @@ export const getDemoCanTasks = async (
   const subsidies = await getDemoSubsidies(subsidyIds);
   const tasks = [
     ...canTasks,
-    ...subsidies.map(
-      (subsidie): DemoTask => ({
-        id: `subsidie-${subsidie.id}`,
-        title: subsidie.titel,
-        reason: subsidie.samenvatting,
-        organisation: subsidie.verstrekker,
-        topic: "geld",
-        period: subsidie.aanvraagperiode,
-        fit: highlightedIds.includes(subsidie.id)
-          ? {
-              level: "good",
-              reason:
-                "Past bij uw branche en de grootte van uw bedrijf, volgens uw gegevens bij KVK.",
-            }
-          : {
-              level: "maybe",
-              reason:
-                "Past bij uw branche. Kijk bij de regeling of uw bedrijf aan de voorwaarden voldoet.",
-            },
-        href: `/subsidies/${subsidie.id}`,
-        linkText: "Bekijk de regeling",
-      }),
-    ),
+    ...subsidies.map((subsidie): DemoTask => ({
+      id: `subsidie-${subsidie.id}`,
+      title: subsidie.titel,
+      reason: subsidie.samenvatting,
+      organisation: subsidie.verstrekker,
+      topic: "geld",
+      period: subsidie.aanvraagperiode,
+      fit: highlightedIds.includes(subsidie.id)
+        ? {
+            level: "good",
+            reason:
+              "Past bij uw branche en de grootte van uw bedrijf, volgens uw gegevens bij KVK.",
+          }
+        : {
+            level: "maybe",
+            reason:
+              "Past bij uw branche. Kijk bij de regeling of uw bedrijf aan de voorwaarden voldoet.",
+          },
+      href: `/subsidies/${subsidie.id}`,
+      linkText: "Bekijk de regeling",
+    })),
   ];
   return tasks.sort(
     (a, b) => Number(b.fit?.level === "good") - Number(a.fit?.level === "good"),
@@ -497,20 +495,28 @@ export type DemoGovernmentActivity = {
   date: string;
   text: string;
   href: string;
+  /** Data use only: who used which data. */
+  organisation?: string;
+  data?: string;
 };
 
 /** The latest data use from the activity log, as "since your last visit". */
 export const getDemoRecentActivity = async (
   organisation?: DemoBedrijfsorganisatie,
 ): Promise<DemoGovernmentActivity[]> =>
-  (await getDemoVerwerkingen(organisation)).slice(0, 3).map((verwerking) => ({
-    id: verwerking.id,
-    date: verwerking.tijdstip,
-    text: `${verwerking.organisatie} heeft uw ${verwerking.gegevens
+  (await getDemoVerwerkingen(organisation)).slice(0, 3).map((verwerking) => {
+    const data = verwerking.gegevens
       .map((gegeven) => gegeven.soort.toLowerCase())
-      .join(" en ")} gebruikt.`,
-    href: "/dataverwerking",
-  }));
+      .join(" en ");
+    return {
+      id: verwerking.id,
+      date: verwerking.tijdstip,
+      text: `${verwerking.organisatie} heeft uw ${data} gebruikt.`,
+      href: "/dataverwerking",
+      organisation: verwerking.organisatie,
+      data: data.charAt(0).toUpperCase() + data.slice(1),
+    };
+  });
 
 /** Open cases in which the government is the one acting. */
 export const getDemoWorkInProgress = async (): Promise<
