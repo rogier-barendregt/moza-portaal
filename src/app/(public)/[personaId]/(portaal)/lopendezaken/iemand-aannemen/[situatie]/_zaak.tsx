@@ -22,6 +22,7 @@ import type {
 } from "@/demo";
 import InfoToggletip from "@/components/InfoToggletip";
 import StatusTrack from "@/components/StatusTrack";
+import { StampIcon } from "@/components/icons/stampIcon";
 import TextBadge from "@/components/TextBadge";
 import TimelineItem, { type TimelineStatus } from "@/components/TimelineItem";
 import ZakenTabs from "../../_zakenTabs";
@@ -394,6 +395,11 @@ const Zaak = ({
                       g.datum ? `${datumNL(g.datum)} om ${g.tijd}` : undefined
                     }
                     status={g.herstelt ? "warning" : EVENT_KIND[g.soort]}
+                    icon={
+                      g.soort === "besluit" && !g.herstelt ? (
+                        <StampIcon />
+                      ) : undefined
+                    }
                     open={index === 0}
                     replaced={Boolean(g.gecorrigeerdDoor)}
                   >

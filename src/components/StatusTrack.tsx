@@ -9,6 +9,7 @@ import {
 } from "@/components/rhc";
 import { CalendarIcon } from "@/components/icons/calendarIcon";
 import { CheckIcon } from "@/components/icons/checkIcon";
+import { StampIcon } from "@/components/icons/stampIcon";
 
 /** One step of a case. The demo data (StatusStep) has the same shape. */
 export type StatusStep = {
@@ -45,7 +46,9 @@ const StatusTrack = ({ stappen }: { stappen: StatusStep[] }) => (
       >
         {/* Alleen beeld: de soort stap staat al in de verborgen tekst. */}
         <span className="rhc-mox-marker-list__marker" aria-hidden="true">
-          {stap.soort === "voltooid" || stap.soort === "afgerond" ? (
+          {stap.soort === "afgerond" ? (
+            <StampIcon />
+          ) : stap.soort === "voltooid" ? (
             <CheckIcon />
           ) : (
             index + 1

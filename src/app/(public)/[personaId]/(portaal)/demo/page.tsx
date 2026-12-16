@@ -3708,7 +3708,7 @@ const ComponentsDemoPage = () => {
           "soort",
           '"voltooid" | "huidig" | "volgende" | "later" | "afgerond"',
           "–",
-          'Vinkje, huidige stap (aria-current="step") of nog te doen',
+          'Vinkje, huidige stap (aria-current="step"), nog te doen, of stempel bij afgerond (besluit)',
         ],
       ],
       example: <StatusTrack stappen={DEMO_STEPS} />,
