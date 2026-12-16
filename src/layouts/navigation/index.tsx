@@ -82,10 +82,7 @@ const Navigation = ({
   );
   const activiteiten = (
     <SideNavItem>
-      <SideNavNextLink
-        current={isActief("/dataverwerking")}
-        href="/dataverwerking"
-      >
+      <SideNavNextLink current={isActief("/activiteiten")} href="/activiteiten">
         <HistoryIcon />
         Activiteiten
       </SideNavNextLink>
@@ -284,8 +281,8 @@ const Navigation = ({
               <SideNavList>
                 <SideNavItem>
                   <SideNavNextLink
-                    current={isActief("/dataverwerking")}
-                    href="/dataverwerking"
+                    current={isActief("/activiteiten")}
+                    href="/activiteiten"
                   >
                     <HistoryIcon />
                     Activiteiten

@@ -52,7 +52,7 @@ const breadcrumbLabels: Record<string, string> = {
   wia: "Doelgroepverklaring",
   besluit: "Besluit",
   "ziekte-verlof": "Ziekte en verlof",
-  dataverwerking: "Activiteiten",
+  activiteiten: "Activiteiten",
   contactvoorkeuren: "Contactvoorkeuren",
   prive: "Privé",
 };
@@ -83,7 +83,7 @@ const taskBasedMenuPages = new Set([
 ]);
 
 /** Pages without a breadcrumb, like the home page. */
-const withoutBreadcrumb = new Set(["/dataverwerking"]);
+const withoutBreadcrumb = new Set(["/activiteiten"]);
 
 /** Label of a segment: from the list, the footer, or the segment without dashes. */
 const labelOf = (segment: string) =>

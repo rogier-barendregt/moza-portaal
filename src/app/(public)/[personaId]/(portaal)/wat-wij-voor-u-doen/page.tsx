@@ -231,7 +231,7 @@ const WeDoPage = async ({
                 items={recent}
                 table="data-use"
                 link={{
-                  href: "/dataverwerking",
+                  href: "/activiteiten",
                   text: "Activiteiten",
                 }}
               />

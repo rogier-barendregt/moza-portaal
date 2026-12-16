@@ -57,7 +57,7 @@ const PORTAL: SitemapLink[] = [
   { href: "/zakelijk-vervoer", label: "Zakelijk vervoer" },
   { href: "/personeel", label: "Personeel en rollen" },
   { href: "/verzuim-en-verlof", label: "Ziekte en verlof" },
-  { href: "/dataverwerking", label: "Activiteiten" },
+  { href: "/activiteiten", label: "Activiteiten" },
   {
     href: "/contactvoorkeuren",
     label: "Contactvoorkeuren",

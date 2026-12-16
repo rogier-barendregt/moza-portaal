@@ -117,7 +117,7 @@ const PAGE_SUGGESTIONS: Record<string, string[]> = {
     "Welke organisaties gebruiken mijn contactgegevens?",
     "Hoe krijg ik berichten per e-mail?",
   ],
-  "/dataverwerking": [
+  "/activiteiten": [
     "Welke organisaties gebruiken mijn gegevens?",
     "Waarom mag een organisatie mijn gegevens gebruiken?",
     "Wat doe ik als ik het niet eens ben met een verwerking?",

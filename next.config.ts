@@ -70,6 +70,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/dataverwerking",
+        destination: "/activiteiten",
+        permanent: true,
+      },
+      {
         source: "/ondernemingsgegevens",
         destination: "/bedrijfsgegevens",
         permanent: true,

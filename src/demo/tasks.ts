@@ -478,7 +478,7 @@ const dataUse: DemoWeDoItem[] = [
     title: "Welke organisatie uw gegevens gebruikte",
     text: "Wij houden bij welke organisatie welke gegevens van uw bedrijf heeft opgevraagd, en waarom.",
     organisation: "Alle aangesloten organisaties",
-    href: "/dataverwerking",
+    href: "/activiteiten",
     linkText: "Activiteiten",
   },
 ];
@@ -512,7 +512,7 @@ export const getDemoRecentActivity = async (
       id: verwerking.id,
       date: verwerking.tijdstip,
       text: `${verwerking.organisatie} heeft uw ${data} gebruikt.`,
-      href: "/dataverwerking",
+      href: "/activiteiten",
       organisation: verwerking.organisatie,
       data: data.charAt(0).toUpperCase() + data.slice(1),
     };
