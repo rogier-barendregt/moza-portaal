@@ -57,12 +57,15 @@ const when = ({ tijdstip, metTijd }: DemoJournaalItem) => {
 const JournalEntry = ({
   item,
   website,
+  open,
 }: {
   item: DemoJournaalItem;
   website?: string;
+  open: boolean;
 }) => (
   <TimelineItem
     title={item.titel}
+    open={open}
     status={
       item.besluit ? "ok" : item.soort === "gegevens" ? "neutral" : "info"
     }
@@ -234,6 +237,7 @@ const Journal = ({
                   key={item.id}
                   item={item}
                   website={websites[item.organisatie]}
+                  open={currentPage === 1 && item.id === filtered[0].id}
                 />
               ))}
             </ol>
