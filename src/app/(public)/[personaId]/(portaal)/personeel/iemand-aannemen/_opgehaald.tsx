@@ -136,7 +136,7 @@ const Rijen = ({ rijen }: { rijen: Rij[] }) => (
             )}
           </span>
           {r.extra && <span className="rhc-mox-small-text">{r.extra}</span>}
-          {r.bron && <span className="rhc-mox-small-text">Bron: {r.bron}</span>}
+          {r.bron && <small>Gegevensbron: {r.bron}</small>}
         </dd>
         {r.wijzig && (
           <dd className="rhc-data-summary__item-action">

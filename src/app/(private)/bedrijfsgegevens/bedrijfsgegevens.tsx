@@ -89,7 +89,7 @@ const Bedrijfsgegevens = ({ kvk }: { kvk: string }) => {
             />
           ))}
         </DataSummary>
-        <Paragraph>Bron: KVK</Paragraph>
+        <small>Gegevensbron: KVK</small>
       </div>
     </>
   );

@@ -8,6 +8,7 @@ import {
   AccordionProvider,
   Link,
 } from "@/components/rhc";
+import { ButtonLink } from "@utrecht/component-library-react";
 import {
   getDemoOndernemingsgegevens,
   getDemoOndernemingsonderdelen,
@@ -38,10 +39,6 @@ const OndernemingsgegevensPage = async () => {
     <>
       <Heading level={1}>Bedrijfsgegevens</Heading>
       <PageSearch />
-      <Paragraph>
-        Dit weet de overheid over uw organisatie. De gegevens komen van de KVK
-        en de Belastingdienst.
-      </Paragraph>
 
       <div className="rhc-mox-card">
         <Heading level={2}>Algemeen</Heading>
@@ -59,14 +56,17 @@ const OndernemingsgegevensPage = async () => {
             ),
           )}
         </DataSummary>
-
-        <Paragraph className="rhc-mox-small-text">
-          Uw contactgegevens staan bij{" "}
-          <Link inline href="/contactvoorkeuren">
+        <small>
+          Gegevensbronnen: <a href="">KVK</a> en <a href="">Belastingdienst</a>.
+        </small>
+        <ActionGroup>
+          <ButtonLink
+            href="/contactvoorkeuren"
+            appearance="secondary-action-button"
+          >
             Contactvoorkeuren
-          </Link>
-          .
-        </Paragraph>
+          </ButtonLink>
+        </ActionGroup>
       </div>
 
       <div className="rhc-grid">

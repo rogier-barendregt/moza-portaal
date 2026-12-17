@@ -66,9 +66,9 @@ const OnderdeelPagina = async ({
         </Heading>
         <Paragraph>{onderdeel.intro}</Paragraph>
         {inhoud(details)}
-        <Paragraph>
-          Bron: <Link href="https://www.kvk.nl/">KVK</Link>
-        </Paragraph>
+        <small>
+          Gegevensbron: <Link href="https://www.kvk.nl/">KVK</Link>
+        </small>
       </section>
 
       <WithFlag flag="mox_onderwerpenMenu">
