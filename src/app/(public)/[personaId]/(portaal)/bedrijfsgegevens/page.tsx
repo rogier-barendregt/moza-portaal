@@ -64,7 +64,7 @@ const OndernemingsgegevensPage = async () => {
             href="/contactvoorkeuren"
             appearance="secondary-action-button"
           >
-            Contactvoorkeuren
+            Contactvoorkeuren wijzigen
           </ButtonLink>
         </ActionGroup>
       </div>
